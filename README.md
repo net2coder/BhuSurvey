@@ -1,5 +1,8 @@
 # BhuSurvey
 
+**[Download the latest app and browse release notes](https://net2coder.github.io/BhuSurvey/)**
+— the release page is generated from this repository. See [local preview and publishing](website/README.md).
+
 Source and version history: [net2coder/BhuSurvey](https://github.com/net2coder/BhuSurvey).
 The first Git baseline is tagged `v1.8.0`; see [the versioning guide](docs/VERSIONING.md)
 for the repository layout, release tags and future updates.
