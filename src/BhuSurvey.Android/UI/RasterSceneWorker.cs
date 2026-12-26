@@ -10,7 +10,7 @@ namespace BhuSurvey.Android.UI;
 /// <summary>One raster worker; obsolete requests coalesce instead of queuing behind touch input.</summary>
 internal sealed class RasterSceneWorker(Action<RasterSceneWorker.Frame> deliver,Action<RasterSceneWorker.Loupe> deliverLoupe,Action failed) : IDisposable
 {
-    internal readonly record struct Key(SceneRenderer Renderer,int Revision,Vec2 Center,double Scale,int Width,int Height,bool Dark,float Thickness,bool CoarseOnly);
+    internal readonly record struct Key(SceneRenderer Renderer,int Revision,Vec2 Center,double Scale,int Width,int Height,bool Dark,float Thickness,bool CoarseOnly,float LabelDensity=0);
     internal sealed class Frame(Key key,Viewport camera,Viewport coarseCamera,int cacheVersion,Bitmap? full,Bitmap? coarse) : IDisposable
     {
         public Key Key { get; }=key;
@@ -93,7 +93,7 @@ internal sealed class RasterSceneWorker(Action<RasterSceneWorker.Frame> deliver,
             try
             {
                 var key=request??loupe!.Value;
-                key.Renderer.Dark=key.Dark; key.Renderer.Thickness=key.Thickness;
+                key.Renderer.Dark=key.Dark; key.Renderer.Thickness=key.Thickness; key.Renderer.ViewerTextDensity=key.LabelDensity;
                 var camera=Camera(key);
                 if(request!=null)
                 {

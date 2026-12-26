@@ -46,6 +46,26 @@ public sealed class DrawingView : FrameLayout
     public IReadOnlyList<Vec2>? LabeledMeasurePoints { get; set; }
     public AreaBoundary? LabeledAreaBoundary { get; set; }
     private readonly List<SKRect> occupiedLabels=[];
+    private sealed class AreaTextCache(InteriorAreaLabel layout,string text)
+    {
+        public InteriorAreaLabel Layout=layout;
+        public string Text=text;
+        public (string Value,string Unit) Caption=InteriorAreaLabel.Caption(text);
+        public double Scale;
+        public int Revision=-1;
+        public Box? Placement;
+        public float FontSize;
+        public readonly List<Box> Obstacles=[];
+    }
+    private readonly Dictionary<AreaBoundary,AreaTextCache> areaTextCache=new(ReferenceEqualityComparer.Instance);
+    private readonly HashSet<AreaBoundary> activeAreaLabels=new(ReferenceEqualityComparer.Instance);
+    private readonly List<int> textQuery=[];
+    private readonly List<Box> labelObstacles=[];
+    private readonly List<AreaBoundary> retiredLabels=[];
+    private readonly SKTypeface areaTypeface=SKTypeface.FromFamilyName(null,new SKFontStyle(SKFontStyleWeight.SemiBold,SKFontStyleWidth.Normal,SKFontStyleSlant.Upright));
+    private readonly SKFont areaValueFont,areaUnitFont;
+    private readonly SKPaint areaTextPaint=new() {IsAntialias=true};
+    private readonly SKPaint areaTextBack=new() {IsAntialias=true};
     private bool ClosureVisible => ClosureMeasurement is {} chain && ReferenceEquals(MeasurePoints,chain.Points);
     public SnapResult? Preview { get; private set; }
     private bool aiming;
@@ -61,6 +81,7 @@ public sealed class DrawingView : FrameLayout
     public DrawingView(Context context) : base(context)
     {
         density=context.Resources?.DisplayMetrics?.Density??1;
+        areaValueFont=new(areaTypeface,20*density);areaUnitFont=new(SKTypeface.Default,11*density);
         ContentDescription="Drawing canvas. Drag to pan, pinch to zoom, double tap to fit.";
         imageCanvas=new RasterImageView(context);
         overlay=new SKCanvasView(context);
@@ -85,6 +106,7 @@ public sealed class DrawingView : FrameLayout
     {
         if(Renderer?.Scene!=renderer.Scene) DetectedPlots=[];
         Renderer=renderer; worker.SetScene(renderer); revision++;
+        areaTextCache.Clear();
         imageCanvas.SetImage(null); fullBitmap?.Dispose(); coarseBitmap?.Dispose();
         fullBitmap=coarseBitmap=null; fullCamera=coarseCamera=null;
         loupe?.Dispose(); loupe=null; Preview=null; SearchHighlight=null; aiming=false; Fit();
@@ -123,7 +145,7 @@ public sealed class DrawingView : FrameLayout
         overlay.Visibility=showOverlay?ViewStates.Visible:ViewStates.Invisible;
         if(showOverlay) overlay.Invalidate();
     }
-    private RasterSceneWorker.Key Key(Viewport camera,bool coarse=false)=>new(Renderer!,revision,camera.Center,camera.PixelsPerUnit,(int)camera.Width,(int)camera.Height,Dark,Thickness,coarse);
+    private RasterSceneWorker.Key Key(Viewport camera,bool coarse=false)=>new(Renderer!,revision,camera.Center,camera.PixelsPerUnit,(int)camera.Width,(int)camera.Height,Dark,Thickness,coarse,density);
     private bool NeedsCoarseFrame()
     {
         if(coarseCamera==null) return true;
@@ -175,6 +197,7 @@ public sealed class DrawingView : FrameLayout
     private void DrawOverlay(SKCanvas c)
     {
         occupiedLabels.Clear();
+        activeAreaLabels.Clear();
         if(SearchHighlight is { } b&&!b.IsEmpty) {
             var a=Camera.ToScreen(new(b.Left,b.Top)); var z=Camera.ToScreen(new(b.Right,b.Bottom));
             var rect=new SKRect((float)a.X-8*density,(float)a.Y-8*density,(float)z.X+8*density,(float)z.Y+8*density);
@@ -187,6 +210,9 @@ public sealed class DrawingView : FrameLayout
         DrawClosureRegions(c);
         DrawMeasurementAnnotations(c);
         DrawMeasurement(c);
+        retiredLabels.Clear();
+        foreach(var key in areaTextCache.Keys) if(!activeAreaLabels.Contains(key)) retiredLabels.Add(key);
+        foreach(var key in retiredLabels) areaTextCache.Remove(key);
         if(!PointMode || Preview is not { } snap) return;
         DrawSnapOverlay(c,snap);
     }
@@ -224,7 +250,7 @@ public sealed class DrawingView : FrameLayout
         if(AreaBoundary is not { } boundary) return;
         DrawBoundary(c,boundary,Highlight);
         if(SingleAreaLabel is {} label&&ReferenceEquals(label.Boundary,boundary))
-            DrawInteriorLabel(c,label.Anchor,label.Text,Highlight);
+            DrawInteriorLabel(c,boundary,label.Anchor,label.Text,Highlight);
     }
     private void DrawClosureRegions(SKCanvas c)
     {
@@ -235,7 +261,7 @@ public sealed class DrawingView : FrameLayout
             if(!region.Boundary.Bounds.Intersects(Camera.WorldBounds)) continue;
             var color=SKColor.FromHsl((95+i*137.508f)%360,65,Dark?66:32);
             DrawBoundary(c,region.Boundary,color);
-            DrawInteriorLabel(c,new(region.LabelPoint,region.LabelClearance),label,color);
+            DrawInteriorLabel(c,region.Boundary,new(region.LabelPoint,region.LabelClearance),label,color);
         }
     }
     private void DrawDetectedPlots(SKCanvas c)
@@ -248,7 +274,7 @@ public sealed class DrawingView : FrameLayout
             var color=SKColor.FromHsl((95+plot.Seed.ColorId*137.508f)%360,65,Dark?66:32);
             DrawBoundary(c,plot.Boundary,color);
             if(plot.Detection.Label is not {} placement) continue;
-            DrawInteriorLabel(c,placement,label,color);
+            DrawInteriorLabel(c,plot.Boundary,placement,label,color);
         }
     }
     private void DrawBoundary(SKCanvas c,AreaBoundary boundary,SKColor color)
@@ -264,19 +290,50 @@ public sealed class DrawingView : FrameLayout
         paint.Style=SKPaintStyle.Stroke; paint.StrokeWidth=4*density; paint.Color=Dark?new(24,29,34):new(245,243,239); c.DrawPath(path,paint);
         paint.StrokeWidth=2*density; paint.Color=color; c.DrawPath(path,paint);
     }
-    private void DrawInteriorLabel(SKCanvas c,AreaLabelAnchor placement,string text,SKColor color)
+    private void DrawInteriorLabel(SKCanvas c,AreaBoundary boundary,AreaLabelAnchor placement,string text,SKColor color)
     {
-        var anchor=Camera.ToScreen(placement.Point);
-        using var font=new SKFont(SKTypeface.Default,12*density);
-        using var paint=new SKPaint { Color=color,IsAntialias=true };
-        double extent=double.Hypot(font.MeasureText(text)/2+4*density,font.Size+5*density);
-        float scale=(float)Math.Min(1,placement.Clearance*Camera.PixelsPerUnit/extent);
-        if(!float.IsFinite(scale)||scale<.75f) return;
-        var local=LabelBounds(text,0,font.Size*.3f,font,SKTextAlign.Center);
-        var bounds=new SKRect((float)anchor.X+local.Left*scale,(float)anchor.Y+local.Top*scale,(float)anchor.X+local.Right*scale,(float)anchor.Y+local.Bottom*scale);
-        if(bounds.Right<0||bounds.Left>Width||bounds.Bottom<0||bounds.Top>Height) return;
-        c.Save(); c.Translate((float)anchor.X,(float)anchor.Y); c.Scale(scale);
-        LabelOnCanvas(c,text,0,font.Size*.3f,font,paint,SKTextAlign.Center,false); c.Restore(); occupiedLabels.Add(bounds);
+        if(Renderer==null) return;
+        activeAreaLabels.Add(boundary);
+        if(!areaTextCache.TryGetValue(boundary,out var cached)||cached.Text!=text)
+            areaTextCache[boundary]=cached=new(new(boundary,placement),text);
+        double pixels=Camera.PixelsPerUnit;
+        var top=Camera.ToWorld(new(6*density,Math.Max(6*density,FitTopInset)));
+        var bottom=Camera.ToWorld(new(Width-6*density,Height-Math.Max(6*density,FitBottomInset)));
+        var viewport=new Box(top.X,bottom.Y,bottom.X,top.Y);
+        if(cached.Scale!=pixels||cached.Revision!=revision)
+        {
+            Renderer.PlotLabels.Obstacles(boundary.Bounds,pixels,density,textQuery,cached.Obstacles,Renderer.Scene);
+            cached.Scale=pixels;cached.Revision=revision;cached.Placement=null;
+        }
+        labelObstacles.Clear();labelObstacles.AddRange(cached.Obstacles);
+        foreach(var occupied in occupiedLabels)
+        {
+            var a=Camera.ToWorld(new(occupied.Left,occupied.Bottom));var b=Camera.ToWorld(new(occupied.Right,occupied.Top));
+            labelObstacles.Add(new(a.X,a.Y,b.X,b.Y));
+        }
+        if(cached.Placement is {} old&&(old.Left<viewport.Left||old.Right>viewport.Right||old.Bottom<viewport.Bottom||old.Top>viewport.Top||labelObstacles.Any(b=>b.Intersects(old)))) cached.Placement=null;
+        var font=areaValueFont;var unitFont=areaUnitFont;
+        if(cached.Placement==null)
+        {
+            for(int size=20;size>=14;size-=2)
+            {
+                font.Size=size*density;
+                double width=Math.Max(font.MeasureText(cached.Caption.Value),unitFont.MeasureText(cached.Caption.Unit))+12*density;
+                double height=font.Size+(cached.Caption.Unit.Length>0?unitFont.Size+3*density:0)+10*density;
+                cached.Placement=cached.Layout.Place(width/pixels,height/pixels,3*density/pixels,labelObstacles,viewport);
+                if(cached.Placement!=null){cached.FontSize=font.Size;break;}
+            }
+        }
+        if(cached.Placement is not {} box) return;
+        font.Size=cached.FontSize;
+        var anchor=Camera.ToScreen(box.Center);
+        var rect=SKRect.Create((float)(anchor.X-box.Width*pixels/2),(float)(anchor.Y-box.Height*pixels/2),(float)(box.Width*pixels),(float)(box.Height*pixels));
+        var back=areaTextBack;var paint=areaTextPaint;
+        back.Color=Dark?new(24,29,34,245):new(245,243,239,248);paint.Color=color;
+        c.DrawRoundRect(rect,5*density,5*density,back);
+        c.DrawText(cached.Caption.Value,(float)anchor.X,rect.Top+5*density+font.Size*.8f,SKTextAlign.Center,font,paint);
+        if(cached.Caption.Unit.Length>0) c.DrawText(cached.Caption.Unit,(float)anchor.X,rect.Bottom-5*density,SKTextAlign.Center,unitFont,paint);
+        occupiedLabels.Add(rect);
     }
     private void DrawMeasurementAnnotations(SKCanvas c)
     {
@@ -415,7 +472,8 @@ public sealed class DrawingView : FrameLayout
     {
         if(disposing&&!disposed)
         {
-            disposed=true; worker.Dispose(); imageCanvas.SetImage(null);
+            disposed=true; worker.Dispose(); imageCanvas.SetImage(null); areaTextCache.Clear();
+            areaValueFont.Dispose();areaUnitFont.Dispose();areaTypeface.Dispose();areaTextPaint.Dispose();areaTextBack.Dispose();
             fullBitmap?.Dispose(); coarseBitmap?.Dispose(); loupe?.Dispose();
         }
         base.Dispose(disposing);

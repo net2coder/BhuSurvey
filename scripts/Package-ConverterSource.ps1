@@ -1,4 +1,4 @@
-param([string]$Output=(Join-Path $PSScriptRoot '../artifacts/BhuSurvey-1.8.0-Source.zip'))
+param([string]$Output=(Join-Path $PSScriptRoot '../artifacts/BhuSurvey-1.8.1-Source.zip'))
 $ErrorActionPreference='Stop'
 $projectRoot=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 New-Item -ItemType Directory -Force (Split-Path ([IO.Path]::GetFullPath($Output)) -Parent) | Out-Null
@@ -34,6 +34,15 @@ $files+=foreach($name in @('multiplot-hidden-integration.log','multiplot-layout.
 # Public synthetic allocation probe only, including the exact pre-cleanup renderer.
 $files+=foreach($name in @('compact-viewer-tests.log','compact-viewer-build.log','compact-viewer-package.log','compact-viewer-analyzers.log','compact-viewer-flow.log','compact-viewer-profiles.log','compact-viewer-integration.log','compact-viewer-cad-reference.log','compact-viewer-cad-reference.json','compact-viewer-installed-apk.log','compact-viewer-device/compact-crash.log','compact-viewer-device/compact-final-crash.log','compact-viewer-device/ui-audit-compact-distance.png','compact-viewer-device/ui-audit-compact-single-area.png','compact-viewer-device/ui-audit-compact-expanded.png','compact-viewer-device/ui-audit-compact-phone-landscape.png','compact-viewer-device/ui-audit-expanded-phone-final.png','compact-viewer-device/ui-audit-compact-tablet-landscape.png','compact-viewer-device/ui-audit-compact-tablet-portrait.png','compact-viewer-device/ui-audit-compact-phone-large-text.png','compact-viewer-device/ui-audit-expanded-phone-large-text.png','compact-viewer-device/ui-audit-reference-area-light.png','compact-viewer-device/ui-audit-reference-area-zoom.png')) { $path=Join-Path $projectRoot "artifacts/$name"; if(Test-Path -LiteralPath $path){Get-Item -LiteralPath $path} }
 $files+=Get-Item (Join-Path $projectRoot 'artifacts/compact-viewer-device/ui-audit-reference-area-final.png') -ErrorAction SilentlyContinue
+$files+=foreach($name in @(
+    'label-rendering-tests.log','label-rendering-build.log','label-rendering-package.log','label-rendering-analyzers.log','label-rendering-proof.log','label-rendering-installed-apk.log',
+    'label-rendering-device-setup.log','label-rendering-device-profiles.log','label-rendering-device-finish.log','label-rendering-device/labels-crash.log',
+    'label-rendering/proof.json','label-rendering/dense-performance.json','label-rendering/Label-hierarchy.dwg',
+    'label-rendering-device/ui-audit-labels-single-dark.png','label-rendering-device/ui-audit-labels-multi-dark.png',
+    'label-rendering-device/ui-audit-labels-phone-light.png','label-rendering-device/ui-audit-labels-phone-landscape.png','label-rendering-device/ui-audit-labels-phone-landscape-zoom.png',
+    'label-rendering-device/ui-audit-labels-tablet-portrait.png','label-rendering-device/ui-audit-labels-tablet-landscape.png','label-rendering-device/ui-audit-labels-phone-large-text.png',
+    'label-rendering-device/ui-audit-labels-zoom.png','label-rendering-device/ui-audit-labels-single-restored.png'
+)) { $path=Join-Path $projectRoot "artifacts/$name"; if(Test-Path -LiteralPath $path){Get-Item -LiteralPath $path} }
 $files+=Get-ChildItem (Join-Path $projectRoot 'artifacts/cleanup-allocation-probe') -File -ErrorAction SilentlyContinue | Where-Object {$_.Extension -in '.cs','.csproj'}
 $stream=[IO.File]::Open($Output,[IO.FileMode]::Create)
 $zip=[IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Create)

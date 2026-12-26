@@ -13,6 +13,7 @@ public sealed class NavigationCache : IDisposable
     private SceneRenderer? owner;
     private bool dark;
     private float thickness;
+    private float textDensity;
     public int RebuildCount { get; private set; }
     public SKImage? Snapshot => snapshot;
     public Viewport CachedCamera => camera;
@@ -20,7 +21,7 @@ public sealed class NavigationCache : IDisposable
     {
         var b=camera.WorldBounds; var v=current.WorldBounds;
         double ratio=current.PixelsPerUnit/camera.PixelsPerUnit;
-        if(snapshot!=null && owner==renderer && dark==renderer.Dark && thickness==renderer.Thickness && b.Left<=v.Left && b.Right>=v.Right && b.Bottom<=v.Bottom && b.Top>=v.Top && Math.Abs(ratio-1)<1e-12) return;
+        if(snapshot!=null && owner==renderer && dark==renderer.Dark && thickness==renderer.Thickness && textDensity==renderer.ViewerTextDensity && b.Left<=v.Left && b.Right>=v.Right && b.Bottom<=v.Bottom && b.Top>=v.Top && Math.Abs(ratio-1)<1e-12) return;
         snapshot?.Dispose(); snapshot=null;
         // Bound overscan, not pixel density. Large displays retain a full-resolution
         // viewport; smaller displays may reuse surrounding pixels while panning.
@@ -29,7 +30,7 @@ public sealed class NavigationCache : IDisposable
         int w=Math.Max(1,(int)Math.Ceiling(current.Width*overscan)),h=Math.Max(1,(int)Math.Ceiling(current.Height*overscan));
         if(surface==null||surface.Canvas.DeviceClipBounds.Width!=w||surface.Canvas.DeviceClipBounds.Height!=h) { surface?.Dispose(); surface=SKSurface.Create(new SKImageInfo(w,h)); }
         camera=new Viewport { Width=w,Height=h,Center=current.Center }; camera.Zoom(current.PixelsPerUnit,new Vec2(w/2d,h/2d));
-        renderer.Draw(surface.Canvas,camera,true); snapshot=surface.Snapshot(); owner=renderer; dark=renderer.Dark; thickness=renderer.Thickness; RebuildCount++;
+        renderer.Draw(surface.Canvas,camera,true); snapshot=surface.Snapshot(); owner=renderer; dark=renderer.Dark; thickness=renderer.Thickness; textDensity=renderer.ViewerTextDensity; RebuildCount++;
     }
     public void Draw(SKCanvas canvas,SceneRenderer renderer,Viewport current)
     {

@@ -4,6 +4,8 @@ Source and version history: [net2coder/BhuSurvey](https://github.com/net2coder/B
 The first Git baseline is tagged `v1.8.0`; see [the versioning guide](docs/VERSIONING.md)
 for the repository layout, release tags and future updates.
 
+Version 1.8.1 improves the viewer's text hierarchy: smaller adaptive plot numbers, larger semibold in-plot area values, and collision-aware placement that respects visible boundaries and existing text. Source drawing data and measurement calculations remain unchanged. See [the viewer text guide](docs/VIEWER-TEXT-HIERARCHY.md).
+
 Version 1.8.0 makes the drawing viewer more compact: expandable measurement controls, on-segment distance labels, interior single-plot area labels, and straight-edge lengths/lettered corners. Wide layouts give the full canvas back when controls collapse. Existing themes, measurement precision and independent advanced settings are preserved. See [the compact viewer guide](docs/COMPACT-DRAWING-VIEWER.md).
 
 Version 1.7.0 adds **Multi-Plot Area Detection** to the existing Automatic Area Measurement tool, off by default under Settings → Advanced Settings. Selected plots retain independent colors and interior area labels; tap a selected plot to remove it, or use Clear All. The option is independent of Auto Area on Closure and saved subdivisions. See [the multi-plot guide](docs/MULTI-PLOT-AREA-DETECTION.md).
@@ -22,7 +24,7 @@ Version 1.5.0 also adapts forms, sheets, home/tool grids and viewer controls to 
 
 ## Install and try
 
-Use `artifacts/BhuSurvey-1.8.0-Release.apk` for the current Android build. The old 1.3.x PDF conversion engine and reference-scaling flow are retired. Previously saved drawings remain readable. Historical A54/converter reports below do not validate this new offline engine; current scope and validation limits are in [PDF-CONVERTER](docs/PDF-CONVERTER.md).
+Use `artifacts/BhuSurvey-1.8.1-Release.apk` for the current Android build. The old 1.3.x PDF conversion engine and reference-scaling flow are retired. Previously saved drawings remain readable. Historical A54/converter reports below do not validate this new offline engine; current scope and validation limits are in [PDF-CONVERTER](docs/PDF-CONVERTER.md).
 
 The current interface retains the supplied 40-screen dark design across the live app: obsidian headers, charcoal cards and sheets, lime actions, readable font statuses and a deep charcoal drafting sheet. Drawing previews have separate light/dark renders. The full source-design gallery uses the supplied dark variants when appropriate. See [dark-theme mapping](DARK_THEME.md), [panel and motion changes](PANEL_POLISH.md), the [current feature mapping](FEATURE_IMPLEMENTATION.md) and [validation record](VALIDATION.md). File recognition, saved locations, plot/khesra search, bundled Kruti Dev 010, source-unit detection, calibration and field/service tools remain available. The old ARM64 release was phone-tested on a Samsung A54; the new offline engine requires its own physical-phone validation. The build script can also produce a universal ARM64/x64 APK for Android Studio emulators; both configurations share the app ID and signing identity.
 
@@ -37,7 +39,7 @@ Use the canvas search icon to find a plot/khesra number within the current drawi
 Install the phone package on a connected USB debugging device:
 
 ```powershell
-adb -d install -r artifacts/BhuSurvey-1.8.0-Release.apk
+adb -d install -r artifacts/BhuSurvey-1.8.1-Release.apk
 adb -d shell am start -n app.bhusurvey.viewer/.MainActivity
 ```
 

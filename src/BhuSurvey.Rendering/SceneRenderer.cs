@@ -11,6 +11,9 @@ public sealed class SceneRenderer : IDisposable
 {
     public DrawingScene Scene { get; }
     public DrawingTextSearch TextSearch { get; }
+    public PlotTextLayout PlotLabels { get; }
+    public float ViewerTextDensity { get; set; }
+    private readonly TextCollisionGrid textCollisions=new();
     private readonly record struct BatchKey(int X,int Y,int Layer,uint Color,double Weight,bool Filled,string Ancestors);
     private sealed class Batch : IDisposable
     {
@@ -90,6 +93,7 @@ public sealed class SceneRenderer : IDisposable
         foreach(var style in scene.AnnotationStyles) fonts.Resolve(style.Font);
         texts=scene.Primitives.Where(p=>p.Kind==PrimitiveKind.Text).ToArray(); textLayouts=texts.Select(p=>new TextLayout(p,fonts)).ToArray(); textIndex=new(textLayouts.Select(p=>p.WorldBounds).ToArray());
         int textId=0; TextSearch=new(texts,_=>textLayouts[textId++].WorldBounds);
+        PlotLabels=new(scene,texts,textLayouts.Select(t=>t.WorldBounds).ToArray(),textLayouts.Select(t=>t.InkHeight).ToArray());
     }
     private static void Append(SKPath path,Primitive p,Vec2 origin)
     {
@@ -164,7 +168,15 @@ public sealed class SceneRenderer : IDisposable
         }
         // Navigation caches contain the same geometry and text as stationary frames.
         textIndex.Query(view,visibleTexts);
-        foreach(int id in visibleTexts) if(Scene.IsVisible(texts[id])) DrawText(canvas,camera,id);
+        if(ViewerTextDensity>0)
+        {
+            textCollisions.Clear(ViewerTextDensity);
+            // Stable source order and the same density in navigation caches avoid label flicker.
+            visibleTexts.Sort();
+            foreach(int id in visibleTexts) if(Scene.IsVisible(texts[id])&&!PlotLabels.IsNumber(id)) DrawText(canvas,camera,id);
+            foreach(int id in visibleTexts) if(Scene.IsVisible(texts[id])&&PlotLabels.IsNumber(id)) DrawText(canvas,camera,id);
+        }
+        else foreach(int id in visibleTexts) if(Scene.IsVisible(texts[id])) DrawText(canvas,camera,id);
         LastDrawMilliseconds=Stopwatch.GetElapsedTime(start).TotalMilliseconds;
     }
     private void DrawOrdered(SKCanvas canvas,Viewport camera,Box view)
@@ -202,6 +214,19 @@ public sealed class SceneRenderer : IDisposable
     private void DrawText(SKCanvas canvas,Viewport camera,int id)
     {
         var p=texts[id]; fill.Color=Color(p.Color); var point=camera.ToScreen(p.Points[0]); double scale=camera.PixelsPerUnit/100;
+        if(ViewerTextDensity>0&&!Scene.PreservePaintOrder)
+        {
+            double factor=PlotLabels.Scale(id,camera.PixelsPerUnit,ViewerTextDensity);
+            if(factor<=0) return;
+            var box=PlotLabels.WorldBox(id,camera.PixelsPerUnit,ViewerTextDensity);
+            var a=camera.ToScreen(new(box.Left,box.Top));var b=camera.ToScreen(new(box.Right,box.Bottom));
+            var screen=new Box(a.X,a.Y,b.X,b.Y).Expand(2*ViewerTextDensity);
+            if(!screen.Intersects(new(0,0,camera.Width,camera.Height))) return;
+            screen=new(Math.Max(0,screen.Left),Math.Max(0,screen.Bottom),Math.Min(camera.Width,screen.Right),Math.Min(camera.Height,screen.Top));
+            if(!textCollisions.Add(screen,PlotLabels.IsNumber(id))) return;
+            var center=camera.ToScreen(PlotLabels.Center(id));
+            point=center+(point-center)*factor;scale*=factor;
+        }
         canvas.Save(); var matrix=new SKMatrix((float)(p.TextX.X*scale),(float)(-p.TextY.X*scale),(float)point.X,(float)(-p.TextX.Y*scale),(float)(p.TextY.Y*scale),(float)point.Y,0,0,1);
         canvas.Concat(in matrix); textLayouts[id].Draw(canvas,fill,Color); canvas.Restore(); LastVisible++;
     }

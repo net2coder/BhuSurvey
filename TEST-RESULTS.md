@@ -1,3 +1,52 @@
+# BhuSurvey 1.8.1 — Viewer text hierarchy — 26 December 2026
+
+Version **1.8.1 (23)** adjusts plot-number and automatic-area presentation in the
+existing CAD Viewer. See [VIEWER-TEXT-HIERARCHY.md](docs/VIEWER-TEXT-HIERARCHY.md).
+The original text entities, search index, geometry, measurement engine, calibration,
+plot highlights, floating dock and entitlements are unchanged.
+
+- **276 application tests pass**, including 17 new cases for numeric identifier
+  classification, glyph sizing, density/unit equivalence, orientation/center
+  preservation, collision suppression without losing search results, concave and
+  holed label footprints, large-coordinate placement, display formatting and
+  navigation-cache invalidation.
+- Release build: **zero warnings/errors**. Targeted unused-code analyzers exit
+  successfully with no reported diagnostics; the formatter emits its existing
+  workspace-loading warning. APK signature, both ABIs, 16 KB ZIP/ELF alignment
+  of 22 native libraries, permissions and network constraints pass. The installed
+  package's SHA-256 matches the delivered APK.
+- A synthetic binary DWG measures its concave plot as **33,950 ft²** and its
+  neighboring rectangle as **14,000 ft²**. Single/multi selection, native pinch,
+  pan, theme recreation and rotation preserve the selected measurements.
+  Disabling Multi-Plot restores the last single plot and **14,000 ft²** result.
+  No Android crash was recorded. Testing runs with airplane mode enabled.
+- API 36 emulator matrix: **1280×2856 / 480 dpi** phone in portrait/landscape,
+  **1600×2560 / 320 dpi** tablet in portrait/landscape, and **960×2130 / 480 dpi**
+  phone with **150% system text**. Light and dark canvas screenshots are inspected
+  for smaller source numbers, larger semibold area values, boundary clearance and
+  readable colors. Labels that cannot fit at overview scale reappear on zoom;
+  retained measurements remain available through the existing details control.
+- Desktop Skia benchmark, **10,000 plots / 20,000 primitives**: overview median
+  **15.90 → 6.15 ms/frame**, managed allocation **640,028 → 28 bytes/frame**.
+  All geometry remains rendered; unreadably small numeric labels are omitted.
+  At 20× zoom, median **0.465 → 0.406 ms/frame**, allocation **3,100 → 3,156
+  bytes/frame**. Renderer preparation measured **312 ms** for the dense fixture.
+  These compare source-sized and compact text modes on one desktop host, not
+  Android frame rate or a guarantee for arbitrary DWGs.
+
+APK: `artifacts/BhuSurvey-1.8.1-Release.apk`, **58,503,347 bytes**, SHA-256
+`10B9619831F7D070F9E574384BE5CA8740D2B3D9CE411A2798ED8F514FEBCAED`.
+It is **16,384 bytes larger** than 1.8.0 (approximately 0.028%). No dependency,
+font asset or network service was added.
+
+This is a development-signed evaluation build. The screenshots supplied for the
+request guide the visual changes; their original DWGs were not available for
+testing. Physical-device and representative field-drawing acceptance remain
+outstanding. Numeric DWG text has no universal parcel-number classification;
+short standalone numeric text uses the compact policy, while prose and
+unit-bearing dimension strings retain source rendering. Canvas rounding affects
+display only; precise measurements remain in details.
+
 # BhuSurvey 1.8.0 — Compact drawing viewer — 26 December 2026
 
 Version **1.8.0 (22)** adds compact, expandable measurement controls and

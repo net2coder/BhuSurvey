@@ -12,6 +12,7 @@ internal sealed class TextLayout : IDisposable
     private readonly List<Piece> pieces=[];
     private float offsetX,offsetY,fitX=1,fitY=1;
     public Box WorldBounds { get; }
+    public double InkHeight { get; }
     public TextLayout(Primitive p,DrawingFonts fonts)
     {
         var data=p.TextData??new DrawingText {RawValue=p.Text,Runs=[new(p.Text,new())]};
@@ -59,6 +60,7 @@ internal sealed class TextLayout : IDisposable
             offsetY=data.Horizontal==4?-(top+bottom)/2:data.Vertical==1?-bottom:data.Vertical==2?-(top+bottom)/2:data.Vertical==3?-top:0;
         }
         var bounds=Box.Empty;
+        double minY=double.PositiveInfinity,maxY=double.NegativeInfinity;
         foreach(var piece in pieces)
         {
             var r=piece.Ink;
@@ -67,10 +69,12 @@ internal sealed class TextLayout : IDisposable
             {
                 double localX=(piece.X+pt.X*piece.Run.Width-pt.Y*Math.Tan(piece.Run.Oblique)+offsetX)*fitX/100;
                 double localY=(piece.Y+pt.Y+offsetY)*fitY/100;
+                minY=Math.Min(minY,localY);maxY=Math.Max(maxY,localY);
                 bounds=bounds.Union(Box.From([p.Points[0]+p.TextX*localX-p.TextY*localY]));
             }
         }
         WorldBounds=bounds.IsEmpty?p.Bounds:bounds;
+        InkHeight=double.IsFinite(maxY-minY)&&p.TextX.Length>0?(maxY-minY)*Math.Abs(p.TextX.Cross(p.TextY))/p.TextX.Length:p.TextY.Length;
     }
     public void Draw(SKCanvas canvas,SKPaint paint,Func<uint,SKColor> color)
     {
