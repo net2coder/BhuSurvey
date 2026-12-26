@@ -1,0 +1,16 @@
+{
+  "pages": 2,
+  "entities": 236,
+  "warnings": [
+    "Coordinates preserve PDF paper dimensions in feet. The original survey/model scale is not inferred.",
+    "2 pages are arranged left to right on separate page layers, at their original proportions.",
+    "Page 1: Solid fills are exported as editable outlines; fill appearance is not preserved.",
+    "Page 1: Editable text uses the CAD default font; verify character widths and symbols in your CAD application.",
+    "Page 2: Editable text uses the CAD default font; verify character widths and symbols in your CAD application."
+  ],
+  "raster": false,
+  "pageCounts": [
+    230,
+    6
+  ]
+}

@@ -1,0 +1,138 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>BhuSurvey — Object Snap Options</title><link rel="stylesheet" href="bhusurvey_object_snap_options.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-cad-parchment relative flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <!-- Top Emerald Instrument Bar -->
+    <header class="relative z-20 bg-primary text-on-primary px-md py-sm flex items-center justify-between gap-sm shadow-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <a href="bhu-preview://screen/bhusurvey_settings_preferences" aria-label="Back to Settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-secondary text-on-secondary hover:bg-on-primary-container shrink-0">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-primary truncate">Barahi.dwg</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-container">Object Snap</p>
+        </div>
+      </div>
+
+      <span data-design-text-token="mono-sm" class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums">4/6 ON</span>
+    </header>
+
+    <!-- CAD Snap Crosshair Preview -->
+    <main class="relative flex-1 flex items-center justify-center p-md">
+      <svg viewBox="0 0 360 140" class="w-full h-auto block" role="img" aria-label="Object snap target preview on vertex">
+        <line x1="40" y1="100" x2="170" y2="54" stroke="#14221C" stroke-width="1.2"></line>
+        <line x1="170" y1="54" x2="296" y2="96" stroke="#14221C" stroke-width="1.2"></line>
+        <rect x="162" y="46" width="16" height="16" fill="#8AE85C" fill-opacity="0.35" stroke="#114B35" stroke-width="2"></rect>
+        <circle cx="170" cy="54" r="3" fill="#114B35"></circle>
+      </svg>
+    </main>
+
+    <!-- Object Snap Sheet -->
+    <section aria-label="Object snap options" class="relative z-20 rounded-t-xl bg-surface-container-lowest border-t border-outline-variant px-lg pt-md pb-xl flex flex-col gap-md shadow-2xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto"></div>
+
+      <div class="flex items-center justify-between gap-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Object Snap Options</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Precision magnetic snapping for measure</p>
+        </div>
+        <a href="bhu-preview://screen/cad_canvas_floating_dock_expanded_measure" class="px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">
+          <span data-design-text-token="label-lg">Done</span>
+        </a>
+      </div>
+
+      <!-- Snap Mode List -->
+      <ul class="w-full rounded-xl bg-surface border border-outline-variant divide-y divide-outline-variant">
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]"></span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Endpoint</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Parcel corners &amp; line ends</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Endpoint snap" class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span class="w-5 h-5 rounded-full bg-primary-container shadow-sm"></span>
+          </button>
+        </li>
+
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]"></span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Midpoint</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Center of boundary edges</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Midpoint snap" class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span class="w-5 h-5 rounded-full bg-primary-container shadow-sm"></span>
+          </button>
+        </li>
+
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]"></span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Intersection</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Where two survey lines cross</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Intersection snap" class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span class="w-5 h-5 rounded-full bg-primary-container shadow-sm"></span>
+          </button>
+        </li>
+
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]"></span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nearest</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Closest point on any geometry</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Nearest snap" class="w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span class="w-5 h-5 rounded-full bg-primary-container shadow-sm"></span>
+          </button>
+        </li>
+
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]"></span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Perpendicular</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">90° offset from edge</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Toggle Perpendicular snap" class="w-11 h-6 rounded-full bg-surface-container-high p-0.5 flex items-center" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm"></span>
+          </button>
+        </li>
+
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]"></span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Center</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Arcs &amp; survey pillar circles</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Toggle Center snap" class="w-11 h-6 rounded-full bg-surface-container-high p-0.5 flex items-center" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm"></span>
+          </button>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+
+</body></html>

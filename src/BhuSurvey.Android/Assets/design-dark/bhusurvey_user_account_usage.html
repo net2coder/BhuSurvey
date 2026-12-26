@@ -1,0 +1,171 @@
+<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>BhuSurvey — User Account & Usage (Dark)</title><link rel="stylesheet" href="bhusurvey_user_account_usage.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface relative flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <div class="flex flex-col gap-lg">
+      <!-- Atmospheric Soft-Wash Header (matching reference top gradient block) -->
+      <header class="bg-gradient-to-br from-surface-container-high via-secondary-container to-surface-container-low rounded-b-xl px-lg pt-lg pb-xl flex flex-col gap-lg">
+        <!-- Top Row: Circular Avatar + Circular Notification Bell -->
+        <div class="flex items-center justify-between gap-md">
+          <div class="w-11 h-11 rounded-full bg-surface-container border border-outline-variant text-on-surface flex items-center justify-center font-headline text-title-md shadow-sm ring-2 ring-surface-container-lowest">
+            <span data-design-text-token="title-md">RK</span>
+          </div>
+
+          <a href="bhu-preview://screen/bhusurvey_notifications" aria-label="Account notifications" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container text-on-surface shadow-sm hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]"></span>
+            <span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error"></span>
+          </a>
+        </div>
+
+        <!-- Big Friendly Two-Line User Identity Headline -->
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+            Raghavendra Kumar
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            @raghav.surveyor · Field Surveyor
+          </p>
+        </div>
+
+        <!-- Floating White Login Method Pill -->
+        <div class="w-full rounded-full bg-surface-container px-lg py-md flex items-center justify-between gap-sm shadow-sm">
+          <div class="flex items-center gap-sm min-w-0">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0"></span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant truncate">Google · raghav.k@bhusurvey.in</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-on-surface shrink-0"></span>
+        </div>
+      </header>
+
+      <!-- Main Body -->
+      <main class="px-lg flex flex-col gap-xl">
+        <!-- Soft Gradient Status Banner Pill (matching "You have 2 claims in progress") -->
+        <a href="bhu-preview://screen/bhusurvey_drawings_hub" class="w-full rounded-full bg-gradient-to-r from-surface-container-high via-secondary-container to-surface-container-lowest p-sm pr-lg flex items-center justify-between gap-md shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+          <div class="flex items-center gap-md min-w-0">
+            <span class="w-10 h-10 rounded-full bg-surface-container text-primary flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-[20px]"></span>
+            </span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">3 local DWG sheets synced</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-primary shrink-0"></span>
+        </a>
+
+        <!-- Subscription Status Hero Card (matching "3 Upcoming Premiums" card) -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-surface-container p-xl flex flex-col gap-xl shadow-sm border border-outline-variant">
+          <header class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Field Pro Plan · Active</h2>
+              <div class="flex items-center gap-xs text-outline">
+                <span class="material-symbols-outlined text-[16px]"></span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Renews in 35 days</p>
+              </div>
+            </div>
+
+            <!-- Stacked Tilted Card Emblem -->
+            <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+              <div class="w-11 h-12 rounded-md bg-secondary-container rotate-[-10deg] absolute"></div>
+              <div class="w-11 h-12 rounded-md bg-primary text-on-primary rotate-[8deg] relative flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[22px]"></span>
+              </div>
+            </div>
+          </header>
+
+          <footer class="flex items-center justify-between gap-md">
+            <div class="flex items-baseline gap-xs">
+              <span data-design-text-token="headline-lg" class="font-mono text-headline-lg text-on-surface tabular-nums">₹1,499</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">/ yr</span>
+            </div>
+            <!-- COMPONENT: button-primary -->
+            <a href="bhu-preview://screen/bhusurvey_field_pro_plans" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-xl py-sm rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary/90 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Manage Plan</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Current Usage Pastel Pill Chips (matching "Services" horizontal chips) -->
+        <section class="flex flex-col gap-md" aria-labelledby="usage-heading">
+          <h2 id="usage-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Current Usage</h2>
+
+          <div class="flex items-center gap-sm overflow-x-auto pb-xs">
+            <div class="rounded-full bg-secondary-container p-xs pr-lg flex items-center gap-sm shrink-0">
+              <span class="w-9 h-9 rounded-full bg-surface-container text-primary flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[18px]"></span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-secondary-container tabular-nums">3/25 DWG</span>
+            </div>
+
+            <div class="rounded-full bg-success-container p-xs pr-lg flex items-center gap-sm shrink-0">
+              <span class="w-9 h-9 rounded-full bg-surface-container text-success flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[18px]"></span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-success-container tabular-nums">142 Areas</span>
+            </div>
+
+            <div class="rounded-full bg-surface-container-high p-xs pr-lg flex items-center gap-sm shrink-0">
+              <span class="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-[18px]"></span>
+              </span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">48 MB</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Two-Column Visual Cards (matching "Events" section) -->
+        <section class="flex flex-col gap-md" aria-labelledby="workspace-heading">
+          <h2 id="workspace-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Workspace</h2>
+
+          <div class="grid grid-cols-2 gap-md items-stretch">
+            <a href="bhu-preview://screen/bhusurvey_drawing_fonts_shx" class="rounded-xl bg-gradient-to-br from-surface-container-high to-secondary-container p-lg flex flex-col justify-between min-h-[112px] border border-outline-variant hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[24px] text-primary"></span>
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Drawing Fonts</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">12 SHX loaded</p>
+              </div>
+            </a>
+
+            <a href="bhu-preview://screen/bhusurvey_settings_preferences" class="rounded-xl bg-gradient-to-br from-secondary-container to-surface-container-low p-lg flex flex-col justify-between min-h-[112px] border border-outline-variant hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[24px] text-primary"></span>
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kadi Scale</p>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">×0.126263</p>
+              </div>
+            </a>
+          </div>
+
+          <a href="bhu-preview://screen/bhusurvey_developer_help" class="w-full rounded-xl bg-surface-container border border-outline-variant px-lg py-md flex items-center justify-between gap-md shadow-sm hover:border-primary transition-colors duration-state-change">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="w-10 h-10 rounded-full bg-secondary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]"></span>
+              </span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Developer &amp; Help</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline truncate">Support, website &amp; app info</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-outline shrink-0"></span>
+          </a>
+        </section>
+      </main>
+    </div>
+
+    <!-- Floating Forest Emerald Pill Navigation Dock -->
+    <nav aria-label="Main navigation" class="px-lg pb-lg pt-sm">
+      <div class="w-full rounded-full bg-surface-container border border-outline-variant text-on-surface p-xs flex items-center justify-between gap-xs shadow-lg">
+        <a href="bhu-preview://screen/bhusurvey_drawings_hub" aria-label="Drawings" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </a>
+        <a href="bhu-preview://screen/cad_canvas_floating_dock_collapsed" aria-label="CAD Canvas" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </a>
+        <a href="bhu-preview://screen/mouza_store_home" aria-label="Mouza Store" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </a>
+        <a aria-current="page" class="px-lg py-sm rounded-full bg-accent-lime text-on-accent-lime flex items-center gap-xs" aria-disabled="true">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Account</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>

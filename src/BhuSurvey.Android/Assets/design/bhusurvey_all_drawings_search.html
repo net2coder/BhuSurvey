@@ -1,0 +1,116 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>BhuSurvey — All Drawings & Search</title><link rel="stylesheet" href="bhusurvey_all_drawings_search.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <div>
+      <!-- Deep Forest Emerald Curved Header with Search -->
+      <header class="bg-primary text-on-primary rounded-b-xl px-lg pt-lg pb-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <a href="bhu-preview://screen/bhusurvey_drawings_hub" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Drawings Hub" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-secondary text-on-secondary hover:bg-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]"></span>
+            </a>
+            <div>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">All Drawings</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-container tabular-nums">3 drawings · last opened first</p>
+            </div>
+          </div>
+
+          <button type="button" aria-label="Sort drawings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-secondary text-on-secondary hover:bg-on-primary-container transition-colors duration-state-change" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span class="material-symbols-outlined text-[20px]"></span>
+          </button>
+        </div>
+
+        <!-- Search Input Pill -->
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-4"></span>
+          <input type="search" aria-label="Search drawings by filename or format" placeholder="Search by filename or format…" class="w-full pl-11 pr-lg py-md rounded-full bg-surface-container-lowest border-0 font-body text-body-md text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary-container" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+        </div>
+      </header>
+
+      <!-- Filter Chips & Drawing List -->
+      <main class="px-lg py-lg flex flex-col gap-lg">
+        <!-- Filter Row -->
+        <div class="flex items-center gap-sm overflow-x-auto">
+          <button type="button" class="px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span data-design-text-token="label-sm">All (3)</span>
+          </button>
+          <button type="button" class="px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0 hover:bg-surface-container-low" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span data-design-text-token="label-sm">Offline Ready (2)</span>
+          </button>
+          <button type="button" class="px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-sm shrink-0 hover:bg-surface-container-low" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span data-design-text-token="label-sm">Needs Sync (1)</span>
+          </button>
+        </div>
+
+        <!-- Drawings List -->
+        <ul data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant divide-y divide-outline-variant shadow-sm">
+          <!-- Barahi.dwg -->
+          <li>
+            <a href="bhu-preview://screen/cad_canvas_floating_dock_collapsed" class="px-lg py-md flex items-center justify-between gap-md hover:bg-surface-container-low transition-colors duration-state-change">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-11 h-11 rounded-full bg-primary-container flex items-center justify-center shrink-0 text-on-primary-container">
+                  <span class="material-symbols-outlined text-[20px]"></span>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-xs">
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Barahi.dwg</p>
+                    <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm">DWG</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline tabular-nums">Opened today, 8:42 am · 4.2 MB</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-primary shrink-0"></span>
+            </a>
+          </li>
+
+          <!-- Bhilwahi.dwg -->
+          <li>
+            <a href="bhu-preview://screen/cad_canvas_floating_dock_collapsed" class="px-lg py-md flex items-center justify-between gap-md hover:bg-surface-container-low transition-colors duration-state-change">
+              <div class="flex items-center gap-md min-w-0">
+                <div class="w-11 h-11 rounded-full bg-secondary-container flex items-center justify-center shrink-0 text-on-secondary-container">
+                  <span class="material-symbols-outlined text-[20px]"></span>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-xs">
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Bhilwahi.dwg</p>
+                    <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-sm">DWG</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline tabular-nums">Yesterday, 8:19 pm · 3.8 MB</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-outline shrink-0"></span>
+            </a>
+          </li>
+
+          <!-- Madpa.dwg (Unavailable offline) -->
+          <li class="px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-11 h-11 rounded-full bg-error-container flex items-center justify-center shrink-0 text-error">
+                <span class="material-symbols-outlined text-[20px]"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-xs">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Madpa.dwg</p>
+                  <span class="px-sm py-xs rounded-full bg-error-container text-on-error-container font-mono text-mono-sm">DWG</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-error">Unavailable offline · Tap to retry</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Retry syncing Madpa.dwg" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-surface-container-low border border-outline-variant text-primary hover:bg-secondary-container shrink-0" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+              <span class="material-symbols-outlined text-[20px]"></span>
+            </button>
+          </li>
+        </ul>
+      </main>
+    </div>
+
+    <!-- Bottom Action Pill -->
+    <footer class="px-lg pb-lg pt-sm">
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-primary-container text-on-primary-container font-label text-label-lg shadow-sm hover:bg-secondary-container transition-colors duration-state-change" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true"></span>
+        <span data-design-text-token="label-lg">Open Drawing from Device</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

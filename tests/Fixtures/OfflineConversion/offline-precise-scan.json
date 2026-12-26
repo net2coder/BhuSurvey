@@ -1,0 +1,13 @@
+{
+  "pages": 1,
+  "entities": 1476,
+  "warnings": [
+    "Coordinates preserve PDF paper dimensions in feet. The original survey/model scale is not inferred.",
+    "Page 1: Scan tracing is approximate. Check reference distances and fine details. Scanned text is traced as geometry, not recognized as editable text.",
+    "Page 1: Scan rendered at approximately 124 dpi within the mobile memory budget."
+  ],
+  "raster": true,
+  "pageCounts": [
+    1476
+  ]
+}

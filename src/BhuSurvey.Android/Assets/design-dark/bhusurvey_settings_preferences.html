@@ -1,0 +1,105 @@
+<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>BhuSurvey — Settings & Preferences (Dark)</title><link rel="stylesheet" href="bhusurvey_settings_preferences.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-cad-parchment relative flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <!-- Top Emerald Instrument Bar -->
+    <header class="relative z-20 bg-primary-container text-on-primary-container border-b border-outline-variant px-md py-sm flex items-center justify-between gap-sm shadow-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <a href="bhu-preview://screen/bhusurvey_drawing_tools" aria-label="Back to Drawing Tools" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-container-highest shrink-0">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container truncate">Barahi.dwg</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container">Field Workspace</p>
+        </div>
+      </div>
+
+      <div class="px-md py-xs rounded-full bg-secondary-container text-on-secondary-container flex items-center gap-xs shrink-0">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container">KADI</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container tabular-nums">×0.126263</span>
+      </div>
+    </header>
+
+    <!-- Subtle CAD Backdrop -->
+    <main class="relative flex-1 flex items-center justify-center p-md">
+      <svg viewBox="0 0 360 120" class="w-full h-auto block opacity-60" role="img" aria-label="Barahi.dwg boundary preview">
+        <rect x="8" y="8" width="344" height="104" fill="none" stroke="#F87171" stroke-width="1"></rect>
+        <polygon points="58,64 114,26 186,34 224,68 202,102 128,96" fill="none" stroke="#E6ECE8" stroke-width="0.8"></polygon>
+      </svg>
+    </main>
+
+    <!-- Settings & CAD Preferences Sheet -->
+    <section aria-label="Settings and CAD preferences" class="relative z-20 rounded-t-xl bg-surface-container border-t border-outline-variant px-lg pt-md pb-xl flex flex-col gap-md shadow-2xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto"></div>
+
+      <div class="flex items-center justify-between gap-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Settings</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">CAD snap, line weight &amp; system</p>
+        </div>
+        <a href="bhu-preview://screen/cad_canvas_floating_dock_collapsed" class="px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">
+          <span data-design-text-token="label-lg">Done</span>
+        </a>
+      </div>
+
+      <!-- CAD Controls -->
+      <div class="rounded-xl bg-surface border border-outline-variant divide-y divide-outline-variant">
+        <a href="bhu-preview://screen/bhusurvey_object_snap_options" class="px-md py-md flex items-center justify-between gap-md hover:bg-surface-container-high">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[20px] text-primary"></span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Object snap options</span>
+          </div>
+          <div class="flex items-center gap-xs text-outline">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">4 active</span>
+            <span class="material-symbols-outlined text-[18px]"></span>
+          </div>
+        </a>
+
+        <a href="bhu-preview://screen/bhusurvey_drawing_fonts_shx" class="px-md py-md flex items-center justify-between gap-md hover:bg-surface-container-high">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[20px] text-primary"></span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Drawing fonts</span>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-outline"></span>
+        </a>
+
+        <div class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant"></span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Dark canvas</span>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Dark canvas" class="w-11 h-6 rounded-full bg-surface-container-high p-0.5 flex items-center" disabled="" aria-disabled="true" title="Illustrative design reference">
+            <span class="w-5 h-5 rounded-full bg-surface-container shadow-sm"></span>
+          </button>
+        </div>
+
+        <!-- Line Thickness Slider -->
+        <div class="px-md py-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[20px] text-primary"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Line thickness</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums">×2.0</span>
+          </div>
+          <div class="relative w-full h-2 rounded-full bg-surface-container-high flex items-center">
+            <div class="w-2/3 h-full rounded-full bg-primary"></div>
+            <span class="w-4 h-4 rounded-full bg-primary-container border-2 border-primary shadow-sm -ml-2"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- System & Device Info -->
+      <div class="rounded-xl bg-surface-container-high border border-outline-variant p-md flex flex-col gap-xs">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Appearance follows your system theme.</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Animations follow your device's motion settings.</p>
+      </div>
+
+      <!-- Version & Licenses -->
+      <div class="flex items-center justify-between gap-md pt-xs">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">BhuSurvey 1.0.4 · Files stay on device</p>
+        <a href="bhu-preview://screen/bhusurvey_terms_conditions" data-design-text-token="label-sm" class="font-label text-label-sm text-primary underline underline-offset-4 shrink-0">Open-source licenses</a>
+      </div>
+    </section>
+  </div>
+
+
+</body></html>

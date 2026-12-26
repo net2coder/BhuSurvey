@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>app.bhusurvey.viewer</ApplicationId>
+    <ApplicationTitle>BhuSurvey</ApplicationTitle>
+    <ApplicationVersion>22</ApplicationVersion>
+    <ApplicationDisplayVersion>1.8.0</ApplicationDisplayVersion>
+    <AndroidPackageFormats>apk</AndroidPackageFormats>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <AndroidBuildApplicationPackage>true</AndroidBuildApplicationPackage>
+    <!-- Keep the SDK's separate-assembly Debug layout. The .NET 10.0.100
+         debugger runtime stalls worker dispatch with the forced assembly store. -->
+    <AndroidUseAssemblyStore Condition="'$(Configuration)' == 'Debug'">false</AndroidUseAssemblyStore>
+    <AndroidUseAssemblyStore Condition="'$(Configuration)' != 'Debug'">true</AndroidUseAssemblyStore>
+    <AndroidUseSharedRuntime>false</AndroidUseSharedRuntime>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <!-- Use managed JNI registration: avoids stale native marshal tables in incremental multi-ABI builds. -->
+    <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+    <PublishTrimmed>false</PublishTrimmed>
+    <AndroidLinkMode>None</AndroidLinkMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <AndroidAsset Include="../../licenses/*.txt" Link="licenses/%(Filename)%(Extension)" />
+    <ProjectReference Include="../BhuSurvey.Parser/BhuSurvey.Parser.csproj" />
+    <ProjectReference Include="../BhuSurvey.Contracts/BhuSurvey.Contracts.csproj" />
+    <ProjectReference Include="../BhuSurvey.Rendering/BhuSurvey.Rendering.csproj" />
+    <PackageReference Include="SkiaSharp.Views" Version="3.119.4" />
+  </ItemGroup>
+</Project>
+

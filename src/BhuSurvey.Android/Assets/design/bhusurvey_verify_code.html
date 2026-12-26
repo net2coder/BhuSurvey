@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>BhuSurvey — Verify Code</title><link rel="stylesheet" href="bhusurvey_verify_code.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-gradient-to-b from-surface-container-low via-surface to-surface flex flex-col justify-between px-lg py-xl" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <!-- Top Brand & Header -->
+    <header class="flex flex-col gap-lg pt-sm">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <polygon points="5,8 13,4 19,10 16,19 7,17" stroke="#FFFFFF" stroke-width="1.8" fill="#8AE85C" fill-opacity="0.35"></polygon>
+            </svg>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">BhuSurvey</span>
+        </div>
+        <a href="bhu-preview://screen/bhusurvey_reset_password" aria-label="Back to Reset Password" class="w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-outline hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]"></span>
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Verify code</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Enter the 6-digit code sent to <span class="font-label text-label-lg text-on-surface">raghav.k@bhusurvey.in</span>.
+          <a href="bhu-preview://screen/bhusurvey_reset_password" class="font-label text-label-sm text-primary underline underline-offset-4">Change</a>
+        </p>
+      </div>
+    </header>
+
+    <!-- OTP Form Card -->
+    <main class="my-auto py-md">
+      <form class="rounded-xl bg-surface-container-lowest border border-outline-variant p-lg flex flex-col gap-lg shadow-sm">
+        <fieldset class="flex flex-col gap-sm">
+          <legend data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface mb-xs">6-digit verification code</legend>
+          <div class="grid grid-cols-6 gap-sm">
+            <input type="text" inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1" class="w-full h-12 text-center rounded bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface tabular-nums focus:border-primary focus:ring-0" disabled="" aria-disabled="true" title="Upcoming feature — design preview" placeholder="Upcoming">
+            <input type="text" inputmode="numeric" maxlength="1" value="8" aria-label="Digit 2" class="w-full h-12 text-center rounded bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface tabular-nums focus:border-primary focus:ring-0" disabled="" aria-disabled="true" title="Upcoming feature — design preview" placeholder="Upcoming">
+            <input type="text" inputmode="numeric" maxlength="1" value="2" aria-label="Digit 3" class="w-full h-12 text-center rounded bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface tabular-nums focus:border-primary focus:ring-0" disabled="" aria-disabled="true" title="Upcoming feature — design preview" placeholder="Upcoming">
+            <input type="text" inputmode="numeric" maxlength="1" value="9" aria-label="Digit 4" class="w-full h-12 text-center rounded bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface tabular-nums focus:border-primary focus:ring-0" disabled="" aria-disabled="true" title="Upcoming feature — design preview" placeholder="Upcoming">
+            <input type="text" inputmode="numeric" maxlength="1" placeholder="·" aria-label="Digit 5" class="w-full h-12 text-center rounded bg-surface-container-lowest border-2 border-primary font-mono text-mono-lg text-on-surface tabular-nums focus:border-primary focus:ring-0" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <input type="text" inputmode="numeric" maxlength="1" placeholder="·" aria-label="Digit 6" class="w-full h-12 text-center rounded bg-surface-container-low border border-outline-variant font-mono text-mono-lg text-on-surface tabular-nums focus:border-primary focus:ring-0" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+          </div>
+        </fieldset>
+
+        <!-- COMPONENT: button-primary -->
+        <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change" aria-disabled="true" title="Upcoming feature — no action is performed">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg">Verify &amp; Continue</span>
+        </a>
+
+        <!-- Resend Timer Row -->
+        <div class="flex items-center justify-between gap-md pt-xs border-t border-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Didn't receive the code?</span>
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">00:42</span>
+            <button type="button" disabled="" class="font-label text-label-sm text-outline opacity-60 cursor-not-allowed" aria-disabled="true" title="Upcoming feature — design preview">
+              <span data-design-text-token="label-sm">Resend</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <!-- Bottom Sign In Link -->
+    <footer class="text-center">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        Remembered your password?
+        <a class="font-label text-label-lg text-primary underline underline-offset-4" aria-disabled="true" title="Upcoming feature — no action is performed">Sign In</a>
+      </p>
+    </footer>
+  </div>
+
+
+</body></html>

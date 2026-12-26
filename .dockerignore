@@ -1,0 +1,12 @@
+**/bin
+**/obj
+**/App_Data
+artifacts
+**/*.pfx
+**/*.key
+**/*.keystore
+**/*.jks
+**/*.sealed
+**/*.p12
+**/.env*
+**/appsettings.Local.json

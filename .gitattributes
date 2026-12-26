@@ -1,0 +1,8 @@
+# Preserve validated application source and generated converter assets as-is.
+# Vendored upstream sources keep their text/binary rules and use LF for builds.
+* -text
+*.cs diff=csharp
+# Attribute macros must be defined at the repository root, not in vendored trees.
+[attr]tabs whitespace=trailing-space,space-before-tab,indent-with-non-tab,tabwidth=4
+[attr]spaces whitespace=trailing-space,space-before-tab,tabs-in-indent
+[attr]makefile whitespace=trailing-space,space-before-tab,indent-with-non-tab,tabwidth=8

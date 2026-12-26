@@ -1,0 +1,92 @@
+<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>BhuSurvey — Onboarding (Dark)</title><link rel="stylesheet" href="bhusurvey_onboarding.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col justify-between px-xl py-2xl" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <!-- Top Centered Brand Emblem & Headline -->
+    <header class="flex flex-col items-center text-center gap-md pt-md">
+      <div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-primary">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="5,8 13,4 19,10 16,19 7,17" stroke="#8AE85C" stroke-width="1.8" fill="#8AE85C" fill-opacity="0.35"></polygon>
+          <circle cx="5" cy="8" r="2" fill="#8AE85C"></circle>
+          <circle cx="13" cy="4" r="2" fill="#8AE85C"></circle>
+          <circle cx="19" cy="10" r="2" fill="#8AE85C"></circle>
+          <circle cx="16" cy="19" r="2" fill="#8AE85C"></circle>
+          <circle cx="7" cy="17" r="2" fill="#8AE85C"></circle>
+        </svg>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+          Map every boundary.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+          Inspect village DWG sheets, download verified Mouza maps, and measure offline.
+        </p>
+      </div>
+    </header>
+
+    <!-- Airy Sage-Mint Cadastral Map Composition -->
+    <main class="my-auto py-lg">
+      <div class="rounded-xl bg-surface-container-high border border-outline-variant p-md shadow-sm">
+        <svg viewBox="0 0 320 260" class="w-full h-auto block rounded-md bg-surface-container" role="img" aria-label="Cadastral parcel map with active boundary path">
+          <!-- Soft mint land parcels -->
+          <polygon points="18,24 128,16 142,88 32,102" fill="#1E2327" stroke="#131618" stroke-width="3"></polygon>
+          <polygon points="128,16 244,28 232,110 142,88" fill="#171B1E" stroke="#131618" stroke-width="3"></polygon>
+          <polygon points="244,28 308,42 298,136 232,110" fill="#1E2327" stroke="#131618" stroke-width="3"></polygon>
+          <polygon points="32,102 142,88 158,182 44,196" fill="#171B1E" stroke="#131618" stroke-width="3"></polygon>
+          <polygon points="232,110 298,136 286,232 204,212" fill="#1E2327" stroke="#131618" stroke-width="3"></polygon>
+          <polygon points="44,196 158,182 148,248 24,244" fill="#1E2327" stroke="#131618" stroke-width="3"></polygon>
+          <!-- Active Surveyed Parcel -->
+          <polygon points="142,88 232,110 204,212 158,182" fill="#8AE85C" fill-opacity="0.32" stroke="#8AE85C" stroke-width="2.5" stroke-linejoin="round"></polygon>
+          <!-- Survey Vertices -->
+          <g fill="#131618" stroke="#8AE85C" stroke-width="2.5">
+            <circle cx="142" cy="88" r="5"></circle>
+            <circle cx="232" cy="110" r="5"></circle>
+            <circle cx="204" cy="212" r="5"></circle>
+            <circle cx="158" cy="182" r="5"></circle>
+          </g>
+          <!-- Map Pin Markers -->
+          <g transform="translate(86, 48)">
+            <circle cx="0" cy="0" r="7" fill="#8AE85C"></circle>
+            <circle cx="0" cy="0" r="2.5" fill="#8AE85C"></circle>
+          </g>
+          <g transform="translate(264, 72)">
+            <circle cx="0" cy="0" r="7" fill="#8AE85C"></circle>
+            <circle cx="0" cy="0" r="2.5" fill="#8AE85C"></circle>
+          </g>
+          <g transform="translate(178, 138)">
+            <circle cx="0" cy="0" r="9" fill="#8AE85C"></circle>
+            <circle cx="0" cy="0" r="3.5" fill="#131618"></circle>
+          </g>
+        </svg>
+
+        <!-- Compact Readout Strip -->
+        <div class="mt-md px-md py-sm rounded-full bg-surface-container border border-outline-variant flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-success"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Barahi.dwg · Closed</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">99,997.16 kadi²</span>
+        </div>
+      </div>
+
+      <!-- 4-Dot Step Indicator -->
+      <div class="flex items-center justify-center gap-xs mt-xl" aria-label="Step 1 of 4">
+        <span class="w-5 h-1.5 rounded-full bg-primary"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest"></span>
+      </div>
+    </main>
+
+    <!-- Primary Pill CTA + Secondary Link -->
+    <footer class="flex flex-col items-center gap-md">
+      <!-- COMPONENT: button-primary -->
+      <a href="bhu-preview://screen/bhusurvey_drawings_hub" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Get started</span>
+      </a>
+      <a href="bhu-preview://screen/cad_canvas_floating_dock_collapsed" class="font-label text-label-lg text-primary underline underline-offset-4 hover:text-secondary">
+        <span data-design-text-token="label-lg">Explore canvas first</span>
+      </a>
+    </footer>
+  </div>
+
+
+</body></html>

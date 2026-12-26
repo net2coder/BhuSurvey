@@ -1,0 +1,187 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>Mouza Store — Resource Product Card</title><link rel="stylesheet" href="mouza_store_resource_product_card.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-gradient-to-b from-surface-container-low via-surface to-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <div>
+      <!-- Top Bar -->
+      <header class="px-lg pt-lg pb-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <a href="bhu-preview://screen/mouza_store_maps_catalogue" aria-label="Back to Maps Catalogue" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface flex items-center justify-center hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]"></span>
+          </a>
+          <div>
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Mouza Store</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Dumri Kalan · Thana 142</p>
+          </div>
+        </div>
+        <a href="bhu-preview://screen/mouza_store_my_downloads" aria-label="My Downloads" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface flex items-center justify-center hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </a>
+      </header>
+
+      <main class="px-lg pb-xl flex flex-col gap-lg">
+        <!-- Featured Product Card (Reference-inspired layered frame) -->
+        <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-md shadow-lg relative">
+          <!-- Inner Tinted Hero Panel -->
+          <div class="rounded-lg bg-gradient-to-br from-secondary-container via-surface-container-low to-primary-container/30 p-md relative min-h-[248px] flex flex-col justify-between">
+            <!-- Top Status & Options Row -->
+            <div class="flex items-center justify-between gap-sm relative z-10">
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-lowest border border-outline-variant shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-success"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Verified · Ready</span>
+              </span>
+              <button id="card-more-btn" type="button" aria-label="More options" aria-expanded="false" class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface flex items-center justify-center shadow-sm hover:bg-surface-container" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+                <span class="material-symbols-outlined text-[20px]"></span>
+              </button>
+            </div>
+
+            <!-- Overflow Menu -->
+            <div id="card-more-menu" hidden="" class="absolute top-14 right-md z-20 w-48 rounded-md bg-surface-container-lowest border border-outline-variant shadow-xl p-xs flex flex-col gap-xs">
+              <a href="bhu-preview://screen/mouza_store_map_preview_details" class="flex items-center gap-sm px-md py-sm rounded-sm hover:bg-surface-container-low text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-primary"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Inspect CAD Preview</span>
+              </a>
+              <a href="bhu-preview://screen/mouza_store_verification_record" class="flex items-center gap-sm px-md py-sm rounded-sm hover:bg-surface-container-low text-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-primary"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Calibration Record</span>
+              </a>
+              <button id="menu-save-btn" type="button" class="flex items-center gap-sm px-md py-sm rounded-sm hover:bg-surface-container-low text-on-surface text-left" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+                <span class="material-symbols-outlined text-[18px] text-primary"></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Save to Shortlist</span>
+              </button>
+            </div>
+
+            <!-- Central Cadastral Visual + Floating Badges -->
+            <div class="relative my-sm flex items-center justify-center">
+              <!-- Cadastral Sheet Graphic -->
+              <div class="w-56 h-36 rounded-md bg-cad-parchment border border-outline-variant shadow-md p-sm flex items-center justify-center">
+                <svg viewBox="0 0 220 130" class="w-full h-full" role="img" aria-label="Dumri Kalan Sheet 01 calibrated cadastral map">
+                  <rect x="4" y="4" width="212" height="122" fill="none" stroke="#C94A4A" stroke-width="1.2"></rect>
+                  <g stroke="#14221C" stroke-width="1" fill="#D6EFE2" fill-opacity="0.55">
+                    <polygon points="24,96 58,24 128,28 176,68 154,108 66,112"></polygon>
+                  </g>
+                  <g stroke="#14221C" stroke-width="0.8">
+                    <line x1="58" y1="24" x2="84" y2="110"></line>
+                    <line x1="96" y1="26" x2="112" y2="109"></line>
+                    <line x1="128" y1="28" x2="138" y2="108"></line>
+                    <line x1="36" y1="66" x2="168" y2="70"></line>
+                  </g>
+                  <circle cx="154" cy="48" r="14" fill="#8AE85C" fill-opacity="0.35" stroke="#114B35" stroke-width="1"></circle>
+                  <text x="64" y="54" font-family="Spline Sans Mono" font-size="9" fill="#114B35">141</text>
+                  <text x="104" y="58" font-family="Spline Sans Mono" font-size="9" fill="#114B35">142</text>
+                  <text x="116" y="92" font-family="Spline Sans Mono" font-size="9" fill="#114B35">143</text>
+                </svg>
+              </div>
+
+              <!-- Floating Feature Pill Left -->
+              <div class="absolute -top-2 left-0 px-md py-xs rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px] text-primary"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Calibrated DWG</span>
+              </div>
+
+              <!-- Floating Feature Pill Right -->
+              <div class="absolute bottom-2 right-0 px-md py-xs rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm flex items-center gap-xs">
+                <span class="material-symbols-outlined text-[16px] text-primary"></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Feet · ±0.42 ft</span>
+              </div>
+            </div>
+
+            <!-- Subtle Bottom Annotation -->
+            <div class="flex items-center justify-between gap-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-secondary-container">Sheet 01 · v1.2 · 4.6 MB</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container shrink-0">Instant Import</span>
+            </div>
+          </div>
+
+          <!-- Card Footer: Title, Price Tag & Buy Now CTA -->
+          <div class="pt-md px-xs pb-xs flex items-end justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">Dumri Kalan — Sheet 01</h2>
+              <p id="selected-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Single Sheet DWG · Thana 142</p>
+              <div class="flex items-baseline gap-sm pt-xs">
+                <span id="price-value" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">₹149</span>
+                <span id="price-strike" data-design-text-token="body-sm" class="font-body text-body-sm text-outline line-through tabular-nums">₹249</span>
+                <span id="price-tag" data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">40% off</span>
+              </div>
+            </div>
+
+            <a id="buy-now-cta" href="bhu-preview://screen/mouza_store_checkout_payment" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-secondary shrink-0" aria-label="Preview upcoming checkout">
+              <span class="material-symbols-outlined text-[18px]"></span>
+              <span data-design-text-token="label-lg">Buy Now</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Other Options: Edition & Format Selector -->
+        <section class="flex flex-col gap-sm" aria-label="Purchase and format options">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Other Options</h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Select license</span>
+          </div>
+
+          <div class="flex flex-col gap-sm">
+            <!-- Option 1: Single Sheet DWG -->
+            <button type="button" data-option="single" data-price="₹149" data-strike="₹249" data-tag="40% off" data-sub="Single Sheet DWG · Thana 142" data-cta="Buy Now" class="option-card w-full text-left rounded-lg bg-surface-container-lowest border-2 border-primary p-md flex items-center justify-between gap-md" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+              <div class="flex items-center gap-md">
+                <span class="w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]"></span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Single Sheet DWG</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Calibrated .dwg · Feet · v1.2</p>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums shrink-0">₹149</span>
+            </button>
+
+            <!-- Option 2: DWG + DXF + PDF Bundle -->
+            <button type="button" data-option="bundle" data-price="₹199" data-strike="₹349" data-tag="Best value" data-sub="DWG + DXF + PDF Pack · Thana 142" data-cta="Buy Bundle" class="option-card w-full text-left rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex items-center justify-between gap-md hover:bg-surface-container-low" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+              <div class="flex items-center gap-md">
+                <span class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]"></span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">DWG + DXF + PDF Bundle</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Complete field &amp; CAD pack</p>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹199</span>
+            </button>
+
+            <!-- Option 3: Included with Field Pro -->
+            <button type="button" data-option="pro" data-price="₹0" data-strike="₹149" data-tag="Field Pro" data-sub="Included with Field Pro Pass" data-cta="Download Free" class="option-card w-full text-left rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex items-center justify-between gap-md hover:bg-surface-container-low" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+              <div class="flex items-center gap-md">
+                <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]"></span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Unlock with Field Pro</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Unlimited Mouza downloads</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0">Included</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Secondary Actions Row -->
+        <section class="grid grid-cols-3 gap-sm" aria-label="Quick actions">
+          <a href="bhu-preview://screen/mouza_store_map_preview_details" class="min-h-[44px] rounded-full bg-surface-container-lowest border border-outline-variant px-md py-sm flex items-center justify-center gap-xs text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[18px] text-primary"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Preview</span>
+          </a>
+          <a href="bhu-preview://screen/mouza_store_verification_record" class="min-h-[44px] rounded-full bg-surface-container-lowest border border-outline-variant px-md py-sm flex items-center justify-center gap-xs text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[18px] text-primary"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+          </a>
+          <button id="save-toggle-btn" type="button" class="min-h-[44px] rounded-full bg-surface-container-lowest border border-outline-variant px-md py-sm flex items-center justify-center gap-xs text-on-surface hover:bg-surface-container-low" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span id="save-toggle-icon" class="material-symbols-outlined text-[18px] text-primary"></span>
+            <span id="save-toggle-label" data-design-text-token="label-sm" class="font-label text-label-sm">Save</span>
+          </button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  
+
+
+</body></html>

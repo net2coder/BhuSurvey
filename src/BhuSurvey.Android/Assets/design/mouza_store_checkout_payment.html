@@ -1,0 +1,129 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>Mouza Store — Checkout & Payment</title><link rel="stylesheet" href="mouza_store_checkout_payment.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <div>
+      <!-- Contextual Header -->
+      <header class="bg-primary text-on-primary rounded-b-xl px-lg pt-lg pb-xl flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <a href="bhu-preview://screen/mouza_store_resource_product_card" aria-label="Back to Product Card" class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center hover:bg-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]"></span>
+          </a>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Checkout</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-container">Dumri Kalan · Verified Resource</p>
+          </div>
+        </div>
+        <span class="px-md py-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">Instant</span>
+      </header>
+
+      <main class="px-lg py-lg flex flex-col gap-lg">
+        <!-- Order Summary Card -->
+        <section class="rounded-xl bg-surface-container-lowest border border-outline-variant p-lg flex flex-col gap-md shadow-sm" aria-label="Order summary">
+          <div class="flex items-center gap-md">
+            <div class="w-14 h-14 rounded-lg bg-gradient-to-br from-secondary-container to-primary-container/30 border border-outline-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px] text-primary"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Dumri Kalan — Sheet 01</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Single Sheet DWG · Thana 142 · v1.2</p>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹149</span>
+          </div>
+
+          <!-- Field Pro Pass Toggle -->
+          <div class="rounded-lg bg-surface-container-low border border-outline-variant p-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-primary"></span>
+              <div>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Use Field Pro Pass</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Save ₹149 with active plan</p>
+              </div>
+            </div>
+            <button id="pro-toggle" type="button" role="switch" aria-checked="false" aria-label="Use Field Pro Pass" class="w-12 h-7 rounded-full bg-surface-container-high p-xs flex items-center transition-colors duration-state-change" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+              <span id="pro-knob" class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <!-- Price Breakdown -->
+          <dl class="border-t border-outline-variant pt-md flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Resource License</dt>
+              <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">₹149.00</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Field Pro Discount</dt>
+              <dd id="discount-amount" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">₹0.00</dd>
+            </div>
+            <div class="flex items-center justify-between pt-xs border-t border-outline-variant">
+              <dt data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total Payable</dt>
+              <dd id="total-amount" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">₹149.00</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Payment Method Selector -->
+        <section id="payment-section" class="flex flex-col gap-sm" aria-label="Payment method">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Payment Method</h2>
+
+          <div class="flex flex-col gap-sm">
+            <button type="button" data-method="upi" class="pay-method w-full text-left rounded-lg bg-surface-container-lowest border-2 border-primary p-md flex items-center justify-between gap-md" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+              <div class="flex items-center gap-md">
+                <span class="w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]"></span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">UPI (GPay / PhonePe / Paytm)</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Instant verification</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-primary pay-check"></span>
+            </button>
+
+            <button type="button" data-method="card" class="pay-method w-full text-left rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex items-center justify-between gap-md hover:bg-surface-container-low" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+              <div class="flex items-center gap-md">
+                <span class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]"></span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Debit / Credit Card</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Visa, Mastercard, RuPay</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-outline-variant pay-check"></span>
+            </button>
+
+            <button type="button" data-method="wallet" class="pay-method w-full text-left rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex items-center justify-between gap-md hover:bg-surface-container-low" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+              <div class="flex items-center gap-md">
+                <span class="w-10 h-10 rounded-md bg-surface-container-low text-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]"></span>
+                </span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">BhuSurvey Wallet</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Balance: ₹320.00</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-outline-variant pay-check"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Trust Signal -->
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant p-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-success shrink-0"></span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Verified Mouza resource · Instant CAD import &amp; offline access after payment.</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom Pay CTA -->
+    <footer class="px-lg pb-lg pt-sm bg-surface border-t border-outline-variant">
+      <a id="pay-cta" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-secondary" aria-disabled="true" title="Upcoming feature — no action is performed">
+        <span class="material-symbols-outlined text-[20px]"></span>
+        <span id="pay-cta-label" data-design-text-token="label-lg">Pay ₹149 &amp; Import</span>
+      </a>
+    </footer>
+  </div>
+
+  
+
+
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "pages": 1,
+  "entities": 2,
+  "warnings": [
+    "Coordinates preserve PDF paper dimensions in feet. The original survey/model scale is not inferred.",
+    "Page 1: PDF clipping is not reconstructed. Review geometry near crop and clip boundaries.",
+    "Page 1: PDF warning: invalid marked content sequence / clip nesting"
+  ],
+  "raster": false,
+  "pageCounts": [
+    2
+  ]
+}

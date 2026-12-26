@@ -1,0 +1,15 @@
+BhuSurvey offline PDF to DWG converter, version 1.4.0
+
+Independent adaptation of ConvertCAD by abdelhaouari-AE (AGPL-3.0-only),
+commit c6a457a432b8f0d91c4e5e742064ded1f4f721b7.
+MuPDF 1.28.6, Artifex Software (AGPL-3.0-or-later).
+@tarikjabiri/dxf 2.10.1 (MIT). Binary DWG writing: ACadSharp 3.8.67 (MIT).
+
+The adapted engine and new integration code are provided under AGPL-3.0-only.
+Dependencies retain their original licenses. Full license texts appear in this
+screen. Corresponding source and build instructions accompany this test APK in
+BhuSurvey-1.4.0-Source.zip; engine/NOTICE.md identifies the upstream revisions.
+Retain and provide corresponding source when redistributing the combined app.
+
+No warranty of geometric fidelity or suitability for survey decisions is made.
+Review conversion notes and verify reference distances against original records.

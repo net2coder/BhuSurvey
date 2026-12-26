@@ -1,0 +1,11 @@
+# Define macro for whitespace settings:
+# Defined in the BhuSurvey root: [attr]tabs	whitespace=trailing-space,space-before-tab,indent-with-non-tab
+
+*		text=auto
+Makefile	tabs
+*.[ch]		tabs
+*.js		tabs
+
+# BhuSurvey vendoring: retain full source in Git archives and portable text files.
+* -export-ignore -export-subst eol=lf
+** -export-ignore -export-subst eol=lf

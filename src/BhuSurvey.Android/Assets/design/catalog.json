@@ -1,0 +1,202 @@
+[
+  {
+    "Id": "bhusurvey_all_drawings_search",
+    "Title": "All Drawings & Search",
+    "Upcoming": false
+  },
+  {
+    "Id": "bhusurvey_create_account",
+    "Title": "Create Account",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_developer_help",
+    "Title": "Developer & Help",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_drawings_hub",
+    "Title": "Drawings Hub",
+    "Upcoming": false
+  },
+  {
+    "Id": "bhusurvey_drawing_diagnostics",
+    "Title": "Drawing Diagnostics",
+    "Upcoming": false
+  },
+  {
+    "Id": "bhusurvey_drawing_fonts_shx",
+    "Title": "Drawing Fonts (SHX)",
+    "Upcoming": false
+  },
+  {
+    "Id": "bhusurvey_drawing_tools",
+    "Title": "Drawing Tools",
+    "Upcoming": false
+  },
+  {
+    "Id": "bhusurvey_field_capabilities",
+    "Title": "Field Capabilities",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_field_pro_plans",
+    "Title": "Field Pro Plans",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_field_pro_unlocked",
+    "Title": "Field Pro Unlocked",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_notifications",
+    "Title": "Notifications",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_object_snap_options",
+    "Title": "Object Snap Options",
+    "Upcoming": false
+  },
+  {
+    "Id": "bhusurvey_onboarding",
+    "Title": "Onboarding",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_onboarding_field_preview",
+    "Title": "Onboarding (Field Preview)",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_one_time_offer",
+    "Title": "One-Time Offer",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_premium_onboarding",
+    "Title": "Premium Onboarding",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_push_notification_layout",
+    "Title": "Push Notification Layout",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_reset_password",
+    "Title": "Reset Password",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_settings_preferences",
+    "Title": "Settings & Preferences",
+    "Upcoming": false
+  },
+  {
+    "Id": "bhusurvey_sign_in",
+    "Title": "Sign In",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_terms_conditions",
+    "Title": "Terms & Privacy Policy",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_user_account_usage",
+    "Title": "User Account & Usage",
+    "Upcoming": true
+  },
+  {
+    "Id": "bhusurvey_verify_code",
+    "Title": "Verify Code",
+    "Upcoming": true
+  },
+  {
+    "Id": "cad_canvas_contextual_loading_layers",
+    "Title": "CAD Canvas — Contextual Loading & Layers",
+    "Upcoming": false
+  },
+  {
+    "Id": "cad_canvas_floating_dock_collapsed",
+    "Title": "CAD Canvas — Floating Dock Collapsed",
+    "Upcoming": false
+  },
+  {
+    "Id": "cad_canvas_floating_dock_expanded_measure",
+    "Title": "CAD Canvas — Floating Dock Expanded (Measure)",
+    "Upcoming": false
+  },
+  {
+    "Id": "mouza_store_bantwara_layouts",
+    "Title": "Mouza Store — Bantwara Layouts",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_bantwara_preview",
+    "Title": "Mouza Store — Bantwara Preview",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_checkout_payment",
+    "Title": "Mouza Store — Checkout & Payment",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_download_import",
+    "Title": "Mouza Store — Download & Import",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_dumri_kalan",
+    "Title": "Mouza Store — Dumri Kalan",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_home",
+    "Title": "Mouza Store — Home",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_location_search",
+    "Title": "Mouza Store — Location & Search",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_maps_catalogue",
+    "Title": "Mouza Store — Maps Catalogue",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_map_preview_details",
+    "Title": "Mouza Store — Map Preview & Details",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_my_downloads",
+    "Title": "Mouza Store — My Downloads",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_report_layouts",
+    "Title": "Mouza Store — Report Layouts",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_report_preview",
+    "Title": "Mouza Store — Report Preview",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_resource_product_card",
+    "Title": "Mouza Store — Resource Product Card",
+    "Upcoming": true
+  },
+  {
+    "Id": "mouza_store_verification_record",
+    "Title": "Mouza Store — Verification Record",
+    "Upcoming": true
+  }
+]

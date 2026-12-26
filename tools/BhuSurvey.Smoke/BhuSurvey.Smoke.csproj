@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/BhuSurvey.Parser/BhuSurvey.Parser.csproj" /><ProjectReference Include="../../src/BhuSurvey.Rendering/BhuSurvey.Rendering.csproj" /></ItemGroup>
+</Project>

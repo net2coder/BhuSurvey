@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="BaseAppTheme" parent="android:style/Theme.Material.NoActionBar">
+    <item name="android:fontFamily">@font/reddit_sans</item>
+    <item name="android:colorAccent">#8AE85C</item>
+    <item name="android:textColorPrimary">#F2F5F3</item>
+    <item name="android:textColorSecondary">#A3ADB2</item>
+    <item name="android:colorControlNormal">#A3ADB2</item>
+    <item name="android:colorBackground">#0B0D0E</item>
+    <item name="android:colorBackgroundFloating">#171B1E</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowLightNavigationBar">false</item>
+    <item name="android:windowBackground">#0B0D0E</item>
+    <item name="android:statusBarColor">#131618</item>
+    <item name="android:navigationBarColor">#131618</item>
+    <item name="android:windowActionModeOverlay">true</item>
+    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+  </style>
+  <style name="AppTheme" parent="BaseAppTheme" />
+</resources>

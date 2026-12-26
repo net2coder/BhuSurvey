@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>BhuSurvey — Push Notification Layout</title><link rel="stylesheet" href="bhusurvey_push_notification_layout.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-gradient-to-b from-primary via-secondary to-primary flex flex-col justify-between px-lg py-2xl" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <!-- Lock Screen Clock Header -->
+    <header class="flex flex-col items-center text-center gap-xs pt-md">
+      <span class="material-symbols-outlined text-[22px] text-primary-container mb-xs"></span>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-container">Thursday, 10 December</p>
+      <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-primary tabular-nums">20:23</h1>
+    </header>
+
+    <!-- Push Notification Stack -->
+    <main class="my-auto py-lg flex flex-col gap-md">
+      <!-- Expanded Rich Sync Push Notification -->
+      <article class="rounded-xl bg-surface-container-lowest/95 border border-outline-variant p-lg flex flex-col gap-md shadow-xl">
+        <header class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="w-6 h-6 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <polygon points="5,8 13,4 19,10 16,19 7,17" stroke="#FFFFFF" stroke-width="2" fill="#8AE85C" fill-opacity="0.4"></polygon>
+              </svg>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">BhuSurvey</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">now</span>
+        </header>
+
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Barahi.dwg ready offline</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            4 cadastral layers and 1,420 vectors are indexed for field inspection.
+          </p>
+        </div>
+
+        <footer class="flex items-center gap-sm pt-xs">
+          <a href="bhu-preview://screen/cad_canvas_floating_dock_collapsed" class="flex-1 py-sm px-md rounded-full bg-primary text-on-primary font-label text-label-sm text-center hover:bg-secondary">
+            <span data-design-text-token="label-sm">Open Drawing</span>
+          </a>
+          <button type="button" class="flex-1 py-sm px-md rounded-full bg-surface-container-low text-on-surface font-label text-label-sm hover:bg-surface-container" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span data-design-text-token="label-sm">Dismiss</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Compact Boundary Saved Push Notification -->
+      <article class="rounded-xl bg-surface-container-lowest/95 border border-outline-variant p-lg flex flex-col gap-xs shadow-lg">
+        <header class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="w-6 h-6 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[14px]"></span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">BhuSurvey</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">12m ago</span>
+        </header>
+
+        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Boundary saved · 99,997.16 kadi²</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Plot #418 verified in Barahi.dwg Field Workspace.</p>
+      </article>
+
+      <!-- Offline Sync Warning Push Notification -->
+      <article class="rounded-xl bg-surface-container-lowest/95 border border-outline-variant p-lg flex flex-col gap-xs shadow-lg">
+        <header class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="w-6 h-6 rounded-sm bg-error text-on-error flex items-center justify-center">
+              <span class="material-symbols-outlined text-[14px]"></span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">BhuSurvey</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">2h ago</span>
+        </header>
+
+        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Madpa.dwg needs local sync</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tap to download before heading into low-signal areas.</p>
+      </article>
+    </main>
+
+    <!-- Bottom Lock Screen Bar -->
+    <footer class="flex items-center justify-between px-md">
+      <span class="w-11 h-11 rounded-full bg-surface-container-lowest/20 text-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]"></span>
+      </span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary">Swipe up to open BhuSurvey</span>
+      <span class="w-11 h-11 rounded-full bg-surface-container-lowest/20 text-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]"></span>
+      </span>
+    </footer>
+  </div>
+
+
+</body></html>

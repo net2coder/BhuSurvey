@@ -1,0 +1,127 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>CAD Canvas — Floating Dock Expanded (Measure)</title><link rel="stylesheet" href="cad_canvas_floating_dock_expanded_measure.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-cad-parchment relative flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <!-- Top Emerald Instrument Bar (Identical Shell) -->
+    <header class="relative z-20 bg-primary text-on-primary px-md py-sm flex items-center justify-between gap-sm shadow-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <!-- COMPONENT: button-icon -->
+        <a href="bhu-preview://screen/bhusurvey_drawings_hub" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Drawings Hub" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-secondary text-on-secondary hover:bg-on-primary-container shrink-0">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-primary truncate">Barahi.dwg</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-container">Field Workspace</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-xs shrink-0">
+        <button type="button" class="px-md py-xs rounded-full bg-secondary text-on-secondary flex items-center gap-xs hover:bg-on-primary-container" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary">KADI</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary tabular-nums">×0.126263</span>
+        </button>
+        <button type="button" aria-label="Drawing tools" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-secondary text-on-secondary hover:bg-on-primary-container" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CAD Canvas with Active Measured Parcel -->
+    <main class="relative flex-1 flex items-center justify-center px-md pt-sm">
+      <svg viewBox="0 0 360 300" class="w-full h-auto block" role="img" aria-label="Measured parcel boundary on Barahi.dwg">
+        <rect x="4" y="8" width="352" height="280" fill="none" stroke="#C94A4A" stroke-width="1"></rect>
+        <rect x="14" y="18" width="332" height="260" fill="none" stroke="#14221C" stroke-width="0.9"></rect>
+        <rect x="282" y="18" width="64" height="260" fill="none" stroke="#14221C" stroke-width="0.8"></rect>
+        <g stroke="#14221C" stroke-width="0.7" fill="none">
+          <polygon points="48,125 104,84 176,92 214,128 202,192 238,204 228,238 138,214 56,176"></polygon>
+          <line x1="78" y1="104" x2="86" y2="188"></line>
+          <line x1="104" y1="84" x2="112" y2="202"></line>
+          <line x1="176" y1="92" x2="170" y2="222"></line>
+        </g>
+        <!-- Active Measured Polygon -->
+        <polygon points="112,88 176,92 170,222 138,214" fill="#8AE85C" fill-opacity="0.35" stroke="#114B35" stroke-width="2.2"></polygon>
+        <g fill="#FFFFFF" stroke="#114B35" stroke-width="2">
+          <circle cx="112" cy="88" r="4"></circle>
+          <circle cx="176" cy="92" r="4"></circle>
+          <circle cx="170" cy="222" r="4"></circle>
+          <circle cx="138" cy="214" r="4"></circle>
+        </g>
+      </svg>
+    </main>
+
+    <!-- Expanded White Measure Card + Emerald Pill Dock -->
+    <section aria-label="Measurement controls" class="relative z-20 px-lg pb-lg flex flex-col gap-md">
+      <div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-lg flex flex-col gap-md shadow-xl">
+        <!-- Segmented Mode Switch + Collapse -->
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex-1 grid grid-cols-2 gap-xs p-xs rounded-full bg-surface-container-low border border-outline-variant">
+            <button type="button" class="py-sm px-md rounded-full flex items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+              <span class="material-symbols-outlined text-[16px]"></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Distance</span>
+            </button>
+            <button type="button" aria-pressed="true" class="py-sm px-md rounded-full bg-primary text-on-primary flex items-center justify-center gap-xs" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+              <span class="material-symbols-outlined text-[16px]"></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Area · Auto</span>
+            </button>
+          </div>
+          <a href="bhu-preview://screen/cad_canvas_floating_dock_collapsed" aria-label="Collapse measure dock" class="w-[40px] h-[40px] rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]"></span>
+          </a>
+        </div>
+
+        <!-- Readout Card -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-md bg-surface-container-low border border-outline-variant px-lg py-md flex flex-col gap-xs">
+          <header class="flex items-center justify-between gap-md">
+            <div>
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-outline">Verified Boundary</h2>
+              <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">99,997.16</p>
+            </div>
+            <span class="px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">kadi²</span>
+          </header>
+          <div class="flex items-center gap-xs text-success">
+            <span class="material-symbols-outlined text-[16px]"></span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-success">Closed boundary detected</p>
+          </div>
+        </article>
+
+        <!-- Action Row -->
+        <div class="flex items-center gap-sm">
+          <button type="button" aria-label="Undo vertex" class="w-[44px] h-[44px] rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center text-outline hover:text-on-surface shrink-0" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span class="material-symbols-outlined text-[20px]"></span>
+          </button>
+          <button type="button" aria-label="Redo vertex" class="w-[44px] h-[44px] rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary hover:bg-surface-container shrink-0" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span class="material-symbols-outlined text-[20px]"></span>
+          </button>
+          <a href="bhu-preview://screen/cad_canvas_floating_dock_collapsed" class="flex-1 min-h-[44px] rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center font-label text-label-lg text-on-surface hover:bg-surface-container">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-secondary" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span data-design-text-token="label-lg">Finish</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Floating Emerald Pill Dock -->
+      <nav aria-label="CAD canvas tools" class="w-full rounded-full bg-primary text-on-primary p-xs flex items-center justify-between gap-xs shadow-lg">
+        <a href="bhu-preview://screen/bhusurvey_drawings_hub" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-primary hover:bg-secondary">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </a>
+        <a href="bhu-preview://screen/cad_canvas_contextual_loading_layers" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-primary hover:bg-secondary">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </a>
+        <button type="button" aria-pressed="true" class="px-lg py-sm rounded-full bg-primary-container text-on-primary-container flex items-center justify-center gap-xs" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+          <span class="material-symbols-outlined text-[20px]"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Measure</span>
+        </button>
+        <button type="button" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-primary hover:bg-secondary" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </button>
+        <button type="button" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-primary hover:bg-secondary" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </button>
+      </nav>
+    </section>
+  </div>
+
+
+</body></html>

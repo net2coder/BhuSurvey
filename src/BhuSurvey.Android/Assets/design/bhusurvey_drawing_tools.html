@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>BhuSurvey — Drawing Tools</title><link rel="stylesheet" href="bhusurvey_drawing_tools.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-cad-parchment relative flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <!-- Top Emerald Instrument Bar -->
+    <header class="relative z-20 bg-primary text-on-primary px-md py-sm flex items-center justify-between gap-sm shadow-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <a href="bhu-preview://screen/bhusurvey_drawings_hub" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Drawings Hub" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-secondary text-on-secondary hover:bg-on-primary-container shrink-0">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-primary truncate">Barahi.dwg</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-container">Field Workspace</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-xs shrink-0">
+        <div class="px-md py-xs rounded-full bg-secondary text-on-secondary flex items-center gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary">KADI</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary tabular-nums">×0.126263</span>
+        </div>
+        <a href="bhu-preview://screen/cad_canvas_floating_dock_collapsed" aria-label="Close drawing tools" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-[20px]"></span>
+        </a>
+      </div>
+    </header>
+
+    <!-- CAD Geometry Preview Behind Sheet -->
+    <main class="relative flex-1 flex items-center justify-center p-md">
+      <svg viewBox="0 0 360 190" class="w-full h-auto block opacity-75" role="img" aria-label="Barahi.dwg cadastral parcel lines">
+        <rect x="4" y="8" width="352" height="174" fill="none" stroke="#C94A4A" stroke-width="1"></rect>
+        <rect x="14" y="18" width="332" height="154" fill="none" stroke="#14221C" stroke-width="0.9"></rect>
+        <g stroke="#14221C" stroke-width="0.7" fill="none">
+          <polygon points="48,84 104,46 176,54 214,88 202,144 238,154 228,166 138,154 56,128"></polygon>
+          <line x1="78" y1="66" x2="86" y2="140"></line>
+          <line x1="104" y1="46" x2="112" y2="148"></line>
+          <line x1="176" y1="54" x2="170" y2="152"></line>
+        </g>
+      </svg>
+    </main>
+
+    <!-- Drawing Tools Bottom Sheet -->
+    <section aria-label="Drawing tools" class="relative z-20 rounded-t-xl bg-surface-container-lowest border-t border-outline-variant px-lg pt-md pb-xl flex flex-col gap-md shadow-2xl">
+      <div class="w-10 h-1 rounded-full bg-outline-variant mx-auto"></div>
+
+      <div class="flex items-center justify-between gap-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Drawing Tools</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Units, scale, fonts &amp; diagnostics</p>
+        </div>
+        <a href="bhu-preview://screen/cad_canvas_floating_dock_collapsed" class="px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-secondary">
+          <span data-design-text-token="label-lg">Done</span>
+        </a>
+      </div>
+
+      <!-- Tool Rows -->
+      <ul data-component-id="list-leading-icon" data-component-type="list" data-component-variant="with-leading-icon" class="w-full rounded-xl bg-surface border border-outline-variant divide-y divide-outline-variant">
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]"></span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Drawing units</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">kadi</span>
+        </li>
+
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]"></span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Reference scale</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">×0.126263</span>
+        </li>
+
+        <li>
+          <a href="bhu-preview://screen/bhusurvey_drawing_fonts_shx" class="px-md py-md flex items-center justify-between gap-md hover:bg-surface-container-low">
+            <div class="flex items-center gap-md">
+              <span class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]"></span>
+              </span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Drawing fonts</span>
+            </div>
+            <div class="flex items-center gap-xs text-outline">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">2 SHX</span>
+              <span class="material-symbols-outlined text-[18px]"></span>
+            </div>
+          </a>
+        </li>
+
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]"></span>
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Switch to dark canvas</span>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Switch to dark canvas" class="w-11 h-6 rounded-full bg-surface-container-high p-0.5 flex items-center transition-colors" disabled="" aria-disabled="true" title="Upcoming feature — design preview">
+            <span class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm"></span>
+          </button>
+        </li>
+
+        <li>
+          <a href="bhu-preview://screen/bhusurvey_settings_preferences" class="px-md py-md flex items-center justify-between gap-md hover:bg-surface-container-low">
+            <div class="flex items-center gap-md">
+              <span class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]"></span>
+              </span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Settings</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-outline"></span>
+          </a>
+        </li>
+
+        <li>
+          <a href="bhu-preview://screen/bhusurvey_drawing_diagnostics" class="px-md py-md flex items-center justify-between gap-md hover:bg-surface-container-low">
+            <div class="flex items-center gap-md">
+              <span class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]"></span>
+              </span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Drawing details &amp; diagnostics</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-outline"></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,28 @@
+**/bin/
+**/obj/
+**/node_modules/
+.vs/
+.idea/
+*.user
+# Build packages, device captures, local QA output and source snapshots.
+/artifacts/
+/engine/artifacts/
+/tools/pdf-api/
+/tools/PdfProbe/
+**/ErrorReports/
+**/TestResults/
+**/.venv/
+**/__pycache__/
+*.apk
+*.aab
+# Runtime data and deployment/signing credentials never belong in history.
+**/App_Data/
+**/*.sealed
+**/*.pfx
+**/appsettings.Local.json
+**/*.p12
+**/*.key
+**/*.keystore
+**/*.jks
+**/.env*
+**/local.properties

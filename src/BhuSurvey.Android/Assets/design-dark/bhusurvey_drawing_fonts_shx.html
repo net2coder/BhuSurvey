@@ -1,0 +1,82 @@
+<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self' 'unsafe-inline';font-src 'self';img-src data:;script-src 'none';form-action 'none';connect-src 'none';frame-src 'none'"><title>BhuSurvey — Drawing Fonts (SHX) (Dark)</title><link rel="stylesheet" href="bhusurvey_drawing_fonts_shx.css"></head><body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen" style="min-height: 100vh; height: auto;">
+    <div>
+      <!-- Deep Forest Emerald Curved Header -->
+      <header class="bg-primary-container text-on-primary-container border-b border-outline-variant rounded-b-xl px-lg pt-lg pb-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <a href="bhu-preview://screen/bhusurvey_drawing_tools" aria-label="Back to Drawing Tools" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]"></span>
+            </a>
+            <div>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-container">Drawing Fonts</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary-container">SHX &amp; Devanagari text rendering</p>
+            </div>
+          </div>
+          <span data-design-text-token="mono-sm" class="px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">SHX</span>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-accent-lime text-on-accent-lime font-label text-label-lg shadow-sm hover:bg-primary transition-colors duration-state-change" disabled="" aria-disabled="true" title="Illustrative design reference">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg">Import .SHX Font</span>
+        </button>
+      </header>
+
+      <!-- Font Sections -->
+      <main class="px-lg py-lg flex flex-col gap-xl">
+        <!-- Active Fonts -->
+        <section class="flex flex-col gap-sm" aria-labelledby="active-fonts-heading">
+          <div class="flex items-center justify-between">
+            <h2 id="active-fonts-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Active in Barahi.dwg</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">2 loaded</span>
+          </div>
+
+          <ul class="w-full rounded-xl bg-surface-container border border-outline-variant divide-y divide-outline-variant shadow-sm">
+            <li class="px-lg py-md flex items-center justify-between gap-md">
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">kruti_dev_010.shx</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Devanagari Khasra labels · 312 KB</p>
+              </div>
+              <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Loaded</span>
+            </li>
+
+            <li class="px-lg py-md flex items-center justify-between gap-md">
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">simplex.shx</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Dimensions &amp; parcel IDs · 48 KB</p>
+              </div>
+              <span class="px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Loaded</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Fallback Mapping -->
+        <section class="flex flex-col gap-sm" aria-labelledby="fallback-fonts-heading">
+          <div class="flex items-center justify-between">
+            <h2 id="fallback-fonts-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fallback Mapping</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline">1 mapped</span>
+          </div>
+
+          <div class="rounded-xl bg-surface-container border border-outline-variant p-lg flex items-center justify-between gap-md shadow-sm">
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">chanakya.shx</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Used in PDF_Text · Mapped to system font</p>
+            </div>
+            <button type="button" class="px-md py-sm rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0 hover:bg-surface-container-high" disabled="" aria-disabled="true" title="Illustrative design reference">
+              <span data-design-text-token="label-sm">Replace</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="px-lg pb-lg pt-sm">
+      <div class="rounded-xl bg-surface-container-high border border-outline-variant p-md flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[18px] text-primary shrink-0"></span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Imported SHX fonts stay locally on this device for offline field inspection.</p>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

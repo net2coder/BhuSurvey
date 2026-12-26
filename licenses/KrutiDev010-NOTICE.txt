@@ -1,0 +1,15 @@
+Kruti Dev 010 — Regular
+
+Bundled file: KrutiDev010.ttf
+Original installed filename: krutidev-010-hindi-font-download.ttf
+SHA-256: AE22159585C7CD0C47F763E12701396A979D9945CC594999056097D7E7AB88E4
+
+The BhuSurvey project owner expressly confirmed permission to bundle this font
+inside the application on 13 December 2026. Inclusion relies on that permission.
+The installed font provides no redistribution-license text. This notice does
+not grant additional rights and does not place the font under the application's
+source-code license. Obtain the appropriate authorization for any further use
+or redistribution outside the permitted BhuSurvey distribution.
+
+The original font binary and the drawing's legacy character sequences are
+preserved; no automatic Unicode conversion is performed.

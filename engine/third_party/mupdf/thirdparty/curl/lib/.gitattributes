@@ -1,0 +1,5 @@
+objnames.inc eol=lf
+
+# BhuSurvey vendoring: retain full source in Git archives and portable text files.
+* -export-ignore -export-subst eol=lf
+** -export-ignore -export-subst eol=lf

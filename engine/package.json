@@ -1,0 +1,10 @@
+{
+  "name": "bhusurvey-offline-pdf-engine",
+  "version": "1.4.1",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": { "build": "node build.mjs", "test": "vitest run", "typecheck": "tsc --project tsconfig.json" },
+  "dependencies": { "mupdf": "1.28.6", "@tarikjabiri/dxf": "2.10.1" },
+  "devDependencies": { "vite": "8.4.4", "vitest": "4.1.12", "typescript": "7.0.2", "@types/node": "26.6.5" }
+}
