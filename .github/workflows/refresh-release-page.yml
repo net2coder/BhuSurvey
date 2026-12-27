@@ -1,0 +1,21 @@
+name: Refresh release page from main
+on:
+  workflow_run:
+    workflows: [Publish BhuSurvey release page]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  refresh:
+    # This listener is read from main, even when an old release tag still
+    # contains the original Pages workflow. No release code/artifact is executed.
+    if: github.event.workflow_run.event == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch the current Pages workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run pages.yml --ref main

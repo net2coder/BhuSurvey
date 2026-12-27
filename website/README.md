@@ -60,8 +60,12 @@ or external font requests.
 Enable **Settings > Pages > Source: GitHub Actions**. The workflow in
 `.github/workflows/pages.yml` rebuilds on relevant main-branch changes and
 published/edited/deleted releases, and can be dispatched manually. It always
-checks out `main`, so publishing an older release cannot roll the site back to
-an older version of its code. The intended project
+checks out `main`. Release events complete a lightweight notification job;
+`refresh-release-page.yml` then dispatches the Pages workflow on `main`. That
+listener also handles older tags containing the original workflow. This keeps
+the Pages environment's main-branch deployment restriction intact and prevents
+an old release from deploying old website code. Dispatch-triggered runs do not
+trigger another refresh, so there is no loop. The intended project
 URL is https://net2coder.github.io/BhuSurvey/.
 
 Private repository Pages hosting depends on the account's GitHub plan. A public

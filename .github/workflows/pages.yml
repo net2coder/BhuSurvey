@@ -6,6 +6,7 @@ on:
       - 'website/**'
       - 'scripts/site/**'
       - '.github/workflows/pages.yml'
+      - '.github/workflows/refresh-release-page.yml'
       - 'README.md'
       - 'TEST-RESULTS.md'
       - 'src/BhuSurvey.Android/BhuSurvey.Android.csproj'
@@ -20,7 +21,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  release-change:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Release changed; refresh-release-page will dispatch deployment from main."
   build:
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
