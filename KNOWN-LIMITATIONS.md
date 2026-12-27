@@ -9,6 +9,12 @@ See [report limits and workflow](docs/PLOT-REPORT-PDF.md) and the
 [1.9.0 validation results](TEST-RESULTS.md). Physical-device/printer acceptance
 remains outstanding; the delivered APK is development-signed.
 
+The 1.9.1 Hindi survey form fits ordinary reports on one page. More than 16
+boundary sides require continuation pages to retain every readable measurement.
+Optional ownership/land-record fields are user-entered, not verified or inferred
+from the drawing. Complex Hindi text extraction varies by PDF reader; visual
+rendering and numeric measurements are checked independently.
+
 The 23 December 2026 optimization changes are source-only. Existing APKs predate them. See [performance and accuracy validation](docs/PERFORMANCE-ACCURACY.md) for tested behavior and remaining device validation.
 
 - Conversion is genuine and local: MuPDF/ConvertCAD extraction and scan tracing, then ACadSharp binary R2000 DWG writing. No backend is involved.

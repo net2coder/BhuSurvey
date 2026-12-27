@@ -7,6 +7,7 @@ using BhuSurvey.Core.Tools;
 using BhuSurvey.Core.Units;
 using BhuSurvey.Rendering;
 using SkiaSharp;
+using SkiaSharp.HarfBuzz;
 
 namespace BhuSurvey.Tests;
 
@@ -178,8 +179,8 @@ public sealed class PlotReportTests
         var report=Report(polygon);
         Assert.Equal(count*radius*radius*Math.Sin(Math.Tau/count)/2,report.OriginalArea,8);
         Assert.Equal(count*2*radius*Math.Sin(Math.PI/count),report.Original.Perimeter,8);
-        Assert.Equal(11,PlotReportPdf.PageCount(report));
-        using var font=SKTypeface.FromFile(Path.Combine(AppContext.BaseDirectory,"../../../../../src/BhuSurvey.Android/Assets/SchibstedGrotesk.ttf"));
+        Assert.Equal(10,PlotReportPdf.PageCount(report));
+        using var font=SKTypeface.FromFile(Path.Combine(AppContext.BaseDirectory,"../../../../../src/BhuSurvey.Android/Assets/NotoSansDevanagari.ttf"));
         using var output=new MemoryStream();PlotReportPdf.Write(output,report,font);
         Assert.True(output.Length>1000);
     }
@@ -190,6 +191,40 @@ public sealed class PlotReportTests
         Assert.Equal(2000,first.SelectedArea);Assert.Equal(4000,second.SelectedArea);Assert.Equal(new(0,0),first.Original.Rings[0][0].A);
     }
     [Fact] public void CancelledReportStopsBeforeWork()=>Assert.Throws<OperationCanceledException>(()=>PlotReport.Create("D.dwg","",Rectangle(),null,Feet,new(),token:new(true)));
+    [Theory]
+    [InlineData(4,1)]
+    [InlineData(16,1)]
+    [InlineData(17,2)]
+    [InlineData(35,2)]
+    [InlineData(36,3)]
+    public void SurveyFormKeepsOrdinaryPlotsOnOnePageAndRetainsDenseDimensions(int sides,int pages)
+    {
+        var report=Report(Polygon(Enumerable.Range(0,sides).Select(i=>new Vec2(100*Math.Cos(i*Math.Tau/sides),100*Math.Sin(i*Math.Tau/sides))).ToArray()));
+        Assert.Equal(pages,PlotReportPdf.PageCount(report));
+    }
+    [Fact] public void HindiFormFontShapesRequiredLabelsWithoutMissingGlyphs()
+    {
+        using var face=SKTypeface.FromFile(Path.Combine(AppContext.BaseDirectory,"../../../../../src/BhuSurvey.Android/Assets/NotoSansDevanagari.ttf"));
+        using var font=new SKFont(face,12);using var shaper=new SKShaper(face);
+        var shaped=shaper.Shape("जमीन मापी प्रतिवेदन चयनित क्षेत्रफल हस्ताक्षर खेसरा अमीन 2,400 वर्ग फीट",font);
+        Assert.All(shaped.Codepoints,glyph=>Assert.NotEqual(0u,glyph));
+        Assert.True(shaped.Width>0);
+    }
+    [Fact] public void FormDetailsNeverChangeCalculatedAreasOrInventMissingFields()
+    {
+        var original=Report(Rectangle(0,0,100,60),Rectangle(0,0,40,60));
+        Assert.Equal("",original.Details.Raiyat);
+        var updated=original with {Details=new(){Mauza="रामपुर",Raiyat="राम कुमार",RecordedArea="9.5"}};
+        Assert.Same(original.Original,updated.Original);Assert.Same(original.Portion,updated.Portion);
+        Assert.Equal(6000,updated.OriginalArea);Assert.Equal(2400,updated.SelectedArea);Assert.Equal(3600,updated.RemainingArea);
+        Assert.Equal("",original.Details.Mauza);
+    }
+    [Fact] public void FormRejectsOverflowInsteadOfSilentlyTruncatingEnteredNames()
+    {
+        using var face=SKTypeface.FromFile(Path.Combine(AppContext.BaseDirectory,"../../../../../src/BhuSurvey.Android/Assets/NotoSansDevanagari.ttf"));
+        using var output=new MemoryStream();var report=Report(Rectangle()) with {Details=new(){Raiyat=new string('W',300)}};
+        Assert.Throws<ArgumentException>(()=>PlotReportPdf.Write(output,report,face));Assert.Equal(0,output.Length);
+    }
     private sealed class PrintPipe(bool fail=false):Stream
     {
         public MemoryStream Bytes {get;}=new();
@@ -205,7 +240,7 @@ public sealed class PlotReportTests
     }
     [Fact] public void PrintOutputSupportsNonSeekableDestinationsAndReportsDisconnection()
     {
-        using var font=SKTypeface.FromFile(Path.Combine(AppContext.BaseDirectory,"../../../../../src/BhuSurvey.Android/Assets/SchibstedGrotesk.ttf"));
+        using var font=SKTypeface.FromFile(Path.Combine(AppContext.BaseDirectory,"../../../../../src/BhuSurvey.Android/Assets/NotoSansDevanagari.ttf"));
         var report=Report(Rectangle());
         using var pipe=new PrintPipe();PlotReportPdf.Write(pipe,report,font);
         Assert.StartsWith("%PDF-",Encoding.Latin1.GetString(pipe.Bytes.ToArray()));
@@ -214,7 +249,7 @@ public sealed class PlotReportTests
     }
     [Fact] public void CancellationDuringPageGenerationReleasesNativeResources()
     {
-        using var font=SKTypeface.FromFile(Path.Combine(AppContext.BaseDirectory,"../../../../../src/BhuSurvey.Android/Assets/SchibstedGrotesk.ttf"));
+        using var font=SKTypeface.FromFile(Path.Combine(AppContext.BaseDirectory,"../../../../../src/BhuSurvey.Android/Assets/NotoSansDevanagari.ttf"));
         using var output=new MemoryStream();using var cancel=new CancellationTokenSource();
         Assert.Throws<OperationCanceledException>(()=>PlotReportPdf.Write(output,Report(Rectangle()),font,cancel.Token,i=>{cancel.Cancel();return true;}));
         Assert.Equal(0,output.Length);
@@ -222,12 +257,13 @@ public sealed class PlotReportTests
     [Fact] public void PdfIsRealVectorDocumentAndSupportsPageRanges()
     {
         var report=Report(Rectangle(),Rectangle(0,0,25,80));
-        using var font=SKTypeface.FromFile(Path.Combine(AppContext.BaseDirectory,"../../../../../src/BhuSurvey.Android/Assets/SchibstedGrotesk.ttf"));
+        using var font=SKTypeface.FromFile(Path.Combine(AppContext.BaseDirectory,"../../../../../src/BhuSurvey.Android/Assets/NotoSansDevanagari.ttf"));
         using var output=new MemoryStream();PlotReportPdf.Write(output,report,font);
         var pdf=Encoding.Latin1.GetString(output.ToArray());
         Assert.StartsWith("%PDF-",pdf);Assert.Contains("%%EOF",pdf);Assert.DoesNotContain("/Subtype /Image",pdf);
-        Assert.Equal(2,PlotReportPdf.PageCount(report));
-        using var subset=new MemoryStream();PlotReportPdf.Write(subset,report,font,includePage:i=>i==1);
+        Assert.Equal(1,PlotReportPdf.PageCount(report));
+        using var subset=new MemoryStream();var many=Report(Polygon(Enumerable.Range(0,36).Select(i=>new Vec2(100*Math.Cos(i*Math.Tau/36),100*Math.Sin(i*Math.Tau/36))).ToArray()));
+        PlotReportPdf.Write(subset,many,font,includePage:i=>i==1);
         Assert.Contains("%PDF-",Encoding.Latin1.GetString(subset.ToArray()));
         string? directory=Environment.GetEnvironmentVariable("BHUSURVEY_REPORT_AUDIT");
         if(directory!=null)
@@ -236,6 +272,12 @@ public sealed class PlotReportTests
             File.WriteAllBytes(Path.Combine(directory,"print-page-2.pdf"),subset.ToArray());
             foreach(var (name,sample) in new[]{("full-plot",Report(Rectangle())),("curved-plot",Report(Ellipse(10,5))),("concave-plot",Report(Polygon(new(0,0),new(100,0),new(100,20),new(35,20),new(35,85),new(0,85))))})
             {using var file=File.Create(Path.Combine(directory,name+".pdf"));PlotReportPdf.Write(file,sample,font);}
+            var reference=Report(Rectangle(0,0,100,60),Rectangle(0,0,40,60)) with {PlotNumber="505"};
+            using(var file=File.Create(Path.Combine(directory,"single-page-reference.pdf")))PlotReportPdf.Write(file,reference,font);
+            var filled=reference with {Details=new(){Mauza="रामपुर",Raiyat="राम कुमार",Father="श्याम कुमार",Khata="125",Jamabandi="32",ReportNumber="DEMO-001",Surveyor="उदाहरण",NorthNeighbor="सड़क",SouthNeighbor="खेसरा 506"}};
+            using(var file=File.Create(Path.Combine(directory,"filled-hindi-form.pdf")))PlotReportPdf.Write(file,filled,font);
+            using(var file=File.Create(Path.Combine(directory,"bilingual-fields.pdf")))PlotReportPdf.Write(file,filled with {DrawingName="श्रीरामपुर_खेसरा.dwg",Details=filled.Details with {Mauza="Village श्रीरामपुर"}},font);
+            using(var file=File.Create(Path.Combine(directory,"dense-plot.pdf")))PlotReportPdf.Write(file,many,font);
         }
     }
 }

@@ -1,9 +1,9 @@
 # Uses the existing emulator audit harness and --plot-report-proof binary DWG.
 # Preserves app data; never addresses a physical phone or shares to a recipient.
-param([ValidateSet('Setup','Partial','Full','Profiles','Tablets')][string]$ReportStage='Setup',[switch]$FunctionsOnly)
+param([ValidateSet('Setup','Partial','Full','Profiles','Tablets')][string]$ReportStage='Setup',[switch]$FunctionsOnly,[string]$ReportArtifactDirectory=(Join-Path $PSScriptRoot '../artifacts/plot-report-audit'))
 $reportFunctionsOnly=$FunctionsOnly
 $savedReportStage=$ReportStage
-$env:BHUSURVEY_TEST_ARTIFACTS=Join-Path $PSScriptRoot '../artifacts/plot-report-audit'
+$env:BHUSURVEY_TEST_ARTIFACTS=$ReportArtifactDirectory
 . (Join-Path $PSScriptRoot 'Device-UiAudit.ps1') -FunctionsOnly
 function Report-Select([string]$number) {
     Audit-Tap 'Find plot / khesra in drawing'
@@ -11,7 +11,7 @@ function Report-Select([string]$number) {
     Audit-Tap 'Search this drawing'
     Audit-Tap ('Plot / khesra '+$number)
     Audit-Tap 'Plot Report (PDF)'
-    Wait-Active 'Page 1 of 2'
+    Wait-Active 'Page 1 of 1'
 }
 if($reportFunctionsOnly){return}
 if($savedReportStage -eq 'Setup') {
@@ -29,10 +29,10 @@ if($savedReportStage -eq 'Setup') {
 if($savedReportStage -eq 'Partial') {
     Report-Select '355';Wait-Active 'Selected Portion.*355'
     Audit-Shot 'report-partial-preview'
-    Audit-Tap 'Next';Wait-Active 'Page 2 of 2'
-    Audit-Shot 'report-dimensions-preview'
-    Audit-Tap 'Previous';Wait-Active 'Page 1 of 2'
-    Check $true 'Real DWG selection generates a partial plot PDF and previews both pages offline.'
+    Read-Ui -Compressed
+    $next=$script:ui.SelectNodes('//node') | Where-Object { $_.text -eq 'Next' } | Select-Object -First 1
+    Check ($null -ne $next -and $next.enabled -eq 'false') 'The single-page report has no unnecessary next page.'
+    Check $true 'Real DWG selection generates a partial plot PDF and previews its complete single-page form offline.'
 }
 if($savedReportStage -eq 'Full') {
     Audit-Tap 'Return to drawing';Audit-Tap 'Close drawing search'
@@ -54,7 +54,7 @@ if($savedReportStage -in @('Profiles','Tablets')) {
             Read-Ui -Compressed
             if(Audit-Node 'Find plot / khesra in drawing'){Report-Select '356'}
             Audit-Find 'Fit page' | Out-Null
-            Wait-Active 'Page 1 of 2'
+            Wait-Active 'Page 1 of 1'
             Audit-Tap 'Fit page';Audit-Shot ('report-'+$profile.Name)
             foreach($action in @('PDF filename','Save PDF','Share PDF','Open in PDF app','Print','Return to drawing')) {
                 $node=Audit-Find $action

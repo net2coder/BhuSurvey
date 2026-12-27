@@ -1,9 +1,16 @@
 # Offline Plot Report (PDF)
 
-Version 1.9.0 (24) adds a genuine vector PDF report to the CAD Viewer. The first
+Version 1.9.0 (24) added a genuine vector PDF report to the CAD Viewer. The first
 floating dock button is now **Plot Report (PDF)**, using `picture_as_pdf` with
 the existing 48 dp button and dock layout. Home and Drawings Hub navigation,
 HTML/CSV reports, measurement settings and entitlements remain available.
+
+Version 1.9.1 (25) follows the user's supplied single-page Hindi survey form:
+centered Hindi title/English subtitle, land-record fields, boundary-neighbor
+details and measurement summary at left, a proportionate plot diagram at right,
+and surveyor/signature space below. Missing personal/land-record information stays
+blank. The sample's values and ownership information are not inserted into real
+reports. Geometry, scale, calibration and north checks are unchanged.
 
 ## Workflow
 
@@ -13,7 +20,12 @@ HTML/CSV reports, measurement settings and entitlements remain available.
 3. Tap the PDF dock button. While measurement controls are active, use
    **Measurement details → Plot Report (PDF)**. Multi-plot details and distance
    closure details also provide a PDF action for their designated region.
-4. Preview every generated page, pinch/pan or fit the page, edit the filename,
+4. Use **Report details (optional)** to enter mauza, thana, raiyat/father, report,
+   khata/jamabandi, recorded area in decimals, boundary neighbors, and surveyor
+   contact details. These apply to this report only; they do not change measured
+   areas or become verified source data. Overlong entries are rejected instead of
+   silently cutting off names. The signature space stays blank for signing.
+5. Preview every generated page, pinch/pan or fit the page, edit the filename,
    and save, share, open externally or print. Generation is cancellable by
    returning to the drawing and runs off the UI thread.
 
@@ -39,10 +51,19 @@ Reports never combine all retained multi-plot measurements.
 - Drawing inches-per-unit and calibration are applied once. Reports use ft and
   ft², retain doubles internally and round only printed values. Selected plus
   remaining area is checked against the whole area.
-- All boundary dimensions are paginated (19 rows/page). Dense diagrams limit
-  colliding dimension labels, not geometry or the complete dimension table.
+- Up to 16 side lengths fit on the first page. Longer boundaries continue at
+  19 rows/page, without truncating measurements or shrinking them beyond
+  readability. Ordinary full/partial reports are one page. Dense diagrams limit
+  colliding dimension labels, not geometry or the complete dimension list.
 - PDF geometry is drawn with Skia paths/conics and embedded text. Report
   generation does not alter source CAD entities or write back to the DWG.
+- Noto Sans Devanagari and HarfBuzz provide proper Unicode Hindi shaping.
+  Positioned text retains cluster/ActualText data for compatible PDF readers.
+  Copying/extracting complex Hindi conjuncts remains reader-dependent even when
+  the visible PDF is correct. Existing CAD fonts, text entities and viewer
+  typography are unchanged.
+- Selected and remaining-area labels occupy their respective regions. Display
+  polygons are used only for label placement; all measurements remain analytic.
 
 ## Orientation
 
@@ -80,7 +101,8 @@ Android can also evict cache files. Saved exports are not deleted by this cleanu
   area engine's restrictions. Reports support up to 20,000 analytic sides.
 - Plot numbers are taken from the designated saved record or a unique visible
   numeric identifier within the parent. An ambiguous/missing number is reported
-  as **Not identified**. Reports do not invent owners, survey data or north.
+  as **अज्ञात** in the diagram, with an empty form field. Reports do not invent
+  owners, survey data or north.
 - Automated coverage is in `PlotReportTests`: area/perimeter, unit/calibration
   scaling, large coordinates, holes/concavity, curved containment, ellipse
   integration, parent ambiguity/lineage, north provenance, immutable selection,

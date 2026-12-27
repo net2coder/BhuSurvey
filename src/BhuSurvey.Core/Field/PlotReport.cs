@@ -6,6 +6,26 @@ using BhuSurvey.Core.Units;
 
 namespace BhuSurvey.Core.Field;
 
+/// <summary>Optional user-entered form data. Never inferred from geometry or treated as verified ownership.</summary>
+public sealed record PlotReportDetails
+{
+    public string Mauza { get; init; } = "";
+    public string Thana { get; init; } = "";
+    public string Raiyat { get; init; } = "";
+    public string Father { get; init; } = "";
+    public string ReportNumber { get; init; } = "";
+    public string Khata { get; init; } = "";
+    public string Jamabandi { get; init; } = "";
+    public string RecordedArea { get; init; } = "";
+    public string NorthNeighbor { get; init; } = "";
+    public string SouthNeighbor { get; init; } = "";
+    public string EastNeighbor { get; init; } = "";
+    public string WestNeighbor { get; init; } = "";
+    public string Surveyor { get; init; } = "";
+    public string Phone { get; init; } = "";
+    public string Address { get; init; } = "";
+}
+
 public sealed record ReportNorth(Vec2 Direction, bool Established, string Evidence)
 {
     public static ReportNorth From(SourceDrawingMetadata metadata)
@@ -32,6 +52,7 @@ public sealed record ReportNorth(Vec2 Direction, bool Established, string Eviden
 public sealed record PlotReport(string DrawingName,string PlotNumber,string SelectionName,ReportRegion Original,ReportRegion? Portion,
     DrawingMeasurementSettings Settings,ReportNorth North,DateTimeOffset GeneratedAt)
 {
+    public PlotReportDetails Details { get; init; } = new();
     public double FeetPerUnit=>Settings.InchesPerUnit*Settings.Calibration/12;
     public double OriginalArea=>Original.Area*FeetPerUnit*FeetPerUnit;
     public double SelectedArea=>(Portion??Original).Area*FeetPerUnit*FeetPerUnit;

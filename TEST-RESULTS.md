@@ -1,3 +1,58 @@
+# BhuSurvey 1.9.1 — Single-page Hindi survey report — 27 December 2026
+
+The report layout now follows the supplied `BhuSurvey_Single_Page_Report.pdf`
+reference: Hindi heading, English subtitle, land-record fields, boundary-neighbor
+details, measurements beside the shaded plot, and blank signature/stamp space.
+The reference file is read-only design input, not a source of drawing geometry
+or ownership information. See [the report guide](docs/PLOT-REPORT-PDF.md).
+
+- **316 application tests pass**, including eight new cases for one-page and
+  overflow-page boundaries, the bundled Hindi font, optional form data remaining
+  independent of measured geometry, and rejection of overlong form entries.
+  All existing geometry, calibration, containment and north tests still pass.
+- Release build: **zero warnings/errors**. Signature, both ABIs, all **24 native
+  libraries' 16 KB ZIP/ELF alignment**, permissions and network checks pass.
+- The synthetic reference-shaped plot is **100 × 60 ft**, with a **40 × 60 ft**
+  selection: **6,000 ft²** original, **2,400 ft²** selected, **3,600 ft²** remaining
+  and **200 ft** selected perimeter. These remain calculated CAD values.
+  The separate real binary-DWG fixture retains its **8,000 / 2,000 / 6,000 ft²**
+  values in the new template; the sample's numbers are never substituted.
+- Ordinary reports up to 16 sides occupy **one A4 page**. Every remaining side
+  is retained in readable continuation pages. A 36-side fixture produces three
+  pages and keeps sides 1.1 through 1.36. Requested print-page subsets still work.
+- Full, partial, curved, concave, filled-form, bilingual and dense reports are
+  rendered and visually reviewed. Poppler, MuPDF and native Android PDF preview
+  show the Hindi text and vector diagrams correctly. No raster screenshot is
+  embedded in these generated PDFs. Hindi shaping retains PDF ActualText data;
+  complex-conjunct text extraction is reader-dependent and is not guaranteed to
+  reproduce every Unicode sequence exactly. Printed/rendered appearance is the
+  validation target, and numeric measurement extraction remains correct.
+- Android testing uses airplane mode. Optional mauza, owner, report number and
+  surveyor values are entered in the existing-style sheet, applied to a fresh
+  PDF, renamed and saved. Export inspection verifies the entered values and
+  unchanged measured areas. The share chooser receives the renamed PDF without
+  sending it to a recipient. Android print preview and Save as PDF produce a
+  single vector page with the updated fields and correct measurements.
+- Phone **1280×2856 / 480 dpi** and tablet **1600×2560 / 320 dpi** portrait and
+  landscape configurations are checked with the emulator harness. All export
+  actions remain reachable and one-page reports disable unnecessary page
+  navigation. The optional-details sheet is exercised on the phone.
+
+APK: `artifacts/BhuSurvey-1.9.1-Report-Review.apk`, **60,953,155 bytes**, SHA-256
+`F044F0B30C0B66932FB6282BCEC65A7B60BF730715878B7E5BD269F9E206F597`.
+The same tested package is saved as `BhuSurvey-1.9.1-Release.apk` and
+`BhuSurvey-Release.apk`; the installed emulator package has the identical hash.
+The increase over 1.9.0 is **2,384,272 bytes** (approximately 4.07%): the Unicode
+Devanagari font and native HarfBuzz shaping support are bundled for offline use.
+Their licenses are included. Existing drawing fonts and viewer UI are unchanged.
+
+This remains a **development-signed evaluation build**. Physical-device,
+physical-printer and representative field-drawing acceptance remains pending.
+Evidence is under `artifacts/report-reference/`. One early audit collision
+crashed Android's `uiautomator` command, not BhuSurvey; its log is preserved as
+`uiautomator-collision.log`. The final serial run passes every phone/tablet
+orientation and records an empty Android crash buffer in `report-crash.log`.
+
 # BhuSurvey 1.9.0 — Offline Plot Report (PDF) — 27 December 2026
 
 Version **1.9.0 (24)** adds full-plot and selected-portion vector PDF reports.

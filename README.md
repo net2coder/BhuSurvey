@@ -7,9 +7,11 @@ Source and version history: [net2coder/BhuSurvey](https://github.com/net2coder/B
 The first Git baseline is tagged `v1.8.0`; see [the versioning guide](docs/VERSIONING.md)
 for the repository layout, release tags and future updates.
 
-The **1.9.0 development build** adds an offline **Plot Report (PDF)** action to the
+The **1.9.1 development build** includes an offline **Plot Report (PDF)** action in the
 CAD dock: full plots or selected portions shown within their original plot, CAD
-measurements, north-up diagrams, preview, rename, save, share and print. See the
+measurements, north-up diagrams, preview, rename, save, share and print. Reports now
+use the supplied single-page Hindi survey-form layout, with optional land-record,
+boundary-neighbor and surveyor fields. See the
 [report guide](docs/PLOT-REPORT-PDF.md) for selection, accuracy checks and limits.
 Published downloads remain identified by their own release tags.
 

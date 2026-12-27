@@ -11,6 +11,8 @@ BhuSurvey's name, parcel icon and field-sketch drawing were created for this pro
 * **MailKit 4.18.2 / MimeKit**, MIT — https://github.com/jstedfast/MailKit and https://github.com/jstedfast/MimeKit . Server only; see `licenses/MailKit-MIT.txt` and `licenses/MimeKit-MIT.txt`.
 * **BouncyCastle.Cryptography 2.7.0**, MIT — https://github.com/bcgit/bc-csharp . Server transitive dependency; see `licenses/BouncyCastle-MIT.txt`.
 * **SkiaSharp / SkiaSharp.Views / native assets 3.119.4**, MIT wrapper with native Skia third-party notices — https://github.com/mono/SkiaSharp . See `licenses/SkiaSharp-MIT.txt` and `licenses/Skia-Native-Notices.txt`.
+* **SkiaSharp.HarfBuzz 3.119.4 / HarfBuzzSharp 8.3.1.5**, MIT wrappers; native HarfBuzz under its Old MIT license — https://github.com/mono/SkiaSharp and https://github.com/harfbuzz/harfbuzz . Used only to shape report text. See `licenses/SkiaSharp-MIT.txt` and `licenses/HarfBuzz-NOTICES.txt`.
+* **Noto Sans Devanagari**, SIL Open Font License 1.1 — https://github.com/google/fonts/tree/main/ofl/notosansdevanagari . Bundled for Unicode Hindi report forms; existing CAD font choices are unchanged. See `licenses/NotoSansDevanagari-OFL.txt`.
 * **Barlow and Barlow Condensed**, SIL Open Font License 1.1 — https://github.com/jpt/barlow . See `licenses/Barlow-OFL.txt`; the same notice accompanies the font assets in the Android project.
 * **Schibsted Grotesk**, SIL Open Font License 1.1 — https://github.com/schibsted/schibsted-grotesk . See `licenses/schibstedgrotesk-OFL.txt`.
 * **Reddit Sans**, SIL Open Font License 1.1 — https://github.com/reddit/redditsans . See `licenses/redditsans-OFL.txt`.

@@ -85,7 +85,7 @@ public partial class MainActivity
                         if(search!=null&&PlotTextLayout.IsPlotNumber(search.Text)&&report.Original.Contains(search.Bounds.Center,false))number=search.Text.Trim();
                         report=report with {PlotNumber=number};
                     }
-                    using var fontInput=Assets!.Open("SchibstedGrotesk.ttf");using var bytes=new MemoryStream();fontInput.CopyTo(bytes);byte[] fontBytes=bytes.ToArray();
+                    using var fontInput=Assets!.Open("NotoSansDevanagari.ttf");using var bytes=new MemoryStream();fontInput.CopyTo(bytes);byte[] fontBytes=bytes.ToArray();
                     using var fontData=SKData.CreateCopy(fontBytes);using var font=SKTypeface.FromData(fontData);
                     using(var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None))
                     {PlotReportPdf.Write(output,report,font,token);output.Flush(true);}
@@ -113,9 +113,9 @@ public partial class MainActivity
         AlertDialog? notice=null;
         notice=ShowSheet("Select a plot","No report generated",panel,Button("Dismiss",()=>notice?.Dismiss()));
     }
-    private void ShowPlotPdfPreview(LinearLayout panel,PlotReport report,byte[] font,string id,string path,View page,CancellationToken token)
+    private void ShowPlotPdfPreview(LinearLayout panel,PlotReport report,byte[] font,string id,string path,View page,CancellationToken token,string? suggestedName=null)
     {
-        var filename=FieldInput(panel,"PDF filename",report.Filename);
+        var filename=FieldInput(panel,"PDF filename",suggestedName??report.Filename);
         plotPdfImage=new PdfPageView(this);var image=plotPdfImage;
         var frame=new AdaptivePreviewFrame(this,420);frame.AddView(image,new FrameLayout.LayoutParams(-1,-1));panel.AddView(frame,new LinearLayout.LayoutParams(-1,-2){TopMargin=Dp(12)});
         var controls=new LinearLayout(this){Orientation=Orientation.Horizontal};var pageLabel=Text("",12,theme.Muted);int current=0,count=PlotReportPdf.PageCount(report);
@@ -136,6 +136,37 @@ public partial class MainActivity
             finally{if(!destroyed&&plotReportPage==page&&generation==plotPreviewGeneration){previous.Enabled=current>0;next.Enabled=current<count-1;previous.Alpha=previous.Enabled?1:.4f;next.Alpha=next.Enabled?1:.4f;}}
         }
         previous.Click+=(_,_)=>_=Render(Math.Max(0,current-1));next.Click+=(_,_)=>_=Render(Math.Min(count-1,current+1));
+        bool updating=false;var draftDetails=report.Details;
+        FieldAction(panel,"Report details (optional)",()=>
+        {
+            if(updating){Hint("The report is updating.");return;}
+            EditPlotReportDetails(draftDetails,async details=>
+            {
+                if(updating||token.IsCancellationRequested)return;
+                updating=true;draftDetails=details;pageLabel.Text="Updating report…";
+                string nextId=Guid.NewGuid().ToString("N"),nextPath=PlotReportProvider.PathFor(this,nextId);
+                var updated=report with {Details=details};string name=filename.Text??report.Filename;
+                try
+                {
+                    await Task.Run(()=>
+                    {
+                        using var data=SKData.CreateCopy(font);using var face=SKTypeface.FromData(data);
+                        using var output=new FileStream(nextPath,FileMode.CreateNew,FileAccess.Write,FileShare.None);
+                        PlotReportPdf.Write(output,updated,face,token);output.Flush(true);
+                    },token);
+                    if(destroyed||token.IsCancellationRequested||plotReportPage!=page){TryRemoveConversionTemp(nextPath);return;}
+                    plotPreviewGeneration++;if(image.Parent is ViewGroup group)group.RemoveView(image);image.Dispose();plotPdfBitmap?.Dispose();plotPdfBitmap=null;plotPdfImage=null;
+                    panel.RemoveAllViews();ShowPlotPdfPreview(panel,updated,font,nextId,nextPath,page,token,name);
+                }
+                catch(OperationCanceledException){TryRemoveConversionTemp(nextPath);}
+                catch(Exception ex)
+                {
+                    TryRemoveConversionTemp(nextPath);
+                    if(!destroyed&&plotReportPage==page){pageLabel.Text="Report unchanged. "+(ex is ArgumentException?ex.Message:"Unable to update; retry.");Hint(pageLabel.Text);}
+                }
+                finally{updating=false;}
+            });
+        });
         string Name()
         {
             string name=(filename.Text??"").Trim();
@@ -146,6 +177,7 @@ public partial class MainActivity
         }
         void External(bool share)
         {
+            if(updating){Hint("Wait for the updated report.");return;}
             try
             {
                 var uri=PlotReportProvider.UriFor(id,Name());var intent=new Intent(share?Intent.ActionSend:Intent.ActionView);
@@ -159,6 +191,7 @@ public partial class MainActivity
         }
         FieldAction(panel,"Save PDF",()=>
         {
+            if(updating){Hint("Wait for the updated report.");return;}
             if(plotPdfSaving){Hint("Finish the current save first.");return;}
             try
             {
@@ -171,6 +204,7 @@ public partial class MainActivity
         FieldAction(panel,"Share PDF",()=>External(true));FieldAction(panel,"Open in PDF app",()=>External(false));
         FieldAction(panel,"Print",()=>
         {
+            if(updating){Hint("Wait for the updated report.");return;}
             try
             {
                 var manager=(PrintManager?)GetSystemService(PrintService)??throw new InvalidOperationException("Print services are unavailable.");
