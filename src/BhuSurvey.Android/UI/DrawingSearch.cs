@@ -11,6 +11,7 @@ public partial class MainActivity
     private DrawingSearchMode drawingSearchMode=DrawingSearchMode.PlotNumber;
     private void ClearDrawingSearch()
     {
+        reportSearchMatch=null;
         if(drawingSearchControls!=null) { workspaceControls.RemoveView(drawingSearchControls); drawingSearchControls=null; }
         if(canvas!=null) { canvas.SearchHighlight=null; canvas.Invalidate(); }
     }
@@ -61,6 +62,7 @@ public partial class MainActivity
                         void Locate(int index)
                         {
                             current=(index+matches.Length)%matches.Length; var active=matches[current]; var primitive=active.Primitive;
+                            reportSearchMatch=active;
                             if(!renderer.Scene.IsVisible(primitive)&&includeHidden) {
                                 renderer.Scene.Layers[primitive.Layer].Visible=true; foreach(int ancestor in primitive.AncestorLayers) renderer.Scene.Layers[ancestor].Visible=true; if(multiPlotEnabled) InvalidateArea(); canvas.InvalidateDrawing(); Hint("Matching layer revealed");
                             }

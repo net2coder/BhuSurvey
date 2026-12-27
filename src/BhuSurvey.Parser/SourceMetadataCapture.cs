@@ -72,7 +72,7 @@ internal static class SourceMetadataCapture
         void Extensions(CadObject obj)
         {
             if(!visited.Add(obj)) return;
-            if(obj is GeoData g) geo.Add(Snapshot(g,extras:new SourceValue[] {new("MeshPoints",g.Points.Count.ToString()),new("MeshFaces",g.Faces.Count.ToString())}
+            if(obj is GeoData g) geo.Add(Snapshot(g,extras:new SourceValue[] {new("MeshPoints",g.Points.Count.ToString()),new("MeshFaces",g.Faces.Count.ToString()),new("ReportNorthBasis",g.HostBlock==doc.ModelSpace&&(!dxf||new[]{12,22,210,220,230}.All(code=>evidence!.Has(g.Handle,code)))?"ModelSpace":"Unverified")}
                 .Concat(g.Points.SelectMany((p,i)=>Fields(p).Select(v=>new SourceValue($"MeshPoint[{i}].{v.Name}",v.Value))))
                 .Concat(g.Faces.SelectMany((p,i)=>Fields(p).Select(v=>new SourceValue($"MeshFace[{i}].{v.Name}",v.Value)))).ToArray()));
             if(obj is AnnotScaleObjectContextData context) annotative.Add(Snapshot(context,extras:[new("ContextScale",context.Scale?.Name??"Unresolved"),new("DefaultContext",context.Default.ToString())]));

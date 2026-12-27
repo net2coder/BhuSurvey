@@ -114,7 +114,7 @@ public partial class MainActivity
         void Save(int piece) {
             try {
                 string name=parent.Name+" / "+part.Name+(part.Pieces.Length>1?$" / piece {piece+1}":""); if(name.Length>100)name=name[..100]; bool approximate=parent.ApproximateBoundary||parent.Partition?.Approximate==true;
-                var plot=new SavedPlot(Guid.NewGuid().ToString("N"),parent.DrawingKey,parent.DrawingName,name,"Allocated from "+parent.Name,part.Pieces[piece] with {HasCurves=approximate},parent.InchesPerUnit,parent.Calibration,parent.Unit,DateTimeOffset.UtcNow,ApproximateBoundary:approximate);Plots.Put(plot);ShowPlotRecord(plot);
+                var plot=new SavedPlot(Guid.NewGuid().ToString("N"),parent.DrawingKey,parent.DrawingName,name,"Allocated from "+parent.Name,part.Pieces[piece] with {HasCurves=approximate},parent.InchesPerUnit,parent.Calibration,parent.Unit,DateTimeOffset.UtcNow,ApproximateBoundary:approximate) {ParentId=parent.Id};Plots.Put(plot);ShowPlotRecord(plot);
             } catch(Exception ex) {FieldFailure(ex);}
         }
         if(part.Pieces.Length==1) {Save(0);return;}
@@ -154,6 +154,8 @@ public partial class MainActivity
     }
     private void ClearFieldCanvas()
     {
+        reportFieldPlot=null;reportFieldPortion=null;
+        reportPortionPick?.Cancel();
         fieldSidePick=null; canvas.NumberBoundarySides=false; canvas.PartitionBoundaries=[];
         if(fieldCanvasActions!=null) { workspaceControls.RemoveView(fieldCanvasActions); fieldCanvasActions.Dispose(); fieldCanvasActions=null; }
     }
@@ -162,7 +164,9 @@ public partial class MainActivity
         if(canvas.Renderer==null||settingsKey!=plot.DrawingKey) { Hint($"Open {plot.DrawingName} to view this plot on its source drawing."); return false; }
         ClearDrawingSearch();
         CloseAllPages(); ShowWorkspace(); FinishMeasure(); ClearFieldCanvas(); canvas.DetectedPlots=[]; canvas.AreaBoundary=plot.Boundary; canvas.MeasurePoints=[];
+        reportFieldPlot=plot;canvas.AreaPickMode=plot.Partition!=null;
         canvas.PartitionBoundaries=plot.Partition?.Parts.SelectMany((p,i)=>p.Pieces.Select(b=>(b,(i+1).ToString()))).ToArray()??[]; canvas.Fit(plot.Boundary.Bounds);
+        if(plot.Partition!=null)Hint("Tap an allocated portion for a partial PDF. Tap it again to report the full plot.");
         fieldCanvasActions=new LinearLayout(this) {Orientation=Orientation.Horizontal}; fieldCanvasActions.AddView(FilledButton("Back to plot record",()=> { ClearFieldCanvas(); canvas.AreaPickMode=false; canvas.Invalidate(); ShowPlotRecord(plot); }),new LinearLayout.LayoutParams(-1,Dp(48))); workspaceControls.AddView(fieldCanvasActions,0); return true;
     }
     private void BeginSideSelection(SavedPlot plot,DivisionDraft draft)

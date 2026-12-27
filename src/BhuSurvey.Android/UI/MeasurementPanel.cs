@@ -225,10 +225,12 @@ public partial class MainActivity
             AddSection(panel,metrics);
             AddSection(panel,Text("Angle is counterclockwise from drawing +X. Signed dX and dY follow the order of your points.",13,theme.Muted));
             exact=FormattableString.Invariant($"Segment: {s.Inches:R} in\n\nChain: {measurement.TotalInches:R} in\n\ndX: {s.DxInches:R} in\n\ndY: {s.DyInches:R} in\n\nAngle: {s.AngleDegrees:R}°");
-            AddClosureDetails(panel,ref exact);
+            AddClosureDetails(panel,ref exact,()=>sheet?.Dismiss());
             if(measurement.AutoAreaOnClosure) AddSection(panel,Button("Edit measurement points",()=> { sheet?.Dismiss(); ShowMeasurementPointEditor(); }));
         }
         else return;
+        if(areaMode&&areaBoundary!=null||!areaMode&&measurement.AutoAreaOnClosure&&measurement.ClosedRegions.Count>0)
+            AddSection(panel,Button("Plot Report (PDF)",()=> {sheet?.Dismiss();GeneratePlotReport();}));
         AddSection(panel,Text("Feet and inches round to 1/16 inch. Decimal values are rounded for display; calculations retain full precision.",13,theme.Muted));
         var precision=Card(); precision.AddView(Text("Full precision",13,theme.Muted));
         var raw=Text(exact,13,mono:true); raw.SetTextIsSelectable(true);
@@ -246,6 +248,7 @@ public partial class MainActivity
     private async void DetectArea(Vec2 point)
     {
         if(fieldSidePick!=null) { fieldSidePick(point); return; }
+        if(PickReportPortion(point))return;
         if(!areaMode||manualArea||canvas.Renderer==null||loading!=null) return;
         if(UseMultiPlots&&pendingMultiPlotSeeds!=null) { RestoreMultiPlots(); return; }
         bool retain=UseMultiPlots;

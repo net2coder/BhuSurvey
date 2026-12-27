@@ -125,6 +125,7 @@ public partial class MainActivity
         }
         catch (ArgumentOutOfRangeException) { AddSection(panel, Text("Choose a smaller unit scale to inspect this area.", 13, theme.Muted)); }
         AlertDialog? sheet = null;
+        AddSection(panel,Button("Plot Report (PDF)",()=> {sheet?.Dismiss();GeneratePlotReportFor(plot.Boundary);}));
         var navigation = new LinearLayout(this) { Orientation = Orientation.Horizontal };
         var previous = Button("Previous plot", () => { sheet?.Dismiss(); ShowMultiPlotDetails(index - 1); }); previous.Enabled = index > 0;
         var next = Button("Next plot", () => { sheet?.Dismiss(); ShowMultiPlotDetails(index + 1); }); next.Enabled = index < count - 1;

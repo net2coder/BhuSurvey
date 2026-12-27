@@ -1,5 +1,14 @@
 # Application and PDF converter limitations
 
+Plot Report (PDF), added in 1.9.0, requires verified closed geometry and confirmed
+drawing units/calibration. Partial reports require an identifiable original
+parent. Approximate allocations, missing saved-parent links, unsupported curves
+and uncertified intersections are refused. Without established planar GEODATA
+north, drawing +Y is used and geographic north is explicitly unverified.
+See [report limits and workflow](docs/PLOT-REPORT-PDF.md) and the
+[1.9.0 validation results](TEST-RESULTS.md). Physical-device/printer acceptance
+remains outstanding; the delivered APK is development-signed.
+
 The 23 December 2026 optimization changes are source-only. Existing APKs predate them. See [performance and accuracy validation](docs/PERFORMANCE-ACCURACY.md) for tested behavior and remaining device validation.
 
 - Conversion is genuine and local: MuPDF/ConvertCAD extraction and scan tracing, then ACadSharp binary R2000 DWG writing. No backend is involved.

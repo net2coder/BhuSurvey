@@ -157,6 +157,7 @@ public partial class MainActivity
         partitionRequest?.Cancel();
         if(!pageStack.TryPop(out var page)) return;
         CancelPageWork(page);
+        PlotReportPageClosed(page);
         ConverterPageClosed(page);
         closingPage=true;
         if(pageStack.TryPeek(out var previous)) previous.Visibility=ViewStates.Visible;
@@ -180,7 +181,7 @@ public partial class MainActivity
     private void CloseAllPages()
     {
         CompletePageMotion(); partitionRequest?.Cancel();
-        while(pageStack.TryPop(out var page)) { CancelPageWork(page); ConverterPageClosed(page); pageHost.RemoveView(page); page.Dispose(); }
+        while(pageStack.TryPop(out var page)) { CancelPageWork(page); PlotReportPageClosed(page); ConverterPageClosed(page); pageHost.RemoveView(page); page.Dispose(); }
         pageHost.Visibility=ViewStates.Gone; UpdateBackHandler(); UpdateSurfaceAccessibility();
     }
     private LinearLayout BottomNavigation(string selected)

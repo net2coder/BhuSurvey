@@ -7,6 +7,12 @@ Source and version history: [net2coder/BhuSurvey](https://github.com/net2coder/B
 The first Git baseline is tagged `v1.8.0`; see [the versioning guide](docs/VERSIONING.md)
 for the repository layout, release tags and future updates.
 
+The **1.9.0 development build** adds an offline **Plot Report (PDF)** action to the
+CAD dock: full plots or selected portions shown within their original plot, CAD
+measurements, north-up diagrams, preview, rename, save, share and print. See the
+[report guide](docs/PLOT-REPORT-PDF.md) for selection, accuracy checks and limits.
+Published downloads remain identified by their own release tags.
+
 Version 1.8.1 improves the viewer's text hierarchy: smaller adaptive plot numbers, larger semibold in-plot area values, and collision-aware placement that respects visible boundaries and existing text. Source drawing data and measurement calculations remain unchanged. See [the viewer text guide](docs/VIEWER-TEXT-HIERARCHY.md).
 
 Version 1.8.0 makes the drawing viewer more compact: expandable measurement controls, on-segment distance labels, interior single-plot area labels, and straight-edge lengths/lettered corners. Wide layouts give the full canvas back when controls collapse. Existing themes, measurement precision and independent advanced settings are preserved. See [the compact viewer guide](docs/COMPACT-DRAWING-VIEWER.md).

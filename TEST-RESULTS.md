@@ -1,3 +1,57 @@
+# BhuSurvey 1.9.0 — Offline Plot Report (PDF) — 27 December 2026
+
+Version **1.9.0 (24)** adds full-plot and selected-portion vector PDF reports.
+See [PLOT-REPORT-PDF.md](docs/PLOT-REPORT-PDF.md) for selection, geometry,
+orientation, storage and supported-boundary rules.
+
+- **308 application tests pass**, including **32 new report cases**. Coverage
+  includes exact line/conic area and perimeter, ellipse-length reference values,
+  feet/calibration conversion, large coordinates, holes, concavity, source parent
+  recovery, saved allocation lineage, invalid geometry, north provenance,
+  selection snapshots, cancellation, pagination and print page ranges.
+- Release build: **zero warnings/errors**. APK signature, both ABIs, 16 KB
+  ZIP/ELF alignment of all 22 native libraries, permissions and network
+  constraints pass. No dependency, font asset or network service was added.
+- The reproducible binary DWG fixture `Report-reference.dwg` is written and
+  loaded through the real importer. Plot 355 has an **8,000 ft²** parent and a
+  **2,000 ft²** portion, leaving **6,000 ft²**. Switching the selection to plot
+  356 produces a new full-plot report of **4,000 ft²**. Closed-polyline identity
+  survives the importer's decomposition into individual edges.
+- Full, partial, curved and concave sample PDFs are checked with pypdf and
+  rendered with Poppler. All eight pages were visually inspected. The PDFs
+  contain vector geometry/text rather than embedded preview images. A separate
+  print-range test emits only the requested boundary-dimensions page.
+- Native API 36 emulator checks run with **airplane mode enabled**: phone
+  **1280×2856 / 480 dpi** and tablet **1600×2560 / 320 dpi**, each in portrait
+  and landscape. Preview pagination and every report action remain reachable.
+  Native pinch/pan change the preview, and Fit page restores the exact initial
+  bitmap placement. Orientation changes retain the preview; changing emulated
+  density recreates the activity and requires generating it again.
+- Android save/rename produces a valid two-page PDF. Saving the same filename
+  again creates a separate numbered copy instead of replacing the first file.
+  The share chooser receives the correct renamed PDF; no recipient was selected.
+  Android's print preview displays both pages, and **Save as PDF** produces a
+  valid two-page vector report with the expected plot number and measurements.
+- Real print testing found a native stream crash that desktop tests did not
+  expose. PDF generation now finishes in a native-owned buffer before copying
+  to the printer stream, with native-backed font data retained through rendering.
+  Regression tests cover non-seekable output, a disconnected stream and
+  cancellation during generation. The final Android preview/print run records
+  **no crash**.
+
+APK: `artifacts/BhuSurvey-1.9.0-PlotReport-Review.apk`, **58,568,883 bytes**,
+SHA-256 `0F23589DCEA13AE2D2D5FAE046A089D46246CE737B7F906D07AB8ED55A159C58`.
+The identical package is also saved as `BhuSurvey-1.9.0-Release.apk` and
+`BhuSurvey-Release.apk`. It is **65,536 bytes larger** than 1.8.1 (about 0.112%).
+
+This is a **development-signed evaluation build**, not a production-signed
+release. Physical ARM64 phones/tablets, a physical printer, representative field
+DWGs and additional document providers still require acceptance testing.
+Unknown north and ambiguous/unsupported parent geometry are reported explicitly;
+the app does not invent geographic orientation or approximate report boundaries.
+Evidence is in `artifacts/plot-report-audit/`; the reproducible emulator checks
+are in `tools/Device-PlotReport.ps1`.
+
 # BhuSurvey 1.8.1 — Viewer text hierarchy — 26 December 2026
 
 Version **1.8.1 (23)** adjusts plot-number and automatic-area presentation in the

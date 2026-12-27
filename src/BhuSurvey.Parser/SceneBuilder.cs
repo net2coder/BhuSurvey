@@ -18,7 +18,7 @@ public sealed class SceneBuilder(CancellationToken cancellationToken = default,s
     private readonly HashSet<BlockRecord> stack=[];
     private int visited;
     private bool pdfMode;
-    private record Style(int Layer,uint Color,double Weight,int[] Ancestors);
+    private record Style(int Layer,uint Color,double Weight,int[] Ancestors,bool ClosedBoundary=false);
 
     public DrawingScene Build(CadDocument document) => Build(document,null);
     internal DrawingScene Build(CadDocument document,ImportEvidence? evidence)
@@ -210,11 +210,12 @@ public sealed class SceneBuilder(CancellationToken cancellationToken = default,s
         if(points.Any(p=>!p.IsFinite)||!curve.Center.IsFinite) return;
         var anchors=new List<SnapAnchor> { new(curve.Center,SnapKind.Center) };
         if(!closed) anchors.AddRange([new(points[0],SnapKind.Endpoint),new(points[2],SnapKind.Endpoint),new(points[1],SnapKind.Midpoint)]);
-        primitives.Add(new() { Kind=PrimitiveKind.Path,Points=points,Curve=curve,Closed=closed,Layer=style.Layer,Color=style.Color,LineweightMm=style.Weight,AncestorLayers=style.Ancestors,Bounds=curve.Bounds,Linear=false,Anchors=anchors.ToArray() });
+        primitives.Add(new() { Kind=PrimitiveKind.Path,Points=points,Curve=curve,Closed=closed,SourceClosedBoundary=style.ClosedBoundary,Layer=style.Layer,Color=style.Color,LineweightMm=style.Weight,AncestorLayers=style.Ancestors,Bounds=curve.Bounds,Linear=false,Anchors=anchors.ToArray() });
     }
     private void Polyline((XYZ Point,double Bulge)[] vertices,bool closed,Transform3 t,Style style)
     {
         if(vertices.Length<2) return;
+        if(closed)style=style with {ClosedBoundary=true};
         int count=closed?vertices.Length:vertices.Length-1;
         for(int i=0;i<count;i++)
         {
@@ -236,7 +237,7 @@ public sealed class SceneBuilder(CancellationToken cancellationToken = default,s
             for(int i=1;i<points.Length;i++) list.Add(new((points[i-1]+points[i])/2,SnapKind.Midpoint));
             if(closed) list.Add(new((points[^1]+points[0])/2,SnapKind.Midpoint)); anchors=list.ToArray();
         }
-        primitives.Add(new() { Kind=PrimitiveKind.Path,Points=points,Closed=closed,Layer=style.Layer,Color=style.Color,LineweightMm=style.Weight,AncestorLayers=style.Ancestors,Bounds=Box.From(points),Linear=linear,Anchors=anchors });
+        primitives.Add(new() { Kind=PrimitiveKind.Path,Points=points,Closed=closed,SourceClosedBoundary=style.ClosedBoundary,Layer=style.Layer,Color=style.Color,LineweightMm=style.Weight,AncestorLayers=style.Ancestors,Bounds=Box.From(points),Linear=linear,Anchors=anchors });
     }
     private void Text(string value,Transform3 t,double height,double width,Style style,DrawingText data)
     {

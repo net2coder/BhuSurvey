@@ -7,6 +7,7 @@ using SkiaSharp;
 
 if(args.Length==2 && args[0]=="--inspect") { InspectDrawing.Run(args[1]); return; }
 if(args.Contains("--viewer-label-proof")) { ViewerLabelProof.Run(); return; }
+if(args.Contains("--plot-report-proof")) { PlotReportProof.Run(); return; }
 if(args.Contains("--offline-accuracy-proof")) { OfflineAccuracyProof.Run(); return; }
 if(args.Contains("--metadata-fixtures")) { MetadataProof.Fixtures(); return; }
 if(args.Length==2&&args[0]=="--metadata-proof") { MetadataProof.Verify(args[1]); return; }

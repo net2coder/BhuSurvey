@@ -20,7 +20,7 @@ internal static class PdfPreview
         }
         if (size == 0) throw new IOException("The selected PDF is empty.");
     }
-    public static PdfPreviewResult Render(string path, CancellationToken token)
+    public static PdfPreviewResult Render(string path, CancellationToken token, int pageIndex=0)
     {
         token.ThrowIfCancellationRequested();
         using (var input = File.OpenRead(path))
@@ -32,7 +32,8 @@ internal static class PdfPreview
         using var descriptor = ParcelFileDescriptor.Open(file, ParcelFileMode.ReadOnly)!;
         using var renderer = new PdfRenderer(descriptor);
         if (renderer.PageCount < 1) throw new IOException("This PDF does not contain any pages.");
-        using var page = renderer.OpenPage(0)!;
+        if(pageIndex<0||pageIndex>=renderer.PageCount) throw new ArgumentOutOfRangeException(nameof(pageIndex));
+        using var page = renderer.OpenPage(pageIndex)!;
         double scale = 1600d / Math.Max(page.Width, page.Height);
         var bitmap = Bitmap.CreateBitmap(Math.Max(1, (int)(page.Width * scale)), Math.Max(1, (int)(page.Height * scale)), Bitmap.Config.Argb8888!)!;
         try

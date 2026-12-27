@@ -14,6 +14,7 @@ internal sealed partial class CadIcon
         ["Chevron"]="\uE5CC",
         ["File"]="\uE873",
         ["Open"]="\uE2C8",
+        ["Plot Report (PDF)"]="\uE415",
         ["Layers"]="\uE53B",
         ["Measure"]="\uE41C",
         ["Distance"]="\uE41C",

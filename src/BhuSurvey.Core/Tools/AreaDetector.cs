@@ -3,7 +3,11 @@ using BhuSurvey.Core.Scene;
 
 namespace BhuSurvey.Core.Tools;
 
-public sealed record AreaBoundary(double SquareDrawingUnits, Vec2[][] Rings, Box Bounds, int Holes = 0, bool HasCurves = false);
+public sealed record AreaBoundary(double SquareDrawingUnits, Vec2[][] Rings, Box Bounds, int Holes = 0, bool HasCurves = false)
+{
+    // Display rings may tessellate arcs. Reports retain the analytic boundary separately.
+    public BoundaryEdge[][]? ExactRings { get; init; }
+}
 public sealed record AreaDetection(AreaBoundary? Boundary, string Message)
 {
     public int FaceId { get; init; } = -1;
@@ -286,7 +290,14 @@ public sealed class AreaDetector
         double area = total.Value;
         if (!double.IsFinite(area) || area <= epsilon * epsilon) return AreaDetection.Failure("The boundary is degenerate or overlapping. Select its corners manually.");
         var selected = new[] { face }.Concat(holes).ToArray();
-        var boundary = new AreaBoundary(area, selected.Select(Outline).ToArray(), face.Bounds, holes.Count, selected.Any(f=>f.HalfEdges.Any(h=>edges[halves[h].Edge].Curve!=null)));
+        var boundary = new AreaBoundary(area, selected.Select(Outline).ToArray(), face.Bounds, holes.Count, selected.Any(f=>f.HalfEdges.Any(h=>edges[halves[h].Edge].Curve!=null)))
+        {
+            ExactRings = selected.Select(f => f.HalfEdges.Select(h =>
+            {
+                var half = halves[h]; var edge = edges[half.Edge];
+                return new BoundaryEdge(edge.A, edge.B, edge.Curve).Directed(half.Reverse);
+            }).ToArray()).ToArray()
+        };
         var result = new AreaDetection(boundary, holes.Count == 0 ? "Closed boundary detected" : $"Closed boundary · {holes.Count} enclosed hole(s) excluded") { FaceId = face.Id };
         if (cache != null || placeLabel)
         {

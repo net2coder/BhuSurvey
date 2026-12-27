@@ -53,12 +53,13 @@ public partial class MainActivity
             measureDetails.Text += $"\nArea {measurement.ClosedRegions.Count} · {RegionArea(latest, measurement)} · perimeter {RegionPerimeter(latest, measurement)}";
         }
     }
-    private void AddClosureDetails(LinearLayout panel, ref string exact)
+    private void AddClosureDetails(LinearLayout panel, ref string exact, Action dismiss)
     {
         if (!measurement.AutoAreaOnClosure) return;
         foreach (var (region, number) in measurement.ClosedRegions.Select((r, i) => (r, i + 1)))
         {
             AddSection(panel, InformationCard($"Measured region {number}", RegionArea(region, measurement), "Perimeter " + RegionPerimeter(region, measurement)));
+            AddSection(panel,Button($"PDF for region {number}",()=> {dismiss();GeneratePlotReportFor(region.Boundary,true);}));
             try { exact += FormattableString.Invariant($"\n\nRegion {number}: {region.SquareFeet(measurement.InchesPerUnit, measurement.CalibrationFactor):R} ft²\nPerimeter: {region.PerimeterFeet(measurement.InchesPerUnit, measurement.CalibrationFactor):R} ft"); }
             catch (ArgumentOutOfRangeException) { exact += $"\n\nRegion {number}: area exceeds unit range"; }
         }

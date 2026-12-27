@@ -17,6 +17,8 @@ public sealed record Primitive
     public PrimitiveKind Kind { get; init; }
     public required Vec2[] Points { get; init; }
     public bool Closed { get; init; }
+    // Provenance only: a closed source polyline may be emitted as separate analytic edges.
+    public bool SourceClosedBoundary { get; init; }
     public bool Filled { get; init; }
     public int Layer { get; init; }
     public int[] AncestorLayers { get; init; } = [];

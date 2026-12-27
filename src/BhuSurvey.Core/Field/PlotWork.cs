@@ -18,6 +18,7 @@ public sealed record PartitionResult(PlotPart[] Parts,double DirectionDegrees,bo
 public sealed record SavedPlot(string Id,string DrawingKey,string DrawingName,string Name,string Notes,AreaBoundary Boundary,
     double InchesPerUnit,double Calibration,string Unit,DateTimeOffset SavedAt,PartitionResult? Partition=null,bool ApproximateBoundary=false)
 {
+    public string? ParentId { get; init; }
     public double SquareInches=>AreaUnits.SquareInches(Boundary.SquareDrawingUnits,InchesPerUnit,Calibration);
 }
 
