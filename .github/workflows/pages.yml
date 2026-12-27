@@ -10,7 +10,7 @@ on:
       - 'TEST-RESULTS.md'
       - 'src/BhuSurvey.Android/BhuSurvey.Android.csproj'
   release:
-    types: [published, edited, released]
+    types: [published, edited, released, deleted, unpublished]
   workflow_dispatch:
 
 permissions:
@@ -25,6 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
+          # A release event can refer to an older tag. Always deploy today's site.
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-node@v6
         with:

@@ -1,6 +1,7 @@
 # BhuSurvey release page
 
-A static download and change-history page. Application code is unchanged.
+A download and change-history page with a static fallback and live release refresh.
+Application code is unchanged.
 Uses the app's Schibsted Grotesk/Spline Sans Mono fonts and its existing icon.
 The viewer image is an actual 1.8.1 emulator capture of synthetic survey geometry.
 The image is explicitly versioned; it must not be presented as a newer app capture.
@@ -19,30 +20,48 @@ Open http://127.0.0.1:4178/BhuSurvey/. For networks with a configured proxy,
 Node 24+ supports `node --use-env-proxy scripts/site/build.mjs`.
 For a private repository, supply `GITHUB_TOKEN` in the build environment with
 read access. Never store tokens in the website, generated JSON, or source tree.
-`--offline` skips release lookup and leaves APK download unavailable; source
-links and all locally generated release notes still work.
+`--offline` skips build-time release lookup. The browser still attempts the public
+release refresh; without a connection it retains the generated snapshot.
 
 ## Content and updates
 
 - App version/build: `src/BhuSurvey.Android/BhuSurvey.Android.csproj`.
-- Release history, dates, test counts and recorded SHA-256: `TEST-RESULTS.md`.
+- Release history, dates, build numbers and test counts: `TEST-RESULTS.md`.
+- APK checksum: the selected GitHub asset's SHA-256 digest. It never reuses a
+  checksum from another version or from notes for a differently packaged build.
 - Change summaries: matching version paragraphs from `README.md`.
 - Download availability: published GitHub Release assets with the exact version
   name. Drafts and incomplete uploads are excluded. Evaluation prereleases are
   included; the download is clearly described as development-signed.
-- Historical notes without a Git tag link to the report instead of a missing tag.
+- Version-specific releases and the `historical-builds` release are supported.
+  The archive holds original APKs and matching source ZIPs from before Git
+  history began; its tag identifies the catalog, not the historical app source.
+- New release versions are merged even when they are not in the site's built
+  notes yet. The latest download is chosen by numeric version, not upload order.
+  An unpublished newer source commit cannot hide the latest downloadable APK.
 - Descriptive project information is reviewed copy with direct documentation links.
 
-The build writes `artifacts/site/index.html`, `data.json` and static assets. No
-token or client-side GitHub API request is shipped. The page's core content and
-downloads work without JavaScript. Search, theme preference and checksum copying
-are progressive enhancements. There are no trackers or external font requests.
+The build writes `artifacts/site/index.html`, `data.json` and static assets. The
+version selector updates the APK, source, size, checksum and notes together;
+`?version=1.9.0` links directly to a chosen version. Every history entry also has
+its own download link, including when JavaScript is disabled.
+
+The browser checks the public GitHub Releases API on opening the page, on manual
+Refresh, or when returning to a tab after five minutes. There is no polling loop
+and no token in browser code. Pagination includes older releases beyond the
+first 100. A timeout, offline state or API rate limit retains the static snapshot
+and shows an explicit status. A successful refresh removes stale/deleted assets.
+Only uploaded assets at the exact repository/tag/filename URL are accepted.
+Shared build/browser logic lives in `website/releases.mjs`. There are no trackers
+or external font requests.
 
 ## GitHub Pages
 
 Enable **Settings > Pages > Source: GitHub Actions**. The workflow in
 `.github/workflows/pages.yml` rebuilds on relevant main-branch changes and
-published/edited releases, and can be dispatched manually. The intended project
+published/edited/deleted releases, and can be dispatched manually. It always
+checks out `main`, so publishing an older release cannot roll the site back to
+an older version of its code. The intended project
 URL is https://net2coder.github.io/BhuSurvey/.
 
 Private repository Pages hosting depends on the account's GitHub plan. A public
@@ -51,10 +70,33 @@ still need repository access. Do not silently change repository visibility or
 publish private source/assets to a different host. If publicly distributing the
 APK, retain its corresponding source and license notices alongside it.
 
-Add future APK/source/checksum files to the matching GitHub Release, following
-the existing `BhuSurvey-VERSION-Release.apk` and `BhuSurvey-VERSION-Source.zip`
-naming. Increment the app version and update the report before publishing.
+For future versions:
+
+1. Increment the app version, update validation notes, and test the APK.
+2. Commit and push the source; create a new `vVERSION` tag at that exact commit.
+3. Create a **draft** GitHub Release for that tag and upload
+   `BhuSurvey-VERSION-Release.apk`, `BhuSurvey-VERSION-Source.zip` and checksums.
+   Include `Build: NUMBER` and `Min SDK: NUMBER` lines in the release notes for
+   immediate metadata before the site's next deployment.
+4. Publish the release after all uploads finish. Evaluation releases may remain
+   marked prerelease. The website lists them automatically and Pages rebuilds.
+
+A local commit or APK build alone cannot publish a downloadable binary. No
+website rebuild is needed for its live list once the GitHub Release is published.
 Do not move existing tags. APK/source archives stay in Releases, not in Git.
+
+## Version-selector validation (27 December 2026)
+
+- Fourteen Node tests cover numeric ordering, releases absent from local notes,
+  archived source/APK matching, removed assets, draft/incomplete uploads, checksum
+  isolation, escaping, pagination and API failure. Browser startup and selector
+  interaction are also checked directly.
+- Existing viewer screenshots remain explicitly labeled v1.8.1; they are not
+  presented as captures of newer reports or features.
+- Browser checks cover 320, 390, 768 and 1280 px layouts without horizontal
+  overflow, both themes, version selection, search/empty/reset states, keyboard
+  disclosure controls and checksum copying. Live refresh is verified against
+  the public repository. The APKs themselves are unchanged by this website fix.
 
 ## Design
 
