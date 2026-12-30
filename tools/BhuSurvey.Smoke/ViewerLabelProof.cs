@@ -57,6 +57,31 @@ internal static class ViewerLabelProof
         File.WriteAllText(folder+"/proof.json",JsonSerializer.Serialize(report,new JsonSerializerOptions {WriteIndented=true}));
         Console.WriteLine(JsonSerializer.Serialize(report));
         Dense(folder);
+        BoundaryLabels(folder);
+    }
+    private static void BoundaryLabels(string folder)
+    {
+        var doc=new CadDocument();doc.Header.InsUnits=ACadSharp.Types.Units.UnitsType.Feet;
+        foreach(var (number,bottom,labelY) in new[]{("422",0d,40d),("421",80d,158d),("411",160d,238d)})
+        {
+            Vec2[] ring=[new(0,bottom),new(180,bottom),new(180,bottom+80),new(0,bottom+80)];
+            for(int i=0;i<4;i++)doc.Entities.Add(new Line(new XYZ(ring[i].X,ring[i].Y,0),new XYZ(ring[(i+1)%4].X,ring[(i+1)%4].Y,0)));
+            var point=new XYZ(90,labelY,0);
+            doc.Entities.Add(new TextEntity(number) {Height=24,InsertPoint=point,AlignmentPoint=point,
+                HorizontalAlignment=TextHorizontalAlignment.Center,VerticalAlignment=TextVerticalAlignmentType.Middle});
+        }
+        string file=folder+"/Boundary-labels.dwg";DwgWriter.Write(file,doc);
+        var scene=CadFileLoader.Load(file);using var renderer=new SceneRenderer(scene) {ViewerTextDensity=3};
+        var camera=new Viewport {Width=1080,Height=1500};camera.Fit(renderer.VisibleBounds());
+        using var surface=SKSurface.Create(new SKImageInfo(1080,1500));
+        foreach(bool dark in new[]{true,false})
+        {
+            renderer.Dark=dark;renderer.Draw(surface.Canvas,camera);
+            if(renderer.LastVisible!=scene.Primitives.Length)throw new InvalidOperationException("Readable boundary labels disappeared.");
+            using var image=surface.Snapshot();using var data=image.Encode(SKEncodedImageFormat.Png,90);
+            using var output=File.Create(folder+"/boundary-labels-"+(dark?"dark":"light")+".png");data.SaveTo(output);
+        }
+        Console.WriteLine(JsonSerializer.Serialize(new {fixture=file,visible=renderer.LastVisible,total=scene.Primitives.Length,labels=renderer.TextSearch.Count}));
     }
     private static void Dense(string folder)
     {

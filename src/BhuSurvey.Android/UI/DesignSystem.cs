@@ -57,7 +57,7 @@ internal sealed partial class CadIcon(string name, Color color) : Drawable
             case "Home": Line(3,11,12,3,21,11); Line(5,9,5,21,10,21,10,15,14,15,14,21,19,21,19,9); break;
             case "Search": Circle(10,10,6); Line(15,15,21,21); break;
             case "Arrow": Line(4,12,20,12); Line(14,6,20,12,14,18); break;
-            case "File": Line(5,3,14,3,19,8,19,21,5,21,5,3); Line(14,3,14,8,19,8); Line(8,13,16,13); Line(8,17,13,17); break;
+            case "File": case "Report": case "Plot Report (PDF)": Line(5,3,14,3,19,8,19,21,5,21,5,3); Line(14,3,14,8,19,8); Line(8,13,16,13); Line(8,17,13,17); break;
             case "Open": Line(3,18,3,6,9,6,11,8,21,8,21,18,3,18); Line(3,11,21,11); break;
             case "Layers": Line(3,8,12,3,21,8,12,13,3,8); Line(3,12,12,17,21,12); Line(3,16,12,21,21,16); break;
             case "Measure": case "Distance": Line(3,16,17,2,22,7,8,21,3,16); Line(9,10,11,12); Line(12,7,15,10); Line(15,4,17,6); break;

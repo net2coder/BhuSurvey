@@ -1,4 +1,4 @@
-# Viewer text hierarchy — 1.8.1
+# Viewer text hierarchy — 1.9.2
 
 The CAD Viewer renders parcel identifiers more quietly and automatic area values
 more prominently. Drawing entities, search bounds, snapping, topology, coordinate
@@ -9,11 +9,17 @@ precision, unit detection and calibration remain unchanged.
 Short standalone numeric identifiers, including Unicode digits, subdivision
 numbers such as `42/1`, and suffixes such as `655X`, use compact rendering. The
 actual glyph height is capped at **10.5 dp**, including inline font sizing and
-rotated text. Smaller source labels are reduced proportionally; labels below
-**6 dp** are omitted until zoomed in. All original numbers remain searchable.
+rotated text. Smaller source labels are reduced proportionally, with a **6 dp**
+readability floor. Only labels whose original glyph height is already below
+6 dp are omitted at overview scale; compact styling cannot itself make an
+otherwise readable number disappear. All original numbers remain searchable.
 
 The original glyphs, font, colors, text center and orientation are retained.
-Cached nearby drawing-edge clearance limits boundary crossings. A reusable
+Cached nearby drawing-edge clearance reduces text size where useful but cannot
+hide a readable identifier. Its conservative circular guard previously hid
+labels near a line even when neighboring plot numbers remained visible. Source
+text that is itself placed across a boundary stays anchored to its original
+location; the viewer does not relocate it or change the DWG. A reusable
 screen-space collision grid suppresses overlapping numeric labels in stable
 source order. Non-numeric annotations retain their source rendering. The viewer
 policy is separate from the original renderer used for other previews/exports.
@@ -58,6 +64,14 @@ Regenerate the synthetic binary DWG fixture and desktop benchmark with:
 ```powershell
 dotnet run --project tools/BhuSurvey.Smoke -- --viewer-label-proof
 ```
+
+This also writes `Boundary-labels.dwg`, with 411 and 421 deliberately near a
+boundary and 422 farther from an edge. The regression tests exercise zoom in/out,
+rotation, display density, navigation caching and unchanged search results.
+`tools/Device-LabelVisibility.ps1` checks the report action and those labels on
+phone/tablet emulator profiles after installing the current APK. The Plot Report
+button uses the bundled document glyph; the icon-font test verifies every mapped
+icon against the actual font to prevent fallback characters on Android.
 
 The fixture's concave plot measures **33,950 ft²** and its neighboring rectangle
 **14,000 ft²**. `tools/Device-ViewerLabels.ps1` exercises single/multi measurement,

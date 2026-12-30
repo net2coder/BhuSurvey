@@ -1,3 +1,39 @@
+# BhuSurvey 1.9.2 — Plot number visibility and report icon — 30 December 2026
+
+Version **1.9.2 (26)** fixes readable plot numbers disappearing near boundaries
+at intermediate zoom levels and replaces the missing Plot Report icon glyph
+with the bundled document symbol. The rendering change preserves original
+text, coordinates, colors, orientation, search and measurement geometry.
+
+- **321 application tests pass**. Five added regression cases reproduce the
+  old failures and cover boundary-adjacent numbers, small readable source text,
+  rotation/density, zoom in/out, navigation caching and the packaged icon font.
+- Compact sizing and edge clearance cannot shrink an otherwise readable source
+  label below the existing 6 dp floor. The 10.5 dp cap, true text-overlap handling
+  and omission of genuinely tiny overview text remain in place. No source text
+  is enlarged or repositioned, and no drawing geometry is changed.
+- The generated `Boundary-labels.dwg` displays all **15 primitives**, including
+  all three identifiers (411, 421, 422), in both canvas themes. The separate
+  concave fixture still calculates **33,950 ft²**.
+- The 10,000-plot desktop fixture measures **5.51 ms** median for a compact
+  overview and **0.43 ms** when zoomed in, with unchanged measured allocations
+  of 28 and 3,156 bytes/frame. These are local smoke measurements, not phone
+  performance guarantees; timing differences from previous runs are noise.
+- Release build: **zero warnings/errors**. APK signature, ARM64/x86_64 ABIs,
+  all **24 native libraries' 16 KB ZIP/ELF alignment**, and existing permission
+  and network-boundary checks pass.
+- The installed APK passes the offline emulator checks at phone **1280×2856 /
+  480 dpi** and tablet **1600×2560 / 320 dpi**, in both orientations and canvas
+  themes. Captures show the three numbers and the corrected document icon.
+  Search still finds 421, and the dock action generates its real one-page PDF.
+  The Android crash buffer is empty. Evidence: `artifacts/label-visibility-device/`.
+
+APK: `artifacts/BhuSurvey-1.9.2-Release.apk`, **60,953,155 bytes**, SHA-256
+`E876CC89257324618A178CBCDC9B58030D5197D8BF6037D6403EFFA53A5357F8`.
+The package size is unchanged from 1.9.1. This is a development-signed evaluation
+build. The exact user DWG shown in the screenshots is not available locally;
+regression coverage uses generated DWGs with the same proximity failure.
+
 # BhuSurvey 1.9.1 — Single-page Hindi survey report — 27 December 2026
 
 The report layout now follows the supplied `BhuSurvey_Single_Page_Report.pdf`

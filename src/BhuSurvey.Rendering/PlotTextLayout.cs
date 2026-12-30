@@ -60,11 +60,18 @@ public sealed class PlotTextLayout
         if(!numbers[id]) return 1;
         double nominal=inkHeights[id]*pixelsPerUnit;
         if(!double.IsFinite(nominal)||nominal<=0) return 0;
+        // Decide legibility before decorative shrinking. Otherwise readable small
+        // source labels disappear merely because the compact style reduces them.
+        double minimum=6*density;
+        if(nominal<minimum) return 0;
         double factor=Math.Min(.7,10.5*density/nominal);
         double diagonal=double.Hypot(bounds[id].Width,bounds[id].Height)*pixelsPerUnit/2;
         if(diagonal>0) factor=Math.Min(factor,Math.Max(0,clearance[id]*pixelsPerUnit-2*density)/diagonal);
-        // Small labels reappear as the drawing is enlarged; never enlarge source text.
-        return nominal*factor>=6*density?factor:0;
+        // Edge clearance is a sizing preference, not evidence that text is invalid.
+        // A nearby line (including one crossing the original text) must not erase
+        // an identifier. Keep it readable without enlarging the source glyphs;
+        // genuine text/text overlaps still use the renderer's collision grid.
+        return Math.Max(factor,minimum/nominal);
     }
     public Box WorldBox(int id,double pixelsPerUnit,double density)
     {

@@ -60,6 +60,50 @@ public sealed class ViewerLabelTests
         Assert.Equal(a.Width*100,b.Width*100/304.8,7);
         Assert.Equal(a.Height*100,b.Height*100/304.8,7);
     }
+    [Theory]
+    [InlineData(1,0)]
+    [InlineData(2,.35)]
+    [InlineData(3,1.5707963267948966)]
+    public void NearbyBoundaryCannotEraseAnOtherwiseReadablePlotNumber(double density,double rotation)
+    {
+        var doc=new CadDocument();
+        doc.Entities.Add(new TextEntity("411") {Height=20,Rotation=rotation,InsertPoint=new XYZ(100,100,0)});
+        using(var source=new SceneRenderer(new SceneBuilder().Build(doc)))
+        {
+            var center=source.VisibleBounds().Center;
+            // An edge close to the source text used to force its compact height below
+            // the visibility cutoff, even while other labels of the same size showed.
+            doc.Entities.Add(new Line(new XYZ(center.X-40,center.Y+3,0),new XYZ(center.X+40,center.Y+3,0)));
+        }
+        // The surrounding map is larger than this viewport, as in a survey DWG.
+        doc.Entities.Add(new Line(new XYZ(1000,1000,0),new XYZ(2000,1000,0)));
+        using var renderer=new SceneRenderer(new SceneBuilder().Build(doc)) {ViewerTextDensity=(float)density};
+        var originals=renderer.Scene.Primitives.ToArray();
+        var match=Assert.Single(renderer.TextSearch.Find("411",DrawingSearchMode.PlotNumber));
+        using var surface=SKSurface.Create(new SKImageInfo(600,600));
+        using var cache=new NavigationCache();
+        foreach(double zoom in new[]{1d,2d,4d,2d,1d})
+        {
+            var camera=new Viewport {Width=600,Height=600,Center=match.Bounds.Center};
+            camera.Zoom(zoom*density,new(300,300));
+            Assert.True(renderer.PlotLabels.Scale(0,camera.PixelsPerUnit,density)>0);
+            renderer.Draw(surface.Canvas,camera);Assert.Equal(2,renderer.LastVisible);
+            cache.Prime(renderer,camera);Assert.Equal(2,renderer.LastVisible);
+            camera.Center+=new Vec2(1,1);cache.Draw(surface.Canvas,renderer,camera);
+        }
+        Assert.Equal(originals,renderer.Scene.Primitives);
+        Assert.Equal(match,Assert.Single(renderer.TextSearch.Find("411",DrawingSearchMode.PlotNumber)));
+    }
+    [Fact] public void CompactStylingDoesNotHideReadableSmallSourceText()
+    {
+        using var renderer=Labels();
+        double zoom=7/renderer.VisibleBounds().Height;
+        var visible=renderer.PlotLabels.WorldBox(0,zoom,1);
+        Assert.False(visible.IsEmpty);
+        Assert.InRange(visible.Height*zoom,6-1e-8,7+1e-8);
+        // Truly illegible source text still disappears at overview scale.
+        Assert.True(renderer.PlotLabels.WorldBox(0,zoom/2,1).IsEmpty);
+    }
     [Fact] public void CollisionSuppressionDoesNotRemoveSearchResultsOrAffectOrdinaryRendering()
     {
         using var renderer=Labels(count:2);using var surface=SKSurface.Create(new SKImageInfo(500,500));

@@ -7,7 +7,12 @@ Source and version history: [net2coder/BhuSurvey](https://github.com/net2coder/B
 The first Git baseline is tagged `v1.8.0`; see [the versioning guide](docs/VERSIONING.md)
 for the repository layout, release tags and future updates.
 
-The **1.9.1 development build** includes an offline **Plot Report (PDF)** action in the
+The **1.9.2 development build** fixes plot numbers disappearing near boundaries
+at intermediate zoom levels and corrects the Plot Report dock icon. Readable
+source labels keep a minimum display size; drawing geometry, text entities,
+search and measurements remain unchanged. See [the viewer text guide](docs/VIEWER-TEXT-HIERARCHY.md).
+
+The app includes an offline **Plot Report (PDF)** action in the
 CAD dock: full plots or selected portions shown within their original plot, CAD
 measurements, north-up diagrams, preview, rename, save, share and print. Reports now
 use the supplied single-page Hindi survey-form layout, with optional land-record,
@@ -35,7 +40,7 @@ Version 1.5.0 also adapts forms, sheets, home/tool grids and viewer controls to 
 
 ## Install and try
 
-Use `artifacts/BhuSurvey-1.8.1-Release.apk` for the current Android build. The old 1.3.x PDF conversion engine and reference-scaling flow are retired. Previously saved drawings remain readable. Historical A54/converter reports below do not validate this new offline engine; current scope and validation limits are in [PDF-CONVERTER](docs/PDF-CONVERTER.md).
+Use `artifacts/BhuSurvey-1.9.2-Release.apk` for the current Android build. The old 1.3.x PDF conversion engine and reference-scaling flow are retired. Previously saved drawings remain readable. Historical A54/converter reports below do not validate this new offline engine; current scope and validation limits are in [PDF-CONVERTER](docs/PDF-CONVERTER.md).
 
 The current interface retains the supplied 40-screen dark design across the live app: obsidian headers, charcoal cards and sheets, lime actions, readable font statuses and a deep charcoal drafting sheet. Drawing previews have separate light/dark renders. The full source-design gallery uses the supplied dark variants when appropriate. See [dark-theme mapping](DARK_THEME.md), [panel and motion changes](PANEL_POLISH.md), the [current feature mapping](FEATURE_IMPLEMENTATION.md) and [validation record](VALIDATION.md). File recognition, saved locations, plot/khesra search, bundled Kruti Dev 010, source-unit detection, calibration and field/service tools remain available. The old ARM64 release was phone-tested on a Samsung A54; the new offline engine requires its own physical-phone validation. The build script can also produce a universal ARM64/x64 APK for Android Studio emulators; both configurations share the app ID and signing identity.
 
@@ -50,7 +55,7 @@ Use the canvas search icon to find a plot/khesra number within the current drawi
 Install the phone package on a connected USB debugging device:
 
 ```powershell
-adb -d install -r artifacts/BhuSurvey-1.8.1-Release.apk
+adb -d install -r artifacts/BhuSurvey-1.9.2-Release.apk
 adb -d shell am start -n app.bhusurvey.viewer/.MainActivity
 ```
 
