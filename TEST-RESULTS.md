@@ -1,3 +1,113 @@
+# BhuSurvey 1.10.0 — Supplied screens and subscription plans — 1 January 2027
+
+Version **1.10.0 (29)** implements the supplied native Drawings Hub, Map Shop,
+Developer & Help, subscription and verified Field Pro Unlocked designs.
+The approved Day, Weekly and recurring Professional rules are enforced by the
+subscription API and account/device-bound offline allowances.
+
+- **352 application tests**, **10 existing server tests** and **22 Edge Function
+  tests pass**. Strict TypeScript checking passes. Coverage includes plan prices,
+  expiry and quotas, verified payment evidence, refunds, checkout retries,
+  cancellation, guest restrictions, map discounts and account deletion guards.
+- Database checks in `supabase/tests/subscriptions.sql` passed using rolled-back
+  fixtures: first-device quotas, restore, period selection, monotonic refunds,
+  service-role access and client denial. No test memberships, charges, report
+  leases or QA users remain in the project.
+- Live API checks verified the three plan definitions, unavailable-payment and
+  unavailable-guest states, unsigned account denial and protected table/RPC
+  denial. The deployed Edge Function is version 7; the bundle hash and applied
+  migrations are recorded in `supabase/deployment.json`. The project issues scan
+  reported no warning or critical issues.
+- Emulator UI checks covered 393 dp phones in dark/light themes, a 320 dp phone,
+  landscape tablet and 1.5x font scale. Home, catalogue, plan selection,
+  comparison, profile/help, scrolling and back navigation were exercised.
+  Final compact and enlarged-text checks verified the compact Restore action,
+  readable featured plan title and disabled purchase styling.
+- Release build completes with **zero warnings and errors**. The APK signature,
+  ZIP alignment and 16 KB alignment of all 24 native libraries pass package
+  verification. Versioned APK/source files and checksums are in `artifacts`.
+
+Real merchant payments, renewals, refunds, email delivery and paid unlock on a
+device are **not end-to-end validated**. Purchases remain disabled because the
+Razorpay secrets/recurring plan and anonymous sign-in are not configured.
+The unlocked screen is gated by a verified allowance and is never demonstrated
+using fabricated purchases. See [subscription setup and limitations](docs/SUBSCRIPTIONS.md).
+
+Earlier validation records follow unchanged.
+
+# BhuSurvey 1.9.4 — Supabase account and store integration — 1 January 2027
+
+Version **1.9.4 (28)** connects optional online services to the `bhusurvey`
+Supabase project, preserving existing screens, the custom-server option and
+offline CAD/conversion behavior. The Edge Function and protected database
+schema are deployed; no operator catalogue or payment credentials are seeded.
+
+- **345 application tests pass**, including 13 Supabase adapter regression
+  cases. **9 Edge Function logic/handler tests** and TypeScript checking pass.
+- Live endpoint checks verify configuration, the empty catalogue, real Auth
+  sign-in/refresh, account access, sign-out revocation, unowned-download denial
+  and direct table/RPC denial. An isolated `.invalid` QA account is used without
+  sending email. Database fixtures verify order retries, paid-state monotonicity
+  and refund finality, then roll back. The isolated QA user, its sessions/data
+  and the local credential file were removed after validation.
+- The installed release APK passes emulator checks for connection, the empty
+  catalogue, real sign-in, account library, notifications navigation and global
+  sign-out. Confirmation/reset controls are reachable in portrait/landscape.
+  No Android crash was recorded. The harness dismisses Android's password-save
+  prompt rather than saving disposable QA credentials.
+- Release build: **zero warnings/errors**. Signature, ARM64/x86_64, all 24 native
+  libraries' 16 KB ZIP/ELF alignment and existing privacy boundaries pass.
+- Supabase advisories show no application-table/RLS issues. Leaked-password
+  protection remains disabled and needs operator configuration. Live SMTP,
+  merchant checkout/refunds, successful private-file retrieval and
+  physical-device acceptance remain unverified without operator inputs.
+
+APK: `artifacts/BhuSurvey-1.9.4-Release.apk`, **60,969,539 bytes**, SHA-256
+`F645D4C236C591E3F5832BD52A3986B7A315E7D8FD4341FB3493743695059EED`.
+This is a development-signed evaluation build. See
+[Supabase integration and launch requirements](supabase/README.md).
+
+# BhuSurvey 1.9.3 — Application reliability audit — 1 January 2027
+
+Version **1.9.3 (27)** fixes compact measurement transitions, numeric-range
+validation, saved plot integrity, export completion and cancellation of stale
+background work. Existing design, geometry, offline conversion and account/store
+entitlements are preserved. See [the audit report](docs/APPLICATION-AUDIT.md).
+
+- **332 application tests pass**, including 11 added regression cases for
+  measurement underflow, invalid saved scales and corrupt saved plot records.
+- **10 account/payment service tests** and **32 offline engine tests** pass.
+  TypeScript and targeted C# unused-code analyzer checks pass.
+- Release build: **zero warnings/errors**. Signature, both ABIs, all **24 native
+  libraries' 16 KB ZIP/ELF alignment**, permissions and network checks pass.
+- Emulator measurement checks reproduce the disabled Finish failure on 1.9.2
+  and verify the fix. Distance, snapping, undo, exact 100 ft² area, 40 ft closure,
+  concave multi-plot selection, independent advanced settings, layers, reference
+  cancellation and invalid-DWG recovery pass with no recorded app crash.
+- The final APK passes six phone/tablet layout profiles, both orientations and
+  themes, enlarged text, cutout/three-button navigation, font import and the
+  offline screen sweep. Real PDF conversion, DWG/CSV/PDF exports and duplicate
+  report filenames were checked. The exported one-page Hindi report was
+  independently rendered and visually inspected; its 4,000 ft² area and
+  260 ft perimeter match the synthetic source.
+- The local 100,000-line benchmark records 19.33 ms median full rendering,
+  1.49 ms cached panning and 0.0046 ms snapping. This is a workstation sample,
+  not a measured speed improvement or a mobile-device guarantee.
+- Actual 100,000-entity DWGs open without a recorded emulator crash, but line
+  and circle panning still record 39.13% and 32.86% janky frames. Large-drawing
+  performance needs physical-device profiling; smooth 60 fps is not established.
+
+Automated/device checks ran on 30 December 2026; final exported-PDF inspection
+and packaging completed on 1 January 2027. Details and retained harness-failure
+rechecks are in the audit report.
+
+APK: `artifacts/BhuSurvey-1.9.3-Release.apk`, **60,957,251 bytes**, SHA-256
+`8A50831A832EBA47DC053FAB9078879B45CF9F0492AEA80DE1E1F3379BE86A09`.
+This is **4,096 bytes larger** than 1.9.2 (about 0.0067%); no new runtime
+dependency or asset was added. This remains a development-signed evaluation
+build. Physical devices, production payments and third-party CAD acceptance
+require separate validation. Evidence: `artifacts/app-audit-*`.
+
 # BhuSurvey 1.9.2 — Plot number visibility and report icon — 30 December 2026
 
 Version **1.9.2 (26)** fixes readable plot numbers disappearing near boundaries

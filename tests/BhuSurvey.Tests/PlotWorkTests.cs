@@ -69,4 +69,44 @@ public class PlotWorkTests
             store.Put(plot with {Name="Renamed"}); Assert.Equal("Renamed",Assert.Single(store.Read()).Name); store.Delete("id"); Assert.Empty(store.Read());
         } finally { if(Directory.Exists(directory)) Directory.Delete(directory,true); }
     }
+    [Theory]
+    [InlineData("null")]
+    [InlineData("[null]")]
+    [InlineData("[{}]")]
+    public void DamagedPlotLibraryIsNeverReplacedWithAnEmptyLibrary(string json)
+    {
+        string directory=Path.Combine(Path.GetTempPath(),"bhu-invalid-plots-"+Guid.NewGuid());
+        Directory.CreateDirectory(directory); string path=Path.Combine(directory,"plots-v1.json"); File.WriteAllText(path,json);
+        try
+        {
+            var store=new PlotStore(directory);
+            var plot=new SavedPlot("id","hash","map.dwg","Plot 1","",Rect(),12,1,"ft",DateTimeOffset.UtcNow);
+            Assert.Throws<InvalidDataException>(()=>store.Read());
+            Assert.Throws<InvalidDataException>(()=>store.Put(plot));
+            Assert.Throws<InvalidDataException>(()=>store.Delete("id"));
+            Assert.Equal(json,File.ReadAllText(path));
+        }
+        finally { Directory.Delete(directory,true); }
+    }
+    [Fact]
+    public void InvalidSavedGeometryAndUnitsLeaveThePreviousRecordIntact()
+    {
+        string directory=Path.Combine(Path.GetTempPath(),"bhu-invalid-plots-"+Guid.NewGuid());
+        try
+        {
+            var store=new PlotStore(directory);
+            var plot=new SavedPlot("id","hash","map.dwg","Plot 1","",Rect(),12,1,"ft",DateTimeOffset.UtcNow);
+            store.Put(plot); string before=File.ReadAllText(Path.Combine(directory,"plots-v1.json"));
+            SavedPlot[] invalid=[plot with {Calibration=0},plot with {InchesPerUnit=double.PositiveInfinity},
+                plot with {Boundary=plot.Boundary with {Rings=[[new(0,0),new(double.NaN,1),new(1,0)]]}},
+                plot with {Boundary=plot.Boundary with {Rings=[]}},plot with {Boundary=null!}];
+            foreach(var record in invalid)
+            {
+                Assert.ThrowsAny<ArgumentException>(()=>store.Put(record));
+                Assert.Equal(before,File.ReadAllText(Path.Combine(directory,"plots-v1.json")));
+            }
+            Assert.Single(store.Read());
+        }
+        finally { if(Directory.Exists(directory)) Directory.Delete(directory,true); }
+    }
 }

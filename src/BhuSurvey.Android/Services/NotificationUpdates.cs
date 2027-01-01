@@ -26,7 +26,7 @@ public static class NotificationUpdates
     }
     public static async Task Fetch(Context context,CancellationToken token)
     {
-        var prefs=new LocalPreferences(context);string endpoint=prefs.GetString("store.endpoint");if(!prefs.GetBool("service.notifications",false)||endpoint.Length==0||!Permitted(context))return;
+        var prefs=new LocalPreferences(context);string endpoint=prefs.GetString("store.endpoint",SupabaseConnection.ProjectUrl);if(!prefs.GetBool("service.notifications",false)||endpoint.Length==0||!Permitted(context))return;
         try {StoreClient.ValidateEndpoint(endpoint);}catch(ArgumentException){return;}
         using var client=new StoreClient(context,endpoint);if(!client.SignedIn)return;var items=await client.Get<NoticeInfo[]>("/api/notifications",true,token);
         var seen=prefs.GetString("notifications.seen","").Split(',',StringSplitOptions.RemoveEmptyEntries).ToHashSet();

@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mouza Store — Map Shop Grid (Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8AE85C',
+        'on-primary': '#0B2E1F',
+        'primary-container': '#131618',
+        'on-primary-container': '#F2F5F3',
+        'accent-lime': '#8AE85C',
+        'on-accent-lime': '#0B2E1F',
+        'secondary': '#14533B',
+        'on-secondary': '#F2F5F3',
+        'secondary-container': '#1E2428',
+        'on-secondary-container': '#C8D1CC',
+        'tertiary': '#60A5FA',
+        'on-tertiary': '#091E3A',
+        'surface': '#0B0D0E',
+        'surface-container-lowest': '#07090A',
+        'surface-container-low': '#131618',
+        'surface-container': '#171B1E',
+        'surface-container-high': '#1E2327',
+        'surface-container-highest': '#272D32',
+        'on-surface': '#F2F5F3',
+        'on-surface-variant': '#A3ADB2',
+        'outline': '#7D878C',
+        'outline-variant': '#2A3035',
+        'error': '#F87171',
+        'on-error': '#3B0A0A',
+        'error-container': '#3B1518',
+        'on-error-container': '#FECACA',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#112E1F',
+        'on-success-container': '#86EFAC',
+        'cad-parchment': '#0A0C0E',
+        'on-cad-parchment': '#E6ECE8',
+        'cad-border': '#F87171',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'dock-toggle': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'dock-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'dock-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col overflow-hidden" data-stitch-vh="h-[884px]===h-screen">
+    <div class="shrink-0">
+      <!-- Top Header -->
+      <header class="bg-primary-container text-on-primary-container border-b border-outline-variant px-md py-md flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <a href="../dark-store-landing/StoreLanding.html" aria-label="Back to Mouza Store" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-secondary-container text-on-secondary-container hover:bg-surface-container-highest shrink-0">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </a>
+          <div class="min-w-0">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-container truncate">Map Shop</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary-container truncate">Verified plot sheets</p>
+          </div>
+        </div>
+        <span data-design-text-token="mono-sm" class="px-sm py-xs rounded-full bg-secondary text-on-secondary font-mono text-mono-sm shrink-0">9 Maps</span>
+      </header>
+
+      <!-- Search Bar -->
+      <div class="px-md pt-md pb-sm">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-md pointer-events-none">search</span>
+          <label for="map-search" class="sr-only">Search mauja or thana number</label>
+          <input id="map-search" type="search" placeholder="Search mauja or thana no..." class="w-full min-h-[44px] rounded-full bg-surface-container border border-outline-variant pl-2xl pr-lg py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-Column Map Shop Grid -->
+    <main class="flex-1 overflow-y-auto px-md py-sm">
+      <div id="map-grid" class="grid grid-cols-2 gap-md">
+          <!-- Card 1: Raghunathpur_1 -->
+          <article data-query="raghunathpur_1 thana 142" class="map-card rounded-md bg-surface-container border border-outline-variant p-xs flex flex-col justify-between gap-xs">
+            <a href="../dark-store-map-detail/MapDetail.html" class="block relative aspect-square rounded-sm bg-cad-parchment border border-outline-variant overflow-hidden p-xs">
+              <svg viewBox="0 0 100 100" class="w-full h-full block" role="img" aria-label="Raghunathpur_1 cadastral map view">
+                <rect x="4" y="4" width="92" height="92" fill="none" stroke="#F87171" stroke-width="0.8"></rect>
+                <g stroke="#E6ECE8" stroke-width="1" fill="#8AE85C" fill-opacity="0.14">
+                  <polygon points="16,24 52,14 84,32 76,78 24,84"></polygon>
+                  <line x1="52" y1="14" x2="48" y2="81"></line>
+                  <line x1="20" y1="52" x2="80" y2="56"></line>
+                </g>
+              </svg>
+              <span title="Verified by developer" aria-label="Verified by developer" class="absolute top-xs right-xs w-5 h-5 rounded-full bg-success-container text-success flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+              </span>
+            </a>
+            <div class="px-xs min-w-0">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Raghunathpur_1</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">Thana 142</p>
+            </div>
+            <div class="px-xs pb-xs flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">₹10</span>
+              <a href="../dark-store-checkout/CheckoutSheet.html" aria-label="Buy Raghunathpur_1" class="w-7 h-7 rounded-sm bg-accent-lime text-on-accent-lime flex items-center justify-center hover:bg-primary">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Raghunathpur_2 -->
+          <article data-query="raghunathpur_2 thana 142" class="map-card rounded-md bg-surface-container border border-outline-variant p-xs flex flex-col justify-between gap-xs">
+            <a href="../dark-store-map-detail/MapDetail.html" class="block relative aspect-square rounded-sm bg-cad-parchment border border-outline-variant overflow-hidden p-xs">
+              <svg viewBox="0 0 100 100" class="w-full h-full block" role="img" aria-label="Raghunathpur_2 cadastral map view">
+                <rect x="4" y="4" width="92" height="92" fill="none" stroke="#F87171" stroke-width="0.8"></rect>
+                <g stroke="#E6ECE8" stroke-width="1" fill="#8AE85C" fill-opacity="0.14">
+                  <polygon points="14,34 48,18 86,24 72,82 22,74"></polygon>
+                  <line x1="48" y1="18" x2="44" y2="78"></line>
+                  <line x1="18" y1="54" x2="78" y2="48"></line>
+                </g>
+              </svg>
+              <span title="Verified by developer" aria-label="Verified by developer" class="absolute top-xs right-xs w-5 h-5 rounded-full bg-success-container text-success flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+              </span>
+            </a>
+            <div class="px-xs min-w-0">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Raghunathpur_2</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">Thana 142</p>
+            </div>
+            <div class="px-xs pb-xs flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">₹10</span>
+              <a href="../dark-store-checkout/CheckoutSheet.html" aria-label="Buy Raghunathpur_2" class="w-7 h-7 rounded-sm bg-accent-lime text-on-accent-lime flex items-center justify-center hover:bg-primary">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Dumri_Kalan_1 -->
+          <article data-query="dumri_kalan_1 thana 118" class="map-card rounded-md bg-surface-container border border-outline-variant p-xs flex flex-col justify-between gap-xs">
+            <a href="../dark-store-map-detail/MapDetail.html" class="block relative aspect-square rounded-sm bg-cad-parchment border border-outline-variant overflow-hidden p-xs">
+              <svg viewBox="0 0 100 100" class="w-full h-full block" role="img" aria-label="Dumri_Kalan_1 cadastral map view">
+                <rect x="4" y="4" width="92" height="92" fill="none" stroke="#F87171" stroke-width="0.8"></rect>
+                <g stroke="#E6ECE8" stroke-width="1" fill="#8AE85C" fill-opacity="0.14">
+                  <polygon points="22,18 76,22 86,58 64,86 18,76"></polygon>
+                  <line x1="48" y1="20" x2="42" y2="81"></line>
+                  <line x1="20" y1="48" x2="82" y2="52"></line>
+                </g>
+              </svg>
+              <span title="Verified by developer" aria-label="Verified by developer" class="absolute top-xs right-xs w-5 h-5 rounded-full bg-success-container text-success flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+              </span>
+            </a>
+            <div class="px-xs min-w-0">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Dumri_Kalan_1</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">Thana 118</p>
+            </div>
+            <div class="px-xs pb-xs flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">₹10</span>
+              <a href="../dark-store-checkout/CheckoutSheet.html" aria-label="Buy Dumri_Kalan_1" class="w-7 h-7 rounded-sm bg-accent-lime text-on-accent-lime flex items-center justify-center hover:bg-primary">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4: Barahi_1 -->
+          <article data-query="barahi_1 thana 89" class="map-card rounded-md bg-surface-container border border-outline-variant p-xs flex flex-col justify-between gap-xs">
+            <a href="../dark-store-map-detail/MapDetail.html" class="block relative aspect-square rounded-sm bg-cad-parchment border border-outline-variant overflow-hidden p-xs">
+              <svg viewBox="0 0 100 100" class="w-full h-full block" role="img" aria-label="Barahi_1 cadastral map view">
+                <rect x="4" y="4" width="92" height="92" fill="none" stroke="#F87171" stroke-width="0.8"></rect>
+                <g stroke="#E6ECE8" stroke-width="1" fill="#8AE85C" fill-opacity="0.14">
+                  <polygon points="18,28 58,16 82,40 74,82 28,78"></polygon>
+                  <line x1="42" y1="21" x2="52" y2="80"></line>
+                  <line x1="22" y1="54" x2="78" y2="56"></line>
+                </g>
+              </svg>
+              <span title="Verified by developer" aria-label="Verified by developer" class="absolute top-xs right-xs w-5 h-5 rounded-full bg-success-container text-success flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+              </span>
+            </a>
+            <div class="px-xs min-w-0">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Barahi_1</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">Thana 89</p>
+            </div>
+            <div class="px-xs pb-xs flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">₹10</span>
+              <a href="../dark-store-checkout/CheckoutSheet.html" aria-label="Buy Barahi_1" class="w-7 h-7 rounded-sm bg-accent-lime text-on-accent-lime flex items-center justify-center hover:bg-primary">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 5: Barahi_2 -->
+          <article data-query="barahi_2 thana 89" class="map-card rounded-md bg-surface-container border border-outline-variant p-xs flex flex-col justify-between gap-xs">
+            <a href="../dark-store-map-detail/MapDetail.html" class="block relative aspect-square rounded-sm bg-cad-parchment border border-outline-variant overflow-hidden p-xs">
+              <svg viewBox="0 0 100 100" class="w-full h-full block" role="img" aria-label="Barahi_2 cadastral map view">
+                <rect x="4" y="4" width="92" height="92" fill="none" stroke="#F87171" stroke-width="0.8"></rect>
+                <g stroke="#E6ECE8" stroke-width="1" fill="#8AE85C" fill-opacity="0.14">
+                  <polygon points="16,42 42,16 84,28 80,76 30,84"></polygon>
+                  <line x1="42" y1="16" x2="54" y2="80"></line>
+                  <line x1="22" y1="58" x2="82" y2="48"></line>
+                </g>
+              </svg>
+              <span title="Verified by developer" aria-label="Verified by developer" class="absolute top-xs right-xs w-5 h-5 rounded-full bg-success-container text-success flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+              </span>
+            </a>
+            <div class="px-xs min-w-0">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Barahi_2</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">Thana 89</p>
+            </div>
+            <div class="px-xs pb-xs flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">₹10</span>
+              <a href="../dark-store-checkout/CheckoutSheet.html" aria-label="Buy Barahi_2" class="w-7 h-7 rounded-sm bg-accent-lime text-on-accent-lime flex items-center justify-center hover:bg-primary">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 6: Madpa_1 -->
+          <article data-query="madpa_1 thana 104" class="map-card rounded-md bg-surface-container border border-outline-variant p-xs flex flex-col justify-between gap-xs">
+            <a href="../dark-store-map-detail/MapDetail.html" class="block relative aspect-square rounded-sm bg-cad-parchment border border-outline-variant overflow-hidden p-xs">
+              <svg viewBox="0 0 100 100" class="w-full h-full block" role="img" aria-label="Madpa_1 cadastral map view">
+                <rect x="4" y="4" width="92" height="92" fill="none" stroke="#F87171" stroke-width="0.8"></rect>
+                <g stroke="#E6ECE8" stroke-width="1" fill="#8AE85C" fill-opacity="0.14">
+                  <polygon points="24,18 68,24 84,64 56,86 16,68"></polygon>
+                  <line x1="46" y1="21" x2="36" y2="76"></line>
+                  <line x1="20" y1="44" x2="76" y2="46"></line>
+                </g>
+              </svg>
+              <span title="Verified by developer" aria-label="Verified by developer" class="absolute top-xs right-xs w-5 h-5 rounded-full bg-success-container text-success flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+              </span>
+            </a>
+            <div class="px-xs min-w-0">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Madpa_1</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">Thana 104</p>
+            </div>
+            <div class="px-xs pb-xs flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">₹10</span>
+              <a href="../dark-store-checkout/CheckoutSheet.html" aria-label="Buy Madpa_1" class="w-7 h-7 rounded-sm bg-accent-lime text-on-accent-lime flex items-center justify-center hover:bg-primary">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 7: Koilwar_1 -->
+          <article data-query="koilwar_1 thana 67" class="map-card rounded-md bg-surface-container border border-outline-variant p-xs flex flex-col justify-between gap-xs">
+            <a href="../dark-store-map-detail/MapDetail.html" class="block relative aspect-square rounded-sm bg-cad-parchment border border-outline-variant overflow-hidden p-xs">
+              <svg viewBox="0 0 100 100" class="w-full h-full block" role="img" aria-label="Koilwar_1 cadastral map view">
+                <rect x="4" y="4" width="92" height="92" fill="none" stroke="#F87171" stroke-width="0.8"></rect>
+                <g stroke="#E6ECE8" stroke-width="1" fill="#8AE85C" fill-opacity="0.14">
+                  <polygon points="18,22 72,18 82,52 64,84 22,78"></polygon>
+                  <line x1="48" y1="20" x2="46" y2="81"></line>
+                  <line x1="20" y1="50" x2="80" y2="52"></line>
+                </g>
+              </svg>
+              <span title="Verified by developer" aria-label="Verified by developer" class="absolute top-xs right-xs w-5 h-5 rounded-full bg-success-container text-success flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+              </span>
+            </a>
+            <div class="px-xs min-w-0">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Koilwar_1</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">Thana 67</p>
+            </div>
+            <div class="px-xs pb-xs flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">₹10</span>
+              <a href="../dark-store-checkout/CheckoutSheet.html" aria-label="Buy Koilwar_1" class="w-7 h-7 rounded-sm bg-accent-lime text-on-accent-lime flex items-center justify-center hover:bg-primary">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 8: Bihta_1 -->
+          <article data-query="bihta_1 thana 52" class="map-card rounded-md bg-surface-container border border-outline-variant p-xs flex flex-col justify-between gap-xs">
+            <a href="../dark-store-map-detail/MapDetail.html" class="block relative aspect-square rounded-sm bg-cad-parchment border border-outline-variant overflow-hidden p-xs">
+              <svg viewBox="0 0 100 100" class="w-full h-full block" role="img" aria-label="Bihta_1 cadastral map view">
+                <rect x="4" y="4" width="92" height="92" fill="none" stroke="#F87171" stroke-width="0.8"></rect>
+                <g stroke="#E6ECE8" stroke-width="1" fill="#8AE85C" fill-opacity="0.14">
+                  <polygon points="16,32 54,16 84,36 72,82 26,76"></polygon>
+                  <line x1="54" y1="16" x2="48" y2="79"></line>
+                  <line x1="21" y1="54" x2="78" y2="58"></line>
+                </g>
+              </svg>
+              <span title="Verified by developer" aria-label="Verified by developer" class="absolute top-xs right-xs w-5 h-5 rounded-full bg-success-container text-success flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+              </span>
+            </a>
+            <div class="px-xs min-w-0">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Bihta_1</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">Thana 52</p>
+            </div>
+            <div class="px-xs pb-xs flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">₹10</span>
+              <a href="../dark-store-checkout/CheckoutSheet.html" aria-label="Buy Bihta_1" class="w-7 h-7 rounded-sm bg-accent-lime text-on-accent-lime flex items-center justify-center hover:bg-primary">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 9: Maner_1 -->
+          <article data-query="maner_1 thana 31" class="map-card rounded-md bg-surface-container border border-outline-variant p-xs flex flex-col justify-between gap-xs">
+            <a href="../dark-store-map-detail/MapDetail.html" class="block relative aspect-square rounded-sm bg-cad-parchment border border-outline-variant overflow-hidden p-xs">
+              <svg viewBox="0 0 100 100" class="w-full h-full block" role="img" aria-label="Maner_1 cadastral map view">
+                <rect x="4" y="4" width="92" height="92" fill="none" stroke="#F87171" stroke-width="0.8"></rect>
+                <g stroke="#E6ECE8" stroke-width="1" fill="#8AE85C" fill-opacity="0.14">
+                  <polygon points="20,24 66,18 84,48 68,84 20,74"></polygon>
+                  <line x1="44" y1="21" x2="42" y2="79"></line>
+                  <line x1="20" y1="50" x2="82" y2="50"></line>
+                </g>
+              </svg>
+              <span title="Verified by developer" aria-label="Verified by developer" class="absolute top-xs right-xs w-5 h-5 rounded-full bg-success-container text-success flex items-center justify-center">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+              </span>
+            </a>
+            <div class="px-xs min-w-0">
+              <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Maner_1</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">Thana 31</p>
+            </div>
+            <div class="px-xs pb-xs flex items-center justify-between gap-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">₹10</span>
+              <a href="../dark-store-checkout/CheckoutSheet.html" aria-label="Buy Maner_1" class="w-7 h-7 rounded-sm bg-accent-lime text-on-accent-lime flex items-center justify-center hover:bg-primary">
+                <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+              </a>
+            </div>
+          </article>
+      </div>
+    </main>
+
+    <!-- Floating Bottom Pill Dock -->
+    <nav aria-label="Map shop navigation" class="shrink-0 px-lg pb-lg pt-sm flex justify-center bg-surface">
+      <div class="w-full rounded-full bg-primary-container text-on-primary-container border border-outline-variant p-xs flex items-center justify-between gap-xs shadow-lg">
+        <a href="../dark-drawings-hub/DrawingsHub.html" aria-label="Drawings Hub" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-primary-container hover:bg-secondary">
+          <span class="material-symbols-outlined text-[20px]">home</span>
+        </a>
+        <a href="../dark-store-landing/StoreLanding.html" aria-label="Store Home" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-primary-container hover:bg-secondary">
+          <span class="material-symbols-outlined text-[20px]">storefront</span>
+        </a>
+        <button type="button" aria-pressed="true" class="px-lg py-sm rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]">map</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Maps</span>
+        </button>
+        <a href="../dark-store-downloads/MyDownloads.html" aria-label="My Downloads" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-primary-container hover:bg-secondary">
+          <span class="material-symbols-outlined text-[20px]">download_done</span>
+        </a>
+        <a href="../dark-user-account/UserAccount.html" aria-label="Account" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-primary-container hover:bg-secondary">
+          <span class="material-symbols-outlined text-[20px]">person</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var input = document.getElementById('map-search');
+      var cards = document.querySelectorAll('.map-card');
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        cards.forEach(function (card) {
+          var hay = card.getAttribute('data-query') || '';
+          card.classList.toggle('hidden', q !== '' && hay.indexOf(q) === -1);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

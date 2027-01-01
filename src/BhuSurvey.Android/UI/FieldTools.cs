@@ -137,7 +137,9 @@ public partial class MainActivity
         void Refresh() { int m=modes.CheckedRadioButtonId-2100; void Show(EditText e,bool visible) { e.Visibility=visible?ViewStates.Visible:ViewStates.Gone; int index=panel.IndexOfChild(e); panel.GetChildAt(index-1)!.Visibility=e.Visibility; } Show(count,m==0); Show(shares,m==1); Show(direction,m!=2); Show(required,m==2); Show(side,m==2); units.Visibility=m==2?ViewStates.Visible:ViewStates.Gone; }
         modes.CheckedChange+=(_,_)=>Refresh(); Refresh();
         var run=FilledButton("Calculate division"); run.Click+=async(_,_)=> {
-            Capture(); if(partitionRequest!=null) return; var request=new CancellationTokenSource(); partitionRequest=request; run.Enabled=false;
+            Capture(); if(partitionRequest!=null) return;
+            var lifetime=PageToken(panel);
+            var request=CancellationTokenSource.CreateLinkedTokenSource(lifetime); partitionRequest=request; run.Enabled=false;
             try {
                 status.Text="Checking boundary and solving area cuts…";
                 double Number(string value)=>double.TryParse(value,NumberStyles.Float,CultureInfo.InvariantCulture,out double n)&&double.IsFinite(n)?n:throw new ArgumentException("Enter a valid finite number.");
@@ -145,10 +147,11 @@ public partial class MainActivity
                 if(d.Method==0) { if(!int.TryParse(d.Count,out int n)||n<2||n>50) throw new ArgumentException("Use 2–50 equal parts."); beneficiaries=Enumerable.Range(1,n).Select(i=>new Beneficiary("Part "+i,1)).ToArray(); }
                 if(d.Method==1) beneficiaries=PlotWork.ParseShares(d.Shares);
                 if(d.Method!=2) degrees=Number(d.Direction); else { if(!int.TryParse(side.Text,out int index)) throw new ArgumentException("Choose a side number."); d.Side=index-1; double unit=DrawingUnitDetection.InchesForName(d.Unit); drawnArea=Number(d.Required)*unit*unit/Math.Pow(plot.InchesPerUnit*plot.Calibration,2); }
-                var result=await Task.Run(()=>d.Method==2?PlotWork.TakeAreaFromSide(plot.Boundary,d.Side,drawnArea,allowApproximation:d.Approximate,token:request.Token):PlotWork.Partition(plot.Boundary,beneficiaries,degrees,d.Approximate,request.Token),request.Token);
+                bool fromSide=d.Method==2,approximation=d.Approximate; int startingSide=d.Side;
+                var result=await Task.Run(()=>fromSide?PlotWork.TakeAreaFromSide(plot.Boundary,startingSide,drawnArea,allowApproximation:approximation,token:request.Token):PlotWork.Partition(plot.Boundary,beneficiaries,degrees,approximation,request.Token),request.Token);
                 if(destroyed||request.IsCancellationRequested) return; var saved=plot with {Partition=result}; Plots.Put(saved); ClosePage(); ShowPlotRecord(saved);
-            } catch(OperationCanceledException) { if(!destroyed) status.Text="Calculation cancelled."; } catch(Exception ex) { if(!destroyed) { status.Text="Check your entries and retry."; FieldFailure(ex); } }
-            finally { if(partitionRequest==request) partitionRequest=null; request.Dispose(); if(!destroyed) run.Enabled=true; }
+            } catch(OperationCanceledException) { if(!destroyed&&!lifetime.IsCancellationRequested) status.Text="Calculation cancelled."; } catch(Exception ex) { if(!destroyed&&!lifetime.IsCancellationRequested) { status.Text="Check your entries and retry."; FieldFailure(ex); } }
+            finally { if(partitionRequest==request) partitionRequest=null; request.Dispose(); if(!destroyed&&!lifetime.IsCancellationRequested) run.Enabled=true; }
         };
         FieldAction(panel,"Cancel calculation",()=>partitionRequest?.Cancel()); OpenPage("Divide Plot",$"{plot.Boundary.Rings[0].Length} outer sides · original coordinates",panel,run);
     }
@@ -206,6 +209,9 @@ public partial class MainActivity
     }
     private async Task WritePlotReport(global::Android.Net.Uri uri)
     {
-        try { string path=preferences.GetString("report.pending"); using var source=File.OpenRead(path); using var output=ContentResolver!.OpenOutputStream(uri,"wt")??throw new IOException("The document provider could not create the report."); await source.CopyToAsync(output); preferences.SetString("report.pending",""); if(!destroyed) Hint("Report exported"); } catch(Exception ex) { if(!destroyed) FieldFailure(ex); }
+        try { await Services.DocumentExport.Save(this,preferences.GetString("report.pending"),uri,serviceLifetime.Token); if(!destroyed) Hint("File exported"); }
+        catch(OperationCanceledException) { }
+        catch(Exception ex) { if(!destroyed) FieldFailure(ex); }
+        finally { preferences.SetString("report.pending",""); }
     }
 }

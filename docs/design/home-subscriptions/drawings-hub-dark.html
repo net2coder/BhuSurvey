@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BhuSurvey — Drawings Hub (Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8AE85C',
+        'on-primary': '#0B2E1F',
+        'primary-container': '#131618',
+        'on-primary-container': '#F2F5F3',
+        'accent-lime': '#8AE85C',
+        'on-accent-lime': '#0B2E1F',
+        'secondary': '#14533B',
+        'on-secondary': '#F2F5F3',
+        'secondary-container': '#1E2428',
+        'on-secondary-container': '#C8D1CC',
+        'tertiary': '#60A5FA',
+        'on-tertiary': '#091E3A',
+        'surface': '#0B0D0E',
+        'surface-container-lowest': '#07090A',
+        'surface-container-low': '#131618',
+        'surface-container': '#171B1E',
+        'surface-container-high': '#1E2327',
+        'surface-container-highest': '#272D32',
+        'on-surface': '#F2F5F3',
+        'on-surface-variant': '#A3ADB2',
+        'outline': '#7D878C',
+        'outline-variant': '#2A3035',
+        'error': '#F87171',
+        'on-error': '#3B0A0A',
+        'error-container': '#3B1518',
+        'on-error-container': '#FECACA',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#112E1F',
+        'on-success-container': '#86EFAC',
+        'cad-parchment': '#0A0C0E',
+        'on-cad-parchment': '#E6ECE8',
+        'cad-border': '#F87171',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'dock-toggle': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'dock-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'dock-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <!-- Clean Top Header on Dark Surface -->
+      <header class="px-lg pt-lg pb-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded-md bg-accent-lime flex items-center justify-center text-on-accent-lime shadow-sm">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <polygon points="5,8 13,4 19,10 16,19 7,17" stroke="#0B2E1F" stroke-width="1.8" fill="none"></polygon>
+                <circle cx="5" cy="8" r="2" fill="#0B2E1F"></circle>
+                <circle cx="13" cy="4" r="2" fill="#0B2E1F"></circle>
+                <circle cx="19" cy="10" r="2" fill="#0B2E1F"></circle>
+                <circle cx="16" cy="19" r="2" fill="#0B2E1F"></circle>
+                <circle cx="7" cy="17" r="2" fill="#0B2E1F"></circle>
+              </svg>
+            </div>
+            <div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Field Workspace</p>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">BhuSurvey</h1>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <!-- COMPONENT: button-icon -->
+            <a href="../dark-all-drawings/AllDrawings.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Search drawings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">search</span>
+            </a>
+            <a href="../dark-cad-settings/CadSettings.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Workspace settings" class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">tune</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Primary Action Pills -->
+        <div class="flex items-center gap-sm">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../dark-all-drawings/AllDrawings.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="flex-1 inline-flex items-center justify-center gap-sm min-h-[48px] px-lg py-md rounded-full bg-accent-lime text-on-accent-lime font-label text-label-lg shadow-sm hover:bg-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Open Drawing</span>
+          </a>
+          <a href="../dark-pdfimport-1-open/PdfImportOpen.html" aria-label="Import PDF to DWG" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-lg py-md rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-lg">PDF</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="px-lg py-md flex flex-col gap-md">
+        <!-- Continue Working Card -->
+        <section aria-labelledby="continue-heading">
+          <!-- COMPONENT: card-interactive -->
+          <a href="../dark-cad-canvas-collapsed/CadCanvasCollapsed.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full rounded-xl bg-surface-container border border-outline-variant p-md flex flex-col gap-md shadow-sm hover:border-primary transition-colors duration-state-change">
+            <div class="h-40 rounded-lg bg-cad-parchment border border-outline-variant p-sm relative flex items-center justify-center overflow-hidden">
+              <span class="absolute top-sm left-sm px-md py-xs rounded-full bg-surface-container/90 border border-outline-variant text-on-surface font-mono text-mono-sm">DWG</span>
+              <span class="absolute top-sm right-sm px-md py-xs rounded-full bg-surface-container/90 border border-outline-variant text-on-surface font-mono text-mono-sm tabular-nums">KADI ×0.126</span>
+              <svg viewBox="0 0 280 110" class="w-full h-full" aria-hidden="true">
+                <g stroke="#E6ECE8" stroke-width="0.9" fill="#171B1E" fill-opacity="0.65">
+                  <polygon points="36,42 82,18 144,24 176,54 162,88 92,94 40,74"></polygon>
+                </g>
+                <g stroke="#8AE85C" stroke-width="1.2" fill="#8AE85C" fill-opacity="0.16">
+                  <polygon points="82,18 118,21 124,89 92,94"></polygon>
+                </g>
+                <g stroke="#E6ECE8" stroke-width="0.6" stroke-opacity="0.55">
+                  <line x1="60" y1="30" x2="72" y2="88"></line>
+                  <line x1="142" y1="24" x2="146" y2="88"></line>
+                  <line x1="38" y1="56" x2="170" y2="58"></line>
+                  <line x1="50" y1="42" x2="168" y2="42"></line>
+                </g>
+                <rect x="204" y="10" width="64" height="90" rx="3" fill="#0A0C0E" stroke="#A3ADB2" stroke-width="0.8"></rect>
+                <line x1="212" y1="22" x2="260" y2="22" stroke="#8AE85C" stroke-width="1.1"></line>
+                <line x1="212" y1="34" x2="260" y2="34" stroke="#A3ADB2" stroke-width="0.7"></line>
+                <line x1="212" y1="46" x2="254" y2="46" stroke="#A3ADB2" stroke-width="0.7"></line>
+                <line x1="212" y1="58" x2="258" y2="58" stroke="#A3ADB2" stroke-width="0.7"></line>
+                <line x1="212" y1="70" x2="250" y2="70" stroke="#A3ADB2" stroke-width="0.7"></line>
+              </svg>
+            </div>
+
+            <div class="px-xs flex items-center justify-between gap-md">
+              <div class="min-w-0">
+                <p id="continue-heading" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Last Opened</p>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface truncate">Barahi.dwg</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">DWG · Opened today, 8:42 am</p>
+              </div>
+              <span class="w-11 h-11 rounded-full bg-accent-lime flex items-center justify-center text-on-accent-lime shrink-0">
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+        </section>
+
+        <!-- Mouza Store Quick Entry -->
+        <section aria-label="Mouza Store">
+          <a href="../dark-store-landing/StoreLanding.html" class="rounded-xl bg-gradient-to-r from-surface-container via-surface-container to-secondary/30 border border-outline-variant p-lg flex items-center justify-between gap-md shadow-sm hover:border-primary">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="w-11 h-11 rounded-full bg-accent-lime text-on-accent-lime flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">storefront</span>
+              </span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Mouza Store</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Verified maps, reports &amp; bantwara</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="px-md py-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm shrink-0">Browse</span>
+          </a>
+        </section>
+
+        <!-- Recent Drawings & Survey Tools (50/50 Split) -->
+        <div class="grid grid-cols-2 gap-sm items-stretch">
+          <!-- Recent Drawings (Left 50%) -->
+          <section class="h-full rounded-xl bg-surface-container border border-outline-variant p-md flex flex-col gap-sm shadow-sm min-w-0" aria-labelledby="recent-heading">
+            <div class="flex flex-col gap-xs shrink-0">
+              <h2 id="recent-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Recent Drawings</h2>
+              <a href="../dark-all-drawings/AllDrawings.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline underline-offset-2 w-fit">All drawings (3)</a>
+            </div>
+
+            <!-- COMPONENT: list-trailing-action -->
+            <ul data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="w-full flex-1 flex flex-col divide-y divide-outline-variant">
+              <li class="flex-1 py-sm flex items-center justify-between gap-xs">
+                <a href="../dark-cad-canvas-collapsed/CadCanvasCollapsed.html" class="flex items-center gap-xs min-w-0 flex-1">
+                  <div class="w-7 h-7 rounded-md bg-secondary-container border border-outline-variant flex items-center justify-center shrink-0 text-on-secondary-container">
+                    <span class="material-symbols-outlined text-[15px]">map</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Bhilwahi.dwg</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">DWG · Yesterday</p>
+                  </div>
+                </a>
+                <a href="../dark-drawing-tools/DrawingTools.html" aria-label="Options for Bhilwahi.dwg" class="inline-flex items-center justify-center w-5 h-6 -mr-1 rounded-full text-outline hover:text-on-surface hover:bg-surface-container-high shrink-0">
+                  <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                </a>
+              </li>
+
+              <li class="flex-1 pt-sm pb-xs flex items-center justify-between gap-xs">
+                <a href="../dark-all-drawings/AllDrawings.html" class="flex items-center gap-xs min-w-0 flex-1">
+                  <div class="w-7 h-7 rounded-md bg-error-container flex items-center justify-center shrink-0 text-error">
+                    <span class="material-symbols-outlined text-[15px]">cloud_off</span>
+                  </div>
+                  <div class="min-w-0">
+                    <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Madpa.dwg</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-error truncate">Offline unavail.</p>
+                  </div>
+                </a>
+                <a href="../dark-drawing-tools/DrawingTools.html" aria-label="Options for Madpa.dwg" class="inline-flex items-center justify-center w-5 h-6 -mr-1 rounded-full text-outline hover:text-on-surface hover:bg-surface-container-high shrink-0">
+                  <span class="material-symbols-outlined text-[16px]">more_vert</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Survey Tools: 2 Separate Cards (Right 50%) -->
+          <section class="h-full flex flex-col gap-sm min-w-0" aria-label="Survey Tools">
+            <a href="../dark-plot-calculator/PlotCalculator.html" class="flex-1 rounded-xl bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-sm shadow-sm hover:border-primary transition-colors duration-state-change group">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-8 h-8 rounded-md bg-secondary-container border border-outline-variant text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">calculate</span>
+                </span>
+                <span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors duration-state-change">arrow_outward</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="label-lg" class="font-title text-label-lg text-on-surface">Plot Area Calculator</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Area, perimeter &amp; units</p>
+              </div>
+            </a>
+
+            <a href="../dark-plot-drawer/PlotDrawer.html" class="flex-1 rounded-xl bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-sm shadow-sm hover:border-primary transition-colors duration-state-change group">
+              <div class="flex items-center justify-between gap-xs">
+                <span class="w-8 h-8 rounded-md bg-secondary-container border border-outline-variant text-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]">polyline</span>
+                </span>
+                <span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors duration-state-change">arrow_outward</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="label-lg" class="font-title text-label-lg text-on-surface">Plot Drawer</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sides, offsets &amp; live preview</p>
+              </div>
+            </a>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Floating Forest Emerald Pill Navigation Dock -->
+    <nav aria-label="Main navigation" class="px-lg pb-lg pt-sm">
+      <div class="w-full rounded-full bg-surface-container border border-outline-variant text-on-surface p-xs flex items-center justify-between gap-xs shadow-lg">
+        <a href="#hub" aria-current="page" class="px-lg py-sm rounded-full bg-accent-lime text-on-accent-lime flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Drawings</span>
+        </a>
+        <a href="../dark-cad-canvas-collapsed/CadCanvasCollapsed.html" aria-label="CAD Canvas" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest">
+          <span class="material-symbols-outlined text-[20px]">map</span>
+        </a>
+        <a href="../dark-store-landing/StoreLanding.html" aria-label="Mouza Store" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest">
+          <span class="material-symbols-outlined text-[20px]">storefront</span>
+        </a>
+        <a href="../dark-user-account/UserAccount.html" aria-label="Account" class="flex-1 py-sm rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest">
+          <span class="material-symbols-outlined text-[20px]">person</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>

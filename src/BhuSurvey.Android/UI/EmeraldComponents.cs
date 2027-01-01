@@ -126,15 +126,15 @@ public partial class MainActivity
         dialog=ShowDialog(new AlertDialog.Builder(this)!.SetView(panel));
         return dialog;
     }
-    private void OpenPage(string title,string subtitle,View content,View? bottom=null)
+    private void OpenPage(string title,string subtitle,View content,View? bottom=null,View? headerAction=null)
     {
         CompletePageMotion();
         HideKeyboard();
         var page=new LinearLayout(this) { Orientation=Orientation.Vertical,Clickable=true }; page.SetBackgroundColor(ink);
         var header=new LinearLayout(this) { Orientation=Orientation.Horizontal,Background=BottomRound(theme.Header) }; header.SetPadding(Dp(16),Dp(12),Dp(16),Dp(20)); header.SetGravity(GravityFlags.CenterVertical);
         header.AddView(RoundIcon("Back","Back",ClosePage,theme.HeaderControl,theme.OnHeader),new LinearLayout.LayoutParams(Dp(48),Dp(48)) { RightMargin=Dp(12) });
-        var titles=new LinearLayout(this) { Orientation=Orientation.Vertical }; titles.AddView(Text(title,18,theme.OnHeader,true)); if(subtitle.Length>0) titles.AddView(Text(subtitle,12,theme.HeaderMuted),new LinearLayout.LayoutParams(-1,-2) { TopMargin=Dp(3) }); header.AddView(titles,new LinearLayout.LayoutParams(0,-2,1)); page.AddView(header);
-        var scroll=new ScrollView(this) { FillViewport=true }; scroll.SetClipToPadding(false); scroll.SetPadding(0,0,0,Dp(12)); scroll.AddView(ConstrainContent(content,content is AdaptiveGrid?1100:760)); page.AddView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+        var titles=new LinearLayout(this) { Orientation=Orientation.Vertical }; titles.AddView(Text(title,18,theme.OnHeader,true)); if(subtitle.Length>0) titles.AddView(Text(subtitle,12,theme.HeaderMuted),new LinearLayout.LayoutParams(-1,-2) { TopMargin=Dp(3) }); header.AddView(titles,new LinearLayout.LayoutParams(0,-2,1));if(headerAction!=null)header.AddView(headerAction,new LinearLayout.LayoutParams(-2,-2) {LeftMargin=Dp(8)}); page.AddView(header);
+        var scroll=new ScrollView(this) { FillViewport=true }; scroll.SetClipToPadding(false); scroll.SetPadding(0,0,0,Dp(12)); scroll.AddView(ConstrainContent(content,content is AdaptiveGrid or SubscriptionLayout?1100:760)); page.AddView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         if(bottom!=null)
         {
             var footer=new LinearLayout(this) { Orientation=Orientation.Vertical }; footer.SetBackgroundColor(theme.Surface); Divider(footer);

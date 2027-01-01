@@ -159,7 +159,7 @@ public partial class MainActivity : Activity
             return;
         }
 
-        if(requestCode==103) { if(resultCode==Result.Ok&&data?.Data!=null) _=WritePlotReport(data.Data); return; }
+        if(requestCode==103) { if(resultCode==Result.Ok&&data?.Data!=null) _=WritePlotReport(data.Data); else preferences.SetString("report.pending",""); return; }
         if(requestCode==PlotPdfSaveRequest) { if(resultCode==Result.Ok&&data?.Data is {} reportUri)_=SavePlotPdf(reportUri);else{plotPdfSaving=false;preferences.SetString("report.pdf.pending","");}return; }
         if(requestCode==ConvertedCopyRequest) { if(resultCode==Result.Ok&&data?.Data!=null) _=SaveConvertedCopy(data.Data); else preferences.SetString("converter.export", ""); return; }
         if(requestCode==101&&resultCode!=Result.Ok) { locateIdentity=null; pendingFieldSelection=false; }
@@ -304,7 +304,7 @@ public partial class MainActivity : Activity
         if(dark!=systemDark) Recreate();
         else { UpdateWorkspaceLayout(); UpdateToolbar(); UpdateScaleLabel(); foreach(var dialog in visibleDialogs.ToArray()) ResizeDialog(dialog); if(measurementPanel.Visibility==ViewStates.Visible&&!calibrating) { SelectMeasureTab(distanceTab,!areaMode); SelectMeasureTab(areaTab,areaMode); } }
     }
-    protected override void OnDestroy() { destroyed=true; if(plotReportPage is {} reportPage) PlotReportPageClosed(reportPage); reportPortionPick?.Cancel(); CompletePageMotion(); foreach(var page in pageLifetimes.Keys.ToArray()) CancelPageWork(page); serviceLifetime.Cancel(); downloadRequest?.Cancel(); store?.Dispose(); partitionRequest?.Cancel(); homeGeneration++; loading?.Cancel(); CancelAreaWork(); ReleaseMultiPlots(); DisposeConverter(); DisposeHomePreviews(); DisposeDesignPreview(); if(OperatingSystem.IsAndroidVersionAtLeast(33)&&backRegistered&&toolBack!=null) OnBackInvokedDispatcher.UnregisterOnBackInvokedCallback(toolBack); toolBack?.Dispose(); canvas.Dispose(); bodyFont?.Dispose(); displayFont?.Dispose(); monoFont?.Dispose(); base.OnDestroy(); }
+    protected override void OnDestroy() { destroyed=true; if(plotReportPage is {} reportPage) PlotReportPageClosed(reportPage); reportPortionPick?.Cancel(); CompletePageMotion(); foreach(var page in pageLifetimes.Keys.ToArray()) CancelPageWork(page); serviceLifetime.Cancel(); downloadRequest?.Cancel(); store?.Dispose(); subscriptionStore?.Dispose(); partitionRequest?.Cancel(); homeGeneration++; loading?.Cancel(); CancelAreaWork(); ReleaseMultiPlots(); DisposeConverter(); DisposeHomePreviews(); DisposeDesignPreview(); if(OperatingSystem.IsAndroidVersionAtLeast(33)&&backRegistered&&toolBack!=null) OnBackInvokedDispatcher.UnregisterOnBackInvokedCallback(toolBack); toolBack?.Dispose(); canvas.Dispose(); bodyFont?.Dispose(); displayFont?.Dispose(); monoFont?.Dispose(); base.OnDestroy(); }
     private sealed class SafeInsets : Java.Lang.Object,View.IOnApplyWindowInsetsListener
     {
         public WindowInsets OnApplyWindowInsets(View? view,WindowInsets? insets)

@@ -217,6 +217,7 @@ public partial class MainActivity
     private async Task ConvertPdf()
     {
         if (converterBusy || conversionDraft == null || conversionDraft.SavedPath != null) return;
+        if (!RequireSubscription("pdf")) return;
         conversionDraft = conversionDraft with { OutputName = DrawingSaveStore.SafeBaseName(conversionName!.Text ?? conversionDraft.SourceName) }; SaveConversionDraft();
         SetConversionBusy(true);
         using var request = CancellationTokenSource.CreateLinkedTokenSource(serviceLifetime.Token); conversionRequest = request;
@@ -314,17 +315,19 @@ public partial class MainActivity
         var open = FilledButton("Open Drawing", () => { CloseAllPages(); _ = OpenUri(global::Android.Net.Uri.FromFile(new Java.IO.File(path))!); });
         OpenPage("Converted Drawing", "Saved · available offline", panel, open); convertedPage = pageStack.Peek();
         var page = convertedPage;
+        var previewToken=PageToken(page);
         try
         {
             var renderer = await Task.Run(async () =>
             {
-                await importGate.WaitAsync(serviceLifetime.Token);
-                try { return new SceneRenderer(CadFileLoader.Load(path, serviceLifetime.Token), DrawingFontFiles()); }
+                await importGate.WaitAsync(previewToken);
+                try { return new SceneRenderer(CadFileLoader.Load(path, previewToken), DrawingFontFiles()); }
                 finally { importGate.Release(); }
-            }, serviceLifetime.Token);
-            if (destroyed || convertedPage != page) { renderer.Dispose(); return; }
+            }, previewToken);
+            if (destroyed || previewToken.IsCancellationRequested || convertedPage != page) { renderer.Dispose(); return; }
             view.SetScene(renderer); label.Text = "Converted drawing preview";
         }
+        catch (OperationCanceledException) { }
         catch (Exception ex) { if (!destroyed && convertedPage == page) label.Text = "Preview could not be loaded. " + PdfFailure(ex); }
     }
     private async Task SaveConvertedCopy(global::Android.Net.Uri uri)
@@ -333,9 +336,7 @@ public partial class MainActivity
         {
             string path = preferences.GetString("converter.export");
             if (!IsSavedConversion(path)) throw new IOException("The saved drawing is no longer available.");
-            using var source = File.OpenRead(path);
-            using var output = ContentResolver!.OpenOutputStream(uri, "wt") ?? throw new IOException("The chosen location could not create a DWG copy.");
-            await source.CopyToAsync(output, serviceLifetime.Token);
+            await DocumentExport.Save(this,path,uri,serviceLifetime.Token);
             if (!destroyed) Hint("DWG copy saved");
         }
         catch (OperationCanceledException) { }

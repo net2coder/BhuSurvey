@@ -32,14 +32,18 @@ public partial class MainActivity
     private void BuildHome(FrameLayout shell)
     {
         homeRoot=new LinearLayout(this) { Orientation=Orientation.Vertical }; homeRoot.SetBackgroundColor(ink);
-        homeHero=new LinearLayout(this) { Orientation=Orientation.Vertical,Background=BottomRound(theme.Header) }; homeHero.SetPadding(Dp(16),Dp(16),Dp(16),Dp(24));
+        homeHero=new LinearLayout(this) { Orientation=Orientation.Vertical }; homeHero.SetBackgroundColor(ink); homeHero.SetPadding(Dp(16),Dp(12),Dp(16),Dp(8));
         var header=new LinearLayout(this) { Orientation=Orientation.Horizontal }; header.SetGravity(GravityFlags.CenterVertical);
-        var logo=new FrameLayout(this) { Background=Shape(theme.Lime,99) }; logo.AddView(Icon("Area",theme.OnLime),new FrameLayout.LayoutParams(Dp(24),Dp(24),GravityFlags.Center)); header.AddView(logo,new LinearLayout.LayoutParams(Dp(40),Dp(40)) { RightMargin=Dp(12) });
+        var logo=new FrameLayout(this) { Background=Shape(theme.Lime,12) }; logo.AddView(Icon("Area",theme.OnLime),new FrameLayout.LayoutParams(Dp(24),Dp(24),GravityFlags.Center)); header.AddView(logo,new LinearLayout.LayoutParams(Dp(40),Dp(40)) { RightMargin=Dp(12) });
         var names=new LinearLayout(this) { Orientation=Orientation.Vertical }; names.AddView(Text("Field Workspace",12,theme.HeaderMuted)); names.AddView(Text("BhuSurvey",18,theme.OnHeader,true)); header.AddView(names,new LinearLayout.LayoutParams(0,-2,1));
         header.AddView(RoundIcon("Search","Search drawings",()=>ShowLibrary(true),theme.HeaderControl,theme.OnHeader),new LinearLayout.LayoutParams(Dp(44),Dp(48)));
         header.AddView(RoundIcon("Settings","Home settings",ShowSettings,theme.HeaderControl,theme.OnHeader),new LinearLayout.LayoutParams(Dp(44),Dp(48)) { LeftMargin=Dp(8) }); homeHero.AddView(ConstrainContent(header,1100));
         var open=FilledButton("Open Drawing",PickFile); var folder=new CadIcon("Open",theme.OnAction); folder.SetBounds(0,0,Dp(20),Dp(20)); open.SetCompoundDrawables(folder,null,null,null); open.CompoundDrawablePadding=Dp(8);
-        homeHero.AddView(ConstrainContent(open,560),new LinearLayout.LayoutParams(-1,-2) { TopMargin=Dp(16) }); homeRoot.AddView(homeHero);
+        var primaryActions=new LinearLayout(this) {Orientation=Orientation.Horizontal};
+        primaryActions.AddView(open,new LinearLayout.LayoutParams(0,-2,1));
+        var pdf=Button("PDF",ShowPdfConverter);pdf.ContentDescription="Import PDF to DWG";SetIcon(pdf,"Report");
+        primaryActions.AddView(pdf,new LinearLayout.LayoutParams(-2,-2) {LeftMargin=Dp(8)});
+        homeHero.AddView(ConstrainContent(primaryActions,1100),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(12)});homeRoot.AddView(homeHero);
         homeScroll=new ScrollView(this) { FillViewport=true }; homeContent=new LinearLayout(this) { Orientation=Orientation.Vertical }; homeContent.SetPadding(Dp(16),Dp(12),Dp(16),Dp(24)); homeScroll.AddView(ConstrainContent(homeContent,1100));
         homeRoot.AddView(homeScroll,new LinearLayout.LayoutParams(-1,0,1));
         BuildLibrary(); homeRoot.AddView(libraryRoot,new LinearLayout.LayoutParams(-1,0,1));
@@ -81,7 +85,6 @@ public partial class MainActivity
             var columns=new AdaptiveGrid(this);
             var featuredColumn=new LinearLayout(this) { Orientation=Orientation.Vertical };
             var recentColumn=new LinearLayout(this) { Orientation=Orientation.Vertical };
-            featuredColumn.AddView(SectionHeading("Continue Working","Last opened"));
             var featured=items[0]; var card=Card(0); card.Clickable=card.Focusable=true;
             card.ContentDescription=$"Continue working on {featured.Name}. Last opened {OpenedLabel(featured)}";
             card.Click+=(_,_)=>_ =OpenRecent(featured);
@@ -105,30 +108,54 @@ public partial class MainActivity
             card.AddView(previewPanel,new LinearLayout.LayoutParams(-1,-2) { LeftMargin=Dp(8),TopMargin=Dp(8),RightMargin=Dp(8) });
             var caption=new LinearLayout(this) { Orientation=Orientation.Horizontal }; caption.SetGravity(GravityFlags.CenterVertical); caption.SetPadding(Dp(16),Dp(12),Dp(12),Dp(16));
             TextView CaptionLabel(string value,float size,Color color) { var label=Label(value,size,color); label.SetPadding(0,0,0,0); return label; }
-            var text=new LinearLayout(this) { Orientation=Orientation.Vertical }; var name=CaptionLabel(featured.Name,16,paper); name.Typeface=displayFont; name.SetSingleLine(true); name.Ellipsize=global::Android.Text.TextUtils.TruncateAt.Middle; text.AddView(name);
+            var text=new LinearLayout(this) { Orientation=Orientation.Vertical };text.AddView(CaptionLabel("LAST OPENED",11,accent),new LinearLayout.LayoutParams(-1,-2) {BottomMargin=Dp(4)}); var name=CaptionLabel(featured.Name,18,paper); name.Typeface=displayFont; name.SetSingleLine(true); name.Ellipsize=global::Android.Text.TextUtils.TruncateAt.Middle; text.AddView(name);
             text.AddView(CaptionLabel($"{featured.Format}  ·  Opened {OpenedLabel(featured)}",12,theme.Muted),new LinearLayout.LayoutParams(-1,-2) { TopMargin=Dp(4) });
             var location=CaptionLabel(featured.LocationLabel,11,theme.Muted); location.SetSingleLine(true); location.Ellipsize=global::Android.Text.TextUtils.TruncateAt.Middle; text.AddView(location,new LinearLayout.LayoutParams(-1,-2) { TopMargin=Dp(4) });
             if(featured.Unavailable) text.AddView(CaptionLabel("Unavailable · locate or retry",13,theme.Error),new LinearLayout.LayoutParams(-1,-2) { TopMargin=Dp(4) });
-            caption.AddView(text,new LinearLayout.LayoutParams(0,-2,1)); var arrow=new ImageView(this); arrow.SetImageDrawable(new CadIcon("Arrow",accent)); arrow.SetPadding(Dp(12),Dp(12),Dp(12),Dp(12)); caption.AddView(arrow,new LinearLayout.LayoutParams(Dp(48),Dp(48)) { LeftMargin=Dp(8) }); card.AddView(caption); featuredColumn.AddView(card);
+            caption.AddView(text,new LinearLayout.LayoutParams(0,-2,1)); var arrow=new ImageView(this) {Background=Shape(theme.Lime,99),ImportantForAccessibility=ImportantForAccessibility.No}; arrow.SetImageDrawable(new CadIcon("Arrow",theme.OnLime)); arrow.SetPadding(Dp(12),Dp(12),Dp(12),Dp(12)); caption.AddView(arrow,new LinearLayout.LayoutParams(Dp(44),Dp(44)) { LeftMargin=Dp(8) }); card.AddView(caption); featuredColumn.AddView(card);
             _=LoadThumbnail(preview,featured,true,homeGeneration,()=>missing.Visibility=ViewStates.Gone); _=CheckDocument(featured);
             AddStoreBanner(recentColumn);
-            if(items.Count>1)
-            {
-                recentColumn.AddView(SectionHeading("Recent Drawings",$"All ({items.Count})",()=>ShowLibrary(false)),new LinearLayout.LayoutParams(-1,-2) { TopMargin=Dp(14) });
-                var recentCard=Card(0); foreach(var item in items.Skip(1).Take(4)) { if(recentCard.ChildCount>0) Divider(recentCard); var row=CreateRecentRow(item); row.Background=null; recentCard.AddView(row,new LinearLayout.LayoutParams(-1,-2)); } recentColumn.AddView(recentCard);
-            }
-            var all=Button($"All Drawings · {items.Count}",()=>ShowLibrary(false)); SetIcon(all,"Arrow"); recentColumn.AddView(all,new LinearLayout.LayoutParams(-1,Dp(52)) { TopMargin=Dp(14) });
+            recentColumn.AddView(HomeQuickTools(items.Skip(1).Take(2)),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(12)});
             columns.AddView(featuredColumn); columns.AddView(recentColumn); homeContent.AddView(columns,new LinearLayout.LayoutParams(-1,-2));
         }
-        if(items.Count==0) AddStoreBanner();
+        if(items.Count==0) {AddStoreBanner();homeContent.AddView(HomeQuickTools([]),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(12)});}
         PrepareAccessibleControls(homeContent);
         homeScroll.Post(()=> { if(!destroyed) homeScroll.ScrollTo(0,position); });
         if(libraryVisible) FilterLibrary();
     }
     private void AddStoreBanner(LinearLayout? target=null)
     {
-        var banner=Card(0,theme.Mint); banner.AddView(SettingRow("Mouza Store","Maps, reports & field resources","Store",CompactControls?null:Pill("Explore",theme.Action,theme.OnAction),ShowStore));
-        (target??homeContent).AddView(banner,new LinearLayout.LayoutParams(-1,-2) { TopMargin=Dp(24),BottomMargin=Dp(4) });
+        var banner=Card(0); banner.AddView(SettingRow("Mouza Store","Maps, reports & bantwara","Store",CompactControls?null:Pill("Browse",theme.Raised,paper),ShowStore));
+        (target??homeContent).AddView(banner,new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(12)});
+    }
+
+    private View HomeQuickTools(IEnumerable<RecentDrawing> drawings)
+    {
+        var grid=new AdaptiveGrid(this) {MinimumColumnWidthDp=152,GapDp=8,StretchRows=true};
+        var recent=Card(12);recent.AddView(Text("Recent Drawings",16,heading:true));
+        var all=Button($"All drawings ({recents.Items.Count})",()=>ShowLibrary(false));all.Background=null;all.TextSize=12;all.SetPadding(0,0,0,0);all.Gravity=GravityFlags.Left|GravityFlags.CenterVertical;
+        recent.AddView(all,new LinearLayout.LayoutParams(-1,-2));
+        foreach(var item in drawings)
+        {
+            if(recent.ChildCount>2)Divider(recent);
+            var row=new LinearLayout(this) {Orientation=Orientation.Vertical};row.SetPadding(0,Dp(6),0,Dp(6));
+            var title=Button(item.Name,()=>_ =OpenRecent(item));title.Background=null;title.TextSize=13;title.SetPadding(0,0,0,0);title.SetMaxLines(2);title.Ellipsize=global::Android.Text.TextUtils.TruncateAt.Middle;title.Gravity=GravityFlags.Left|GravityFlags.CenterVertical;title.ContentDescription="Open "+item.Name;
+            row.AddView(title,new LinearLayout.LayoutParams(-1,-2));
+            var info=new LinearLayout(this) {Orientation=Orientation.Horizontal};info.SetGravity(GravityFlags.CenterVertical);
+            info.AddView(Text(item.Unavailable?"Unavailable":item.Format,11,item.Unavailable?theme.Error:theme.Muted),new LinearLayout.LayoutParams(0,-2,1));
+            info.AddView(IconButton("More","Options for "+item.Name,()=>ShowRecentOptions(item)),new LinearLayout.LayoutParams(Dp(48),Dp(48)));row.AddView(info);recent.AddView(row);
+        }
+        if(recent.ChildCount==2)recent.AddView(Text("Opened drawings appear here. Your files stay on this device.",12,theme.Muted));
+        var tools=new LinearLayout(this) {Orientation=Orientation.Vertical};
+        View Shortcut(string title,string detail,string icon,Action action)
+        {
+            var card=Card(12);card.Clickable=card.Focusable=true;card.ContentDescription=title;card.Click+=(_,_)=>action();
+            var top=new LinearLayout(this) {Orientation=Orientation.Horizontal};top.AddView(Icon(icon),new LinearLayout.LayoutParams(Dp(24),Dp(24)));top.AddView(new View(this),new LinearLayout.LayoutParams(0,1,1));top.AddView(Icon("Arrow",theme.Muted),new LinearLayout.LayoutParams(Dp(18),Dp(18)));card.AddView(top);
+            card.AddView(Text(title,14,heading:true),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(12)});card.AddView(Text(detail,12,theme.Muted),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(4)});return card;
+        }
+        tools.AddView(Shortcut("Plot Area Calculator","Area, perimeter & units","Calculator",ShowPlotCalculator),new LinearLayout.LayoutParams(-1,0,1));
+        tools.AddView(Shortcut("Plot Drawer","Select & divide a boundary","Manual",()=>ShowSavedPlots("Plot Drawer",true)),new LinearLayout.LayoutParams(-1,0,1) {TopMargin=Dp(8)});
+        grid.AddView(recent);grid.AddView(tools);return grid;
     }
 
     private static string OpenedLabel(RecentDrawing item)
@@ -204,6 +231,7 @@ public partial class MainActivity
     private async Task OpenRecent(RecentDrawing item,bool retry=false)
     {
         if(loading!=null) return;
+        int generation=++openUriGeneration;
         item=recents.Find(item.Identity)??item;
         if(item.Unavailable&&!retry) { ShowUnavailable(item); return; }
         if(canvas.Renderer!=null&&DocumentIdentity(fileKey)==item.Identity&&!retry)
@@ -211,7 +239,7 @@ public partial class MainActivity
             recents.Open(item.Identity,item.Uri,item.Name,DateTimeOffset.UtcNow); PersistRecents(); ShowWorkspace(); canvas.Invalidate(); return;
         }
         if(item.Uri=="sample:field-sketch") { OpenSample(); return; }
-        string? available=await Task.Run(()=>ReadableLocation(item)); if(destroyed) return;
+        string? available=await Task.Run(()=>ReadableLocation(item)); if(destroyed||generation!=openUriGeneration) return;
         if(available==null) { recents.MarkUnavailable(item.Identity); PersistRecents(); ShowUnavailable(item); return; }
         if(global::Android.Net.Uri.Parse(available) is { } uri) await OpenUri(uri);
     }

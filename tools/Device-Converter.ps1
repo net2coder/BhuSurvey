@@ -107,10 +107,16 @@ Wait-Active '^PDF to DWG Converter$'
 Converter-ScrollUp
 Converter-Pick 'BhuSurvey-offline-stress.pdf'
 Tap-Active 'Convert to DWG'
-Converter-ScrollDown
-Tap-Active 'Cancel conversion'
-Wait-Active '^Conversion cancelled'
-Check $true 'Cancellation during real 100-page scan processing returns to retry without saving.'
+# Progress updates can prevent UiAutomator from obtaining an idle accessibility
+# tree. Back is a native cancellation path and does not wait for that tree.
+& adb shell input keyevent 4
+Wait-Active '^Field Toolkit$|^Open Drawing$'
+Read-Ui -Compressed
+if($script:ui.SelectNodes('//node') | Where-Object {$_.text -eq 'Open Drawing'}) { Tap-Active 'Field' }
+Tap-Active 'PDF to DWG Converter'
+Wait-Active 'BhuSurvey-offline-stress.pdf'
+Read-Ui -Compressed
+Check ([bool]($script:ui.SelectNodes('//node') | Where-Object {$_.text -eq 'Convert to DWG' -and $_.enabled -eq 'true'}) -and !($script:ui.SelectNodes('//node') | Where-Object {$_.text -eq 'View saved drawing'})) 'Back cancels real 100-page processing and returns to retry without a saved result.'
 Converter-ScrollUp
 Converter-Pick 'BhuSurvey-offline-invalid.pdf'
 Converter-ScrollDown

@@ -10,6 +10,7 @@ Wait-Active 'Place the first point|Tap inside a plot'
 Check $true 'Selecting a drawing from Plot Calculator reveals the viewer and resumes boundary selection.'
 Audit-Tap 'Fit'
 Read-Ui -Compressed
+if(Audit-Node 'Expand measurement controls'){Audit-Tap 'Expand measurement controls';Audit-Tap 'Fit';Read-Ui -Compressed}
 $drawing=$script:ui.SelectNodes('//node') | Where-Object {$_.'content-desc' -like 'Drawing canvas*'} | Select-Object -First 1
 $collapse=Audit-Node 'Collapse measurement'
 if(!$drawing -or !$collapse){throw 'Missing measurement canvas'}
@@ -38,8 +39,22 @@ Audit-Tap 'Calculate division';Wait-Active '2 allocated parts'
 Check ([bool]($script:ui.SelectNodes('//node') | Where-Object {$_.text -match '^10 ft²'})) 'Named share 1 receives 10 ft².'
 Check ([bool]($script:ui.SelectNodes('//node') | Where-Object {$_.text -match '^20 ft²'})) 'Named share 2 receives 20 ft².'
 Audit-Shot 'named-shares'
-Audit-Tap 'Export CSV report';Wait-Active '^Save$';Audit-Tap 'Save';Start-Sleep -Seconds 1
-Check $true 'Actual CSV report exported through the system picker.'
+Audit-Tap 'Export CSV report';Wait-Active '^Save$'
+Read-Ui -Compressed
+$editor=$script:ui.SelectNodes('//node') | Where-Object {$_.class -eq 'android.widget.EditText'} | Select-Object -First 1
+$csvName='BhuSurvey-Field-Audit-'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'.csv'
+Tap-Node $editor
+& adb shell input keycombination 113 29
+& adb shell input keyevent 67
+& adb shell input text $csvName
+Audit-Back;Audit-Tap 'Save';Wait-Active '^Plot Record$'
+$export=Join-Path $artifactDir 'ui-audit-plot.csv'
+& adb pull "/sdcard/Download/$csvName" $export
+if($LASTEXITCODE){throw 'CSV export was not saved to Downloads'}
+$rows=@(Import-Csv $export)
+# The geometric cut retains double precision (for example 30.000000000000007).
+# Compare within numeric precision; never round the app's exported coordinates.
+Check ($rows.Count -eq 3 -and [Math]::Abs([double]$rows[0].Area_ft2-30) -le 1e-12 -and [Math]::Abs([double]$rows[1].Area_ft2-10) -le 1e-12 -and [Math]::Abs([double]$rows[2].Area_ft2-20) -le 1e-12 -and @($rows | Where-Object Approximate -NE 'false').Count -eq 0) 'Saved CSV preserves the 30 ft² remainder and 10/20 ft² named shares within double precision.'
 Audit-Tap 'View on drawing';Audit-Tap 'Fit'
 Audit-Shot 'allocation-viewer'
 Audit-Tap 'Home · recent drawings';Audit-Tap 'Field';Audit-Tap 'Find Plot'

@@ -26,3 +26,7 @@
 **/*.jks
 **/.env*
 **/local.properties
+# Supabase CLI session/cache and local branch state.
+/supabase/.temp/
+/supabase/.branches/
+**/.supabase/

@@ -19,6 +19,10 @@ internal sealed class ContentWidthLayout(Context context, int maximumDp = 760) :
 
 internal sealed class AdaptiveGrid(Context context) : ViewGroup(context)
 {
+    public int MinimumColumnWidthDp {get;set;}=314;
+    public int MaximumColumns {get;set;}=2;
+    public int GapDp {get;set;}=12;
+    public bool StretchRows {get;set;}
     private int columns=1,cellWidth,gap;
     private readonly List<int> rowHeights=[];
     protected override void OnMeasure(int widthMeasureSpec,int heightMeasureSpec)
@@ -26,9 +30,10 @@ internal sealed class AdaptiveGrid(Context context) : ViewGroup(context)
         float density=Resources?.DisplayMetrics?.Density??1;
         float fontScale=Resources?.Configuration?.FontScale??1;
         int width=MeasureSpec.GetSize(widthMeasureSpec);
-        gap=(int)(12*density);
+        gap=(int)(GapDp*density);
         int available=Math.Max(0,width-PaddingLeft-PaddingRight);
-        columns=available/density>=640*Math.Max(1,fontScale/1.2f)?2:1;
+        float minimum=MinimumColumnWidthDp*Math.Max(1,fontScale/1.2f);
+        columns=Math.Clamp((int)((available/density+GapDp)/(minimum+GapDp)),1,MaximumColumns);
         cellWidth=Math.Max(1,(available-gap*(columns-1))/columns);
         rowHeights.Clear(); int count=0;
         for(int i=0;i<ChildCount;i++)
@@ -39,6 +44,15 @@ internal sealed class AdaptiveGrid(Context context) : ViewGroup(context)
             rowHeights[^1]=Math.Max(rowHeights[^1],child.MeasuredHeight); count++;
         }
         int height=PaddingTop+PaddingBottom+rowHeights.Sum()+gap*Math.Max(0,rowHeights.Count-1);
+        if(StretchRows)
+        {
+            count=0;
+            for(int i=0;i<ChildCount;i++)
+            {
+                var child=GetChildAt(i)!;if(child.Visibility==ViewStates.Gone)continue;
+                child.Measure(MeasureSpec.MakeMeasureSpec(cellWidth,MeasureSpecMode.Exactly),MeasureSpec.MakeMeasureSpec(rowHeights[count/columns],MeasureSpecMode.Exactly));count++;
+            }
+        }
         SetMeasuredDimension(ResolveSize(width,widthMeasureSpec),ResolveSize(height,heightMeasureSpec));
     }
     protected override void OnLayout(bool changed,int left,int top,int right,int bottom)

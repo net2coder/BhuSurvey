@@ -50,13 +50,21 @@ public partial class MainActivity
                 name="custom";
             }
             else { name=UnitService.Presets[index].Name; inches=UnitService.Presets[index].InchesPerUnit; }
-            fileOptions=fileOptions with { Unit=name,InchesPerUnit=inches,Confirmed=true,Origin=index==6&&!source.RequiresConfirmation?"Source INSUNITS":"User confirmed" }; SaveFileOptions(); dialog.Dismiss(); ResumePendingFieldSelection();
+            try
+            {
+                SaveFileOptions(fileOptions with { Unit=name,InchesPerUnit=inches,Confirmed=true,Origin=index==6&&!source.RequiresConfirmation?"Source INSUNITS":"User confirmed" });
+                dialog.Dismiss(); ResumePendingFieldSelection();
+            }
+            catch(ArgumentException ex) { note.Text=ex.Message; }
         };
     }
-    private void SaveFileOptions()
+    private void SaveFileOptions(FileOptions next)
     {
+        // Validate against existing measurements before persisting or changing the UI.
+        measurement.SetConversion(next.InchesPerUnit,next.Calibration);
+        fileOptions=next;
         if(!areaUnitExplicit) areaDisplayUnit=fileOptions.Unit;
-        preferences.SaveFile(settingsKey,fileOptions); measurement.SetConversion(fileOptions.InchesPerUnit,fileOptions.Calibration); UpdateMeasurement(); UpdateScaleLabel();
+        preferences.SaveFile(settingsKey,fileOptions); UpdateMeasurement(); UpdateScaleLabel();
         status.Text=$"{fileOptions.Unit} drawing · scale ×{fileOptions.Calibration:0.######} · {(canvas.SnapEnabled?"Snap on":"Snap off")}";
     }
     private void UpdateScaleLabel()

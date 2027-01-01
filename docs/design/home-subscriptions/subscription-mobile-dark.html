@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BhuSurvey — Subscription Plans (Mobile Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8AE85C',
+        'on-primary': '#0B2E1F',
+        'primary-container': '#131618',
+        'on-primary-container': '#F2F5F3',
+        'accent-lime': '#8AE85C',
+        'on-accent-lime': '#0B2E1F',
+        'secondary': '#14533B',
+        'on-secondary': '#F2F5F3',
+        'secondary-container': '#1E2428',
+        'on-secondary-container': '#C8D1CC',
+        'tertiary': '#60A5FA',
+        'on-tertiary': '#091E3A',
+        'surface': '#0B0D0E',
+        'surface-container-lowest': '#07090A',
+        'surface-container-low': '#131618',
+        'surface-container': '#171B1E',
+        'surface-container-high': '#1E2327',
+        'surface-container-highest': '#272D32',
+        'on-surface': '#F2F5F3',
+        'on-surface-variant': '#A3ADB2',
+        'outline': '#7D878C',
+        'outline-variant': '#2A3035',
+        'error': '#F87171',
+        'on-error': '#3B0A0A',
+        'error-container': '#3B1518',
+        'on-error-container': '#FECACA',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#112E1F',
+        'on-success-container': '#86EFAC',
+        'cad-parchment': '#0A0C0E',
+        'on-cad-parchment': '#E6ECE8',
+        'cad-border': '#F87171',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'dock-toggle': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'dock-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'dock-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="h-[884px] max-w-[390px] mx-auto bg-gradient-to-b from-surface to-surface-container flex flex-col overflow-hidden" data-stitch-vh="h-[884px]===h-screen">
+    <!-- Top Bar & Centered Hero -->
+    <header class="shrink-0 px-lg pt-lg pb-md flex flex-col gap-sm">
+      <div class="flex items-center justify-between">
+        <a href="../dark-user-account/UserAccount.html" aria-label="Close plans" class="w-9 h-9 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-outline hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </a>
+        <button type="button" id="restore-btn" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:text-secondary underline underline-offset-4 px-xs py-xs">
+          Restore Purchases
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center text-center gap-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">BhuSurvey Pro</span>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+          Professional surveying. Simplified.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+          Choose the right plan for your work.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Content: Scrollable Plan Selector + Comparison Matrix + Map Shop Callout -->
+    <main class="flex-1 overflow-y-auto px-lg py-sm flex flex-col gap-lg">
+      <!-- Interactive Plan Cards -->
+      <section class="flex flex-col gap-md" aria-labelledby="choose-plan-heading">
+        <h2 id="choose-plan-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-center">
+          Choose your plan
+        </h2>
+
+        <!-- Featured Professional Card -->
+        <button type="button" data-plan="pro" class="plan-card relative w-full text-left rounded-xl bg-surface-container border-2 border-primary p-lg flex flex-col gap-md shadow-sm transition-all duration-state-change">
+          <span class="absolute -top-2.5 right-3 px-sm py-xs rounded-full bg-accent-lime text-on-accent-lime font-label text-label-sm">
+            Best Value
+          </span>
+
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span class="w-10 h-10 rounded-md bg-secondary-container text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+              </span>
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Professional</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Surveyors &amp; engineers</p>
+              </div>
+            </div>
+            <span class="plan-check material-symbols-outlined text-[22px] text-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-sm">
+            <p class="flex items-baseline gap-xs">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">₹250</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">/ month</span>
+            </p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success bg-success-container px-sm py-xs rounded-full">
+              50% OFF Map Shop
+            </span>
+          </div>
+
+          <div class="rounded-lg bg-surface border border-outline-variant px-md py-sm flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-success shrink-0">local_offer</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Unlimited plot reports · Maps starting at ₹5 each instead of ₹10
+            </p>
+          </div>
+        </button>
+
+        <!-- Side-by-Side Day & Weekly Pass Cards -->
+        <div class="grid grid-cols-2 gap-md items-stretch">
+          <!-- Day Pass -->
+          <button type="button" data-plan="day" class="plan-card relative text-left rounded-xl bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-md transition-all duration-state-change hover:border-primary">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-[20px] text-outline">schedule</span>
+              <span class="plan-check material-symbols-outlined text-[20px] text-outline">radio_button_unchecked</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Day Pass</p>
+              <p class="flex items-baseline gap-xs">
+                <span data-design-text-token="headline-md" class="font-mono text-headline-md text-on-surface tabular-nums">₹50</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">/ 24 hrs</span>
+              </p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">3 plot reports · No signup</p>
+            </div>
+          </button>
+
+          <!-- Weekly Pass -->
+          <button type="button" data-plan="weekly" class="plan-card relative text-left rounded-xl bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-md transition-all duration-state-change hover:border-primary">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-[20px] text-outline">bolt</span>
+              <span class="plan-check material-symbols-outlined text-[20px] text-outline">radio_button_unchecked</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Weekly Pass</p>
+              <p class="flex items-baseline gap-xs">
+                <span data-design-text-token="headline-md" class="font-mono text-headline-md text-on-surface tabular-nums">₹100</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">/ 7 days</span>
+              </p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">25 reports · PDF-to-DWG</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Plan Comparison Matrix -->
+      <section class="flex flex-col gap-md" aria-label="Plan feature comparison">
+        <div class="grid grid-cols-[1fr_44px_52px_54px] items-center gap-xs px-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Compare plans</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Day</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">Week</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-xs py-xs rounded-full text-center">Pro</span>
+        </div>
+
+        <ul class="divide-y divide-outline-variant border-y border-outline-variant">
+          <li class="grid grid-cols-[1fr_44px_52px_54px] items-center gap-xs py-md px-xs">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-on-surface shrink-0">straighten</span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Distance &amp; Area</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Auto &amp; manual measurement</p>
+              </div>
+            </div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span></div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span></div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span></div>
+          </li>
+
+          <li class="grid grid-cols-[1fr_44px_52px_54px] items-center gap-xs py-md px-xs">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-on-surface shrink-0">description</span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Plot Reports</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Export-ready field sheets</p>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface text-center">3</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface text-center">25</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success text-center">Unlim.</span>
+          </li>
+
+          <li class="grid grid-cols-[1fr_44px_52px_54px] items-center gap-xs py-md px-xs">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-on-surface shrink-0">square_foot</span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Plot Maker</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Full boundary &amp; subdivision</p>
+              </div>
+            </div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span></div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span></div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span></div>
+          </li>
+
+          <li class="grid grid-cols-[1fr_44px_52px_54px] items-center gap-xs py-md px-xs">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-on-surface shrink-0">picture_as_pdf</span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">PDF-to-DWG &amp; Pro Tools</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">All premium CAD features</p>
+              </div>
+            </div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-outline">cancel</span></div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span></div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span></div>
+          </li>
+
+          <li class="grid grid-cols-[1fr_44px_52px_54px] items-center gap-xs py-md px-xs">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-on-surface shrink-0">person_off</span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No Signup Required</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">24-hr temporary user ID</p>
+              </div>
+            </div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span></div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-outline">cancel</span></div>
+            <div class="flex justify-center"><span class="material-symbols-outlined text-[18px] text-outline">cancel</span></div>
+          </li>
+
+          <li class="grid grid-cols-[1fr_44px_52px_54px] items-center gap-xs py-md px-xs">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-on-surface shrink-0">map</span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Map Shop Discount</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Maps from ₹5 instead of ₹10</p>
+              </div>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline text-center">—</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline text-center">—</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success text-center">50%</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Map Shop Ready-to-Use Highlight -->
+      <section class="rounded-xl bg-surface-container border border-outline-variant p-lg flex items-start gap-md shadow-sm" aria-label="Map Shop">
+        <span class="w-10 h-10 rounded-md bg-secondary-container text-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]">layers</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ready-to-use maps</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Already converted and calibrated — so you can start surveying immediately.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pinned Primary CTA + Disclosures -->
+    <footer class="shrink-0 px-lg pt-sm pb-lg bg-surface-container border-t border-outline-variant flex flex-col items-center gap-xs">
+      <!-- COMPONENT: button-primary -->
+      <a id="primary-cta" href="../dark-premium-unlocked/PremiumUnlocked.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[52px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change">
+        <span id="cta-label" data-design-text-token="label-lg">Go Professional</span>
+      </a>
+
+      <p id="billing-note" data-design-text-token="body-sm" class="font-body text-body-sm text-outline text-center">
+        Automatically recurring monthly at ₹250 · Cancel anytime
+      </p>
+
+      <div class="flex items-center justify-center gap-md pt-xs">
+        <a href="../dark-legal-terms/TermsAndConditions.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:text-secondary underline underline-offset-4">
+          Terms of Service
+        </a>
+        <span class="text-outline">·</span>
+        <a href="../dark-legal-terms/TermsAndConditions.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:text-secondary underline underline-offset-4">
+          Privacy Policy
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const plans = {
+      pro: {
+        cta: 'Go Professional',
+        note: 'Automatically recurring monthly at ₹250 · Cancel anytime',
+        href: '../dark-premium-unlocked/PremiumUnlocked.html?plan=pro'
+      },
+      weekly: {
+        cta: 'Get Weekly Pass',
+        note: 'One-time payment of ₹100 for 7 days · No automatic renewal',
+        href: '../dark-premium-unlocked/PremiumUnlocked.html?plan=weekly'
+      },
+      day: {
+        cta: 'Get Day Pass',
+        note: 'One-time payment of ₹50 for 24 hrs · No auto-renewal · Temp user ID',
+        href: '../dark-premium-unlocked/PremiumUnlocked.html?plan=day'
+      }
+    };
+
+    const cards = document.querySelectorAll('.plan-card');
+    const primaryCta = document.getElementById('primary-cta');
+    const ctaLabel = document.getElementById('cta-label');
+    const billingNote = document.getElementById('billing-note');
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const key = card.dataset.plan;
+        cards.forEach((c) => {
+          const check = c.querySelector('.plan-check');
+          const active = c.dataset.plan === key;
+          c.classList.toggle('border-2', active);
+          c.classList.toggle('border-primary', active);
+          c.classList.toggle('shadow-sm', active);
+          c.classList.toggle('border', !active);
+          c.classList.toggle('border-outline-variant', !active);
+          if (check) {
+            check.textContent = active ? 'check_circle' : 'radio_button_unchecked';
+            check.classList.toggle('text-primary', active);
+            check.classList.toggle('text-outline', !active);
+            check.style.fontVariationSettings = active ? "'FILL' 1" : "'FILL' 0";
+          }
+        });
+        ctaLabel.textContent = plans[key].cta;
+        billingNote.textContent = plans[key].note;
+        primaryCta.setAttribute('href', plans[key].href);
+      });
+    });
+
+    document.getElementById('restore-btn').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      btn.textContent = 'Checking purchases…';
+      setTimeout(() => {
+        btn.textContent = 'No prior pass found';
+      }, 700);
+    });
+  </script>
+
+
+</body></html>

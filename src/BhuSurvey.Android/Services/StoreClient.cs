@@ -12,12 +12,24 @@ public sealed record LocalDownload(string Endpoint,ProductInfo Product,string Pa
 public sealed class StoreClient:IDisposable
 {
     private readonly HttpClient http;
+    private readonly SupabaseAuth? supabaseAuth;
     private readonly TokenVault vault;
     private readonly SemaphoreSlim refreshGate=new(1,1);
     private readonly string downloadFolder;
     private static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web);
     public string Endpoint {get;}
     public bool SignedIn=>vault.Read()!=null;
+    internal bool IsGuest
+    {
+        get {try {string? token=vault.Read()?.AccessToken.Split('.')[1];if(token==null)return false;token=token.Replace('-','+').Replace('_','/').PadRight((token.Length+3)/4*4,'=');using var json=JsonDocument.Parse(Convert.FromBase64String(token));return json.RootElement.TryGetProperty("is_anonymous",out var value)&&value.ValueKind==JsonValueKind.True;}catch(Exception e) when(e is JsonException or FormatException or IndexOutOfRangeException){return false;}}
+    }
+    internal string? AccountIdentity
+    {
+        get {
+            try {var payload=vault.Read()?.AccessToken.Split('.')[1];if(payload==null)return null;payload=payload.Replace('-','+').Replace('_','/');payload=payload.PadRight((payload.Length+3)/4*4,'=');using var json=JsonDocument.Parse(Convert.FromBase64String(payload));return json.RootElement.GetProperty("sub").GetString();}
+            catch(Exception e) when(e is JsonException or FormatException or IndexOutOfRangeException or KeyNotFoundException){return null;}
+        }
+    }
     public static string ValidateEndpoint(string text)
     {
         if(!Uri.TryCreate(text.Trim(),UriKind.Absolute,out var uri)||uri.UserInfo.Length>0||uri.Query.Length>0||uri.Fragment.Length>0||uri.AbsolutePath!="/") throw new ArgumentException("Enter a server address such as https://survey.example.com, without a path, query or password.");
@@ -32,6 +44,7 @@ public sealed class StoreClient:IDisposable
     {
         Endpoint=ValidateEndpoint(endpoint); vault=new(context,Endpoint);
         http=new HttpClient(new HttpClientHandler {AllowAutoRedirect=false}) {BaseAddress=new Uri(Endpoint),Timeout=TimeSpan.FromSeconds(40)};
+        if(SupabaseConnection.Matches(Endpoint))supabaseAuth=new(http);
         downloadFolder=Path.Combine(context.FilesDir!.AbsolutePath,"store-downloads"); Directory.CreateDirectory(downloadFolder);
     }
     public void SaveTokens(AuthTokens tokens)=>vault.Save(tokens);
@@ -41,7 +54,7 @@ public sealed class StoreClient:IDisposable
         await refreshGate.WaitAsync(token);
         try {
             var saved=vault.Read(); if(saved==null) return false;
-            using var response=await http.PostAsJsonAsync("/auth/refresh",new {refreshToken=saved.RefreshToken},token);
+            using var response=supabaseAuth!=null?await supabaseAuth.Send("/auth/refresh",new {refreshToken=saved.RefreshToken},null,token):await http.PostAsJsonAsync("/auth/refresh",new {refreshToken=saved.RefreshToken},token);
             if(response.StatusCode==HttpStatusCode.Unauthorized) { vault.Clear(); return false; }
             await Check(response,token); vault.Save((await response.Content.ReadFromJsonAsync<AuthTokens>(Json,token))!); return true;
         } finally {refreshGate.Release();}
@@ -49,10 +62,19 @@ public sealed class StoreClient:IDisposable
     private async Task<HttpResponseMessage> Send(HttpMethod method,string route,object? body,bool authorized,CancellationToken token,bool retry=true)
     {
         if(!route.StartsWith('/')||route.StartsWith("//")||route.Contains('\\')) throw new ArgumentException("Invalid service route.");
-        using var request=new HttpRequestMessage(method,route); if(body!=null) request.Content=JsonContent.Create(body,options:Json);
-        if(authorized) {var saved=vault.Read()??throw new InvalidOperationException("Sign in to use your store account."); request.Headers.Authorization=new AuthenticationHeaderValue("Bearer",saved.AccessToken);}
-        var response=await http.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,token);
+        using var request=new HttpRequestMessage(method,SupabaseConnection.ServiceRoute(Endpoint,route)); if(body!=null) request.Content=JsonContent.Create(body,options:Json);
+        string? access=null;
+        if(authorized) {var saved=vault.Read()??throw new InvalidOperationException("Sign in to use your store account."); access=saved.AccessToken;request.Headers.Authorization=new AuthenticationHeaderValue("Bearer",access);}
+        if(supabaseAuth!=null)request.Headers.Add("apikey",SupabaseConnection.PublishableKey);
+        var response=supabaseAuth!=null&&route.StartsWith("/auth/",StringComparison.Ordinal)?await supabaseAuth.Send(route,body,access,token):await http.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,token);
         if(response.StatusCode==HttpStatusCode.Unauthorized&&authorized&&retry) {response.Dispose(); if(await Refresh(token)) return await Send(method,route,body,authorized,token,false); throw new InvalidOperationException("Your session has expired. Sign in again.");}
+        if(method==HttpMethod.Get&&route.StartsWith("/api/resources/",StringComparison.Ordinal)&&response.StatusCode==HttpStatusCode.TemporaryRedirect&&SupabaseConnection.IsDownloadRedirect(Endpoint,response.Headers.Location))
+        {
+            var location=response.Headers.Location!;response.Dispose();
+            using var download=new HttpRequestMessage(HttpMethod.Get,location);
+            // Signed storage URL already carries authorization; never forward account tokens.
+            response=await http.SendAsync(download,HttpCompletionOption.ResponseHeadersRead,token);
+        }
         try {await Check(response,token);return response;} catch {response.Dispose();throw;}
     }
     private static async Task Check(HttpResponseMessage response,CancellationToken token)
@@ -61,7 +83,7 @@ public sealed class StoreClient:IDisposable
         string message=response.StatusCode switch {HttpStatusCode.Unauthorized=>"Sign-in failed. Check your email and password, and confirm your email first.",HttpStatusCode.Forbidden=>"This account does not have access to the resource.",HttpStatusCode.TooManyRequests=>"Too many attempts. Please wait a minute and retry.",HttpStatusCode.ServiceUnavailable=>"The service is not ready or is temporarily unavailable.",_=>"The server could not complete the request."};
         try {
             var body=await response.Content.ReadAsStringAsync(token); if(body.Length<16000) { using var json=JsonDocument.Parse(body); var root=json.RootElement;
-                if(root.TryGetProperty("message",out var text)||root.TryGetProperty("detail",out text)) message=text.GetString()??message;
+                if(root.TryGetProperty("message",out var text)||root.TryGetProperty("detail",out text)||root.TryGetProperty("msg",out text)||root.TryGetProperty("error_description",out text)) message=text.ValueKind==JsonValueKind.String?text.GetString()??message:message;
                 else if(root.TryGetProperty("errors",out var errors)&&errors.ValueKind==JsonValueKind.Object) message=string.Join("\n",errors.EnumerateObject().SelectMany(p=>p.Value.EnumerateArray().Select(v=>v.GetString())));
             }
         } catch(JsonException) { }

@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BhuSurvey — Field Pro Unlocked (Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8AE85C',
+        'on-primary': '#0B2E1F',
+        'primary-container': '#131618',
+        'on-primary-container': '#F2F5F3',
+        'accent-lime': '#8AE85C',
+        'on-accent-lime': '#0B2E1F',
+        'secondary': '#14533B',
+        'on-secondary': '#F2F5F3',
+        'secondary-container': '#1E2428',
+        'on-secondary-container': '#C8D1CC',
+        'tertiary': '#60A5FA',
+        'on-tertiary': '#091E3A',
+        'surface': '#0B0D0E',
+        'surface-container-lowest': '#07090A',
+        'surface-container-low': '#131618',
+        'surface-container': '#171B1E',
+        'surface-container-high': '#1E2327',
+        'surface-container-highest': '#272D32',
+        'on-surface': '#F2F5F3',
+        'on-surface-variant': '#A3ADB2',
+        'outline': '#7D878C',
+        'outline-variant': '#2A3035',
+        'error': '#F87171',
+        'on-error': '#3B0A0A',
+        'error-container': '#3B1518',
+        'on-error-container': '#FECACA',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#112E1F',
+        'on-success-container': '#86EFAC',
+        'cad-parchment': '#0A0C0E',
+        'on-cad-parchment': '#E6ECE8',
+        'cad-border': '#F87171',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Reddit Sans"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'dock-toggle': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'dock-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'dock-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface-container flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Celebratory Emerald Hero Fading Smoothly into Obsidian Surface -->
+    <header class="bg-gradient-to-b from-secondary via-secondary/35 to-surface-container px-lg pt-xl pb-md flex flex-col items-center text-center gap-lg">
+      <!-- Active Plan Pill -->
+      <div class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-lime text-on-accent-lime shadow-sm">
+        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+        <span id="unlocked-badge" data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Professional Active</span>
+      </div>
+
+      <!-- Unlocked Badge Card -->
+      <div class="w-full rounded-xl bg-surface-container border border-outline-variant p-lg shadow-xl flex flex-col items-center gap-sm">
+        <div class="w-14 h-14 rounded-full bg-success-container text-success flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+        </div>
+        <h1 id="unlocked-title" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+          Welcome to Professional
+        </h1>
+        <p id="unlocked-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+          Your monthly plan is active. Unlimited plot reports, PDF-to-DWG, and 50% OFF Map Shop are now unlocked.
+        </p>
+      </div>
+    </header>
+
+    <!-- Unlocked Features & Advantages List -->
+    <main class="px-lg py-md flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Unlocked advantages</h2>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">4/4 active</span>
+      </div>
+
+      <ul class="rounded-xl bg-surface border border-outline-variant divide-y divide-outline-variant">
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">folder_open</span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Unlimited DWG sheets</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Open village maps offline anywhere</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+        </li>
+
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">square_foot</span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Precision kadi² &amp; snap</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Auto-snap vertices and verify plots</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+        </li>
+
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">font_download</span>
+            </span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Custom SHX &amp; layers</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Full Devanagari Khasra text support</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+        </li>
+
+        <li class="px-md py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">storefront</span>
+            </span>
+            <div>
+              <p id="unlocked-fourth-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">50% OFF Map Shop</p>
+              <p id="unlocked-fourth-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-outline">Maps starting at ₹5 each instead of ₹10</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+        </li>
+      </ul>
+    </main>
+
+    <!-- Primary CTA + Subscription Link -->
+    <footer class="px-lg pb-xl pt-sm flex flex-col items-center gap-sm">
+      <!-- COMPONENT: button-primary -->
+      <a href="../dark-drawings-hub/DrawingsHub.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-[52px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-secondary transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Start Surveying</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <a href="../dark-user-account/UserAccount.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary py-xs hover:underline underline-offset-4">
+        View subscription details
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var plan = params.get('plan');
+      var map = {
+        weekly: {
+          badge: 'Weekly Pass Active',
+          title: 'Weekly Pass Activated',
+          desc: 'Valid for 7 days. Up to 25 plot reports, Plot Maker, and PDF-to-DWG conversion are ready.',
+          fourthTitle: '25 Plot Reports & PDF-to-DWG',
+          fourthDesc: 'All premium CAD tools unlocked for 7 days'
+        },
+        day: {
+          badge: 'Day Pass Active · 24 Hrs',
+          title: 'Day Pass Activated',
+          desc: 'Temporary ID active for 24 hours. Distance & area measurement, Plot Maker, and 3 plot reports ready.',
+          fourthTitle: 'No Registration Needed',
+          fourthDesc: '24-hour temporary user ID active on this device'
+        }
+      };
+      if (plan && map[plan]) {
+        document.getElementById('unlocked-badge').textContent = map[plan].badge;
+        document.getElementById('unlocked-title').textContent = map[plan].title;
+        document.getElementById('unlocked-desc').textContent = map[plan].desc;
+        document.getElementById('unlocked-fourth-title').textContent = map[plan].fourthTitle;
+        document.getElementById('unlocked-fourth-desc').textContent = map[plan].fourthDesc;
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -5,8 +5,8 @@
     <OutputType>Exe</OutputType>
     <ApplicationId>app.bhusurvey.viewer</ApplicationId>
     <ApplicationTitle>BhuSurvey</ApplicationTitle>
-    <ApplicationVersion>26</ApplicationVersion>
-    <ApplicationDisplayVersion>1.9.2</ApplicationDisplayVersion>
+    <ApplicationVersion>29</ApplicationVersion>
+    <ApplicationDisplayVersion>1.10.0</ApplicationDisplayVersion>
     <AndroidPackageFormats>apk</AndroidPackageFormats>
     <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
     <AndroidBuildApplicationPackage>true</AndroidBuildApplicationPackage>

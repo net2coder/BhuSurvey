@@ -35,4 +35,18 @@ public class UnitTests
     {
         var random=new Random(77); for(int i=0;i<10000;i++) { double original=(random.NextDouble()-.5)*1e6; Assert.True(UnitService.TryParse(UnitService.FormatFeetInches(original),out double parsed,out _)); Assert.InRange(Math.Abs(original-parsed),0,1d/32+1e-8); }
     }
+    [Theory]
+    [InlineData(1e-200,1e-200)]
+    [InlineData(1e200,1e200)]
+    [InlineData(12,0)]
+    [InlineData(double.NaN,1)]
+    public void UnusableSavedScaleFallsBackToVerifiedSourceUnits(double inches,double scale)
+    {
+        var source=DrawingUnitDetection.Detect(2,2);
+        var settings=DrawingMeasurementSettings.Resolve(source,new("custom",inches,scale,true,"User confirmed"));
+        Assert.Equal("ft",settings.Unit); Assert.Equal(12,settings.InchesPerUnit); Assert.Equal(1,settings.Calibration);
+        Assert.True(settings.Confirmed);
+        var unknown=DrawingMeasurementSettings.Resolve(UnitDetection.Unknown("Missing units"),new("custom",inches,scale,true,"User confirmed"));
+        Assert.False(unknown.Confirmed);
+    }
 }

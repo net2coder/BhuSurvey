@@ -54,6 +54,14 @@ internal sealed partial class CadIcon(string name, Color color) : Drawable
         void Circle(float x,float y,float radius)=>canvas.DrawCircle(x,y,radius,paint);
         switch(name)
         {
+            case "Premium": Line(5,3,19,3,21,8,12,17,3,8,5,3);Line(3,8,21,8);Line(8,3,6,8,12,17,18,8,16,3);Line(8,18,7,22,12,20,17,22,16,18);break;
+            case "Clock": Circle(12,12,9);Line(12,6,12,12,16,14);break;
+            case "Bolt": Line(14,2,4,14,11,14,10,22,20,10,13,10,14,2);break;
+            case "Website": Circle(12,12,9);canvas.DrawOval(8,3,16,21,paint);Line(3,12,21,12);Line(5,7,19,7);Line(5,17,19,17);break;
+            case "Email": Line(3,5,21,5,21,19,3,19,3,5);Line(3,6,12,13,21,6);break;
+            case "Code": Line(8,6,2,12,8,18);Line(16,6,22,12,16,18);Line(14,3,10,21);break;
+            case "Share": Circle(5,12,2);Circle(18,5,2);Circle(18,19,2);Line(7,11,16,6);Line(7,13,16,18);break;
+            case "Restore": canvas.DrawArc(4,4,20,20,-135,315,false,paint);Line(3,3,3,9,9,9);Line(12,8,12,12,15,14);break;
             case "Home": Line(3,11,12,3,21,11); Line(5,9,5,21,10,21,10,15,14,15,14,21,19,21,19,9); break;
             case "Search": Circle(10,10,6); Line(15,15,21,21); break;
             case "Arrow": Line(4,12,20,12); Line(14,6,20,12,14,18); break;

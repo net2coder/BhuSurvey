@@ -1,0 +1,26 @@
+{
+  "project_id": "pkstbcehcvblposryejg",
+  "project_url": "https://pkstbcehcvblposryejg.supabase.co",
+  "function": "bhusurvey-api",
+  "function_version": 7,
+  "function_bundle_sha256": "645d3ed99185f263e5d80cb214fa47974958bfc404e6dcc0728e8459c7dbd4bf",
+  "migrations": [
+    {
+      "version": "20270101051758",
+      "name": "bhusurvey_service"
+    },
+    {
+      "version": "20270101052408",
+      "name": "bhusurvey_monotonic_payment_updates"
+    },
+    {
+      "version": "20270101060052",
+      "name": "bhusurvey_subscription_plans"
+    },
+    {
+      "version": "20270101060330",
+      "name": "bhusurvey_subscription_clock"
+    }
+  ],
+  "verified_date": "2027-01-01"
+}

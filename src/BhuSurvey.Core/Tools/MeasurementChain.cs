@@ -36,28 +36,31 @@ public sealed class MeasurementChain
         if(points.Count>0)
         {
             var segment=Between(points[^1],point); var next=total; next.Add(segment.Inches);
-            if(!double.IsFinite(next.Value)) return false;
+            if(!Usable(segment,points[^1],point)||!double.IsFinite(next.Value)) return false;
             segments.Add(segment); total=next;
         }
         points.Add(point); closures?.Append(point, points.Count - 1); Revision++; return true;
     }
-    public MeasuredSegment Between(Vec2 a,Vec2 b)
+    public MeasuredSegment Between(Vec2 a,Vec2 b)=>Between(a,b,InchesPerUnit*CalibrationFactor);
+    private static MeasuredSegment Between(Vec2 a,Vec2 b,double scale)
     {
-        var d=(b-a)*(InchesPerUnit*CalibrationFactor); double angle=Math.Atan2(d.Y,d.X)*180/Math.PI;
+        var d=(b-a)*scale; double angle=Math.Atan2(d.Y,d.X)*180/Math.PI;
         return new(d.Length,d.X,d.Y,(angle+360)%360);
     }
+    private static bool Usable(MeasuredSegment s,Vec2 a,Vec2 b)=>double.IsFinite(s.Inches)&&(s.Inches>0||a==b);
     public void SetConversion(double inchesPerUnit,double factor)
     {
-        if(!double.IsFinite(inchesPerUnit)||inchesPerUnit<=0 || !double.IsFinite(factor)||factor<=0 || !double.IsFinite(inchesPerUnit*factor)) throw new ArgumentOutOfRangeException(nameof(inchesPerUnit));
+        double scale=inchesPerUnit*factor;
+        if(!double.IsFinite(inchesPerUnit)||inchesPerUnit<=0 || !double.IsFinite(factor)||factor<=0 || !double.IsFinite(scale)||scale<=0) throw new ArgumentOutOfRangeException(nameof(inchesPerUnit),"The drawing unit and reference scale are outside numeric range.");
         var next=new List<MeasuredSegment>(segments.Count); var nextTotal=new CompensatedSum();
-        double oldUnit=InchesPerUnit,oldFactor=CalibrationFactor;
-        InchesPerUnit=inchesPerUnit; CalibrationFactor=factor;
-        for(int i=1;i<points.Count;i++) { var s=Between(points[i-1],points[i]); next.Add(s); nextTotal.Add(s.Inches); }
-        if(!double.IsFinite(nextTotal.Value))
+        for(int i=1;i<points.Count;i++)
         {
-            InchesPerUnit=oldUnit; CalibrationFactor=oldFactor;
-            throw new ArgumentOutOfRangeException(nameof(inchesPerUnit),"The converted measurements exceed numeric range.");
+            var s=Between(points[i-1],points[i],scale);
+            if(!Usable(s,points[i-1],points[i])) throw new ArgumentOutOfRangeException(nameof(inchesPerUnit),"The converted measurements are outside numeric range. The previous scale is unchanged.");
+            next.Add(s); nextTotal.Add(s.Inches);
         }
+        if(!double.IsFinite(nextTotal.Value)) throw new ArgumentOutOfRangeException(nameof(inchesPerUnit),"The converted measurements exceed numeric range. The previous scale is unchanged.");
+        InchesPerUnit=inchesPerUnit; CalibrationFactor=factor;
         segments.Clear(); segments.AddRange(next); total=nextTotal; Revision++;
     }
     public void Undo() { if(points.Count==0) return; points.RemoveAt(points.Count-1); Recalculate(); }
@@ -67,13 +70,19 @@ public sealed class MeasurementChain
         if(index<0||index>=points.Count||!point.IsFinite||index>0&&points[index-1]==point||index+1<points.Count&&points[index+1]==point) return false;
         var previous=points[index]; points[index]=point;
         var sum=new CompensatedSum();
-        for(int i=1;i<points.Count;i++) sum.Add(Between(points[i-1],points[i]).Inches);
+        for(int i=1;i<points.Count;i++)
+        {
+            var s=Between(points[i-1],points[i]);
+            if(!Usable(s,points[i-1],points[i])) { points[index]=previous; return false; }
+            sum.Add(s.Inches);
+        }
         if(!double.IsFinite(sum.Value)) { points[index]=previous; return false; }
         Recalculate(); return true;
     }
     public bool RemovePoint(int index)
     {
         if(index<0||index>=points.Count) return false;
+        if(index>0&&index+1<points.Count&&!Usable(Between(points[index-1],points[index+1]),points[index-1],points[index+1])) return false;
         points.RemoveAt(index); Recalculate(); return true;
     }
     private void RebuildClosures()

@@ -13,8 +13,9 @@ public partial class MainActivity
     private readonly AsyncLocal<CancellationToken?> serviceRequestToken=new();
     private CancellationToken ServiceToken=>serviceRequestToken.Value??serviceLifetime.Token;
     private CancellationTokenSource? downloadRequest;
-    private bool ServiceConfigured {get {try {StoreClient.ValidateEndpoint(preferences.GetString("store.endpoint"));return true;}catch(ArgumentException){return false;}}}
-    private StoreClient Store=>store??=new(this,preferences.GetString("store.endpoint"));
+    private string ServiceEndpoint=>preferences.GetString("store.endpoint",SupabaseConnection.ProjectUrl);
+    private bool ServiceConfigured {get {try {StoreClient.ValidateEndpoint(ServiceEndpoint);return true;}catch(ArgumentException){return false;}}}
+    private StoreClient Store=>store??=new(this,ServiceEndpoint);
     private static string Price(ProductInfo p)=>p.PricePaise==0?"Free":$"₹{p.PricePaise/100d:N2}";
     private TextView ServiceStatus(LinearLayout panel,string text="") { var label=Text(text,13,theme.Muted); label.AccessibilityLiveRegion=AccessibilityLiveRegion.Polite; panel.AddView(label,new LinearLayout.LayoutParams(-1,-2) { TopMargin=Dp(12),BottomMargin=Dp(12) }); return label; }
     private async Task ServiceWork(TextView status,Func<Task> work,Button? button=null)
@@ -34,8 +35,8 @@ public partial class MainActivity
     private void ShowServiceSetup()
     {
         var panel=FieldPanel(); panel.AddView(Text("Connect your service",24,heading:true)); panel.AddView(Text("Local drawing and field tools work without an account. Accounts, purchases and the catalogue use the BhuSurvey server address configured here.",14,theme.Muted));
-        var endpoint=FieldInput(panel,"BhuSurvey server URL",preferences.GetString("store.endpoint")); endpoint.InputType=InputTypes.ClassText|InputTypes.TextVariationUri;
-        var status=ServiceStatus(panel,"No hosting, merchant account or saleable files are bundled with the app."); var save=FilledButton("Test & save connection");
+        var endpoint=FieldInput(panel,"BhuSurvey server URL",ServiceEndpoint); endpoint.InputType=InputTypes.ClassText|InputTypes.TextVariationUri;
+        var status=ServiceStatus(panel,"BhuSurvey uses its connected Supabase project. Published resources and payments depend on the operator’s configuration."); var save=FilledButton("Test & save connection");
         save.Click+=async(_,_)=>await ServiceWork(status,async()=> {
             string value=StoreClient.ValidateEndpoint(endpoint.Text??""); using var test=new StoreClient(this,value); var config=await test.Get<ServiceInfo>("/api/config",token:ServiceToken);
             if(destroyed||ServiceToken.IsCancellationRequested) return; store?.Dispose(); store=null; preferences.SetString("store.endpoint",value); NotificationUpdates.Schedule(this,preferences.GetBool("service.notifications",false)); status.Text=$"Connected to {config.Name}. "+(config.Development?"Development server; email uses a local outbox when configured.":"HTTPS connection verified.");
@@ -48,20 +49,33 @@ public partial class MainActivity
     private void ShowStore()=>ShowCatalogue(null);
     private void ShowCatalogue(string? category)
     {
-        if(!RequireService()) return; var panel=FieldPanel(); var hero=Card(20,theme.HeroSurface); hero.AddView(Text(category=="plan"?"Field Pro":"Mouza Store",28,theme.OnHero,true)); hero.AddView(Text(category=="plan"?"Available plans from your service operator.":"Maps and field resources,\nready for your next survey.",14,theme.HeroMuted),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(10)}); panel.AddView(hero);
+        if(category=="plan"){ShowSubscriptions();return;}
+        if(!RequireService()) return; var panel=FieldPanel();var heading=new LinearLayout(this) {Orientation=Orientation.Horizontal};heading.SetGravity(GravityFlags.CenterVertical);
+        var intro=new LinearLayout(this) {Orientation=Orientation.Vertical};intro.AddView(Text("Map Shop",26,heading:true));intro.AddView(Text("Maps and field resources",13,theme.Muted),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(4)});heading.AddView(intro,new LinearLayout.LayoutParams(0,-2,1));
+        heading.AddView(RoundIcon("Download","My Downloads",ShowDownloads),new LinearLayout.LayoutParams(Dp(48),Dp(48)));panel.AddView(heading);
         var search=FieldInput(panel,"Search village, location or resource"); var categories=new HorizontalScrollView(this); var chips=new LinearLayout(this); foreach(var (title,value) in new (string,string?)[]{("All",null),("Maps","map"),("Reports","report"),("Bantwara","bantwara"),("Plans","plan")}) {var chip=Button(title,()=> {ClosePage();ShowCatalogue(value);}); SelectControl(chip,category==value); chips.AddView(chip,new LinearLayout.LayoutParams(-2,-2) {RightMargin=Dp(8)});} categories.AddView(chips); panel.AddView(categories,new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(12)});
-        var status=ServiceStatus(panel); var list=new LinearLayout(this) {Orientation=Orientation.Vertical};
+        var status=ServiceStatus(panel); var list=new UI.AdaptiveGrid(this) {MinimumColumnWidthDp=152,MaximumColumns=3,GapDp=10,StretchRows=true};
         var searchButton=FilledButton("Search catalogue"); async Task Load() { await ServiceWork(status,async()=> {
-            string route="/api/catalogue?q="+Uri.EscapeDataString(search.Text??"")+(category==null?"":"&category="+Uri.EscapeDataString(category)); var items=await Store.Get<ProductInfo[]>(route,token:ServiceToken); if(destroyed||ServiceToken.IsCancellationRequested) return;
+            string route="/api/catalogue?q="+Uri.EscapeDataString(search.Text??"")+(category==null?"":"&category="+Uri.EscapeDataString(category)); var items=await Store.Get<ProductInfo[]>(route,Store.SignedIn,ServiceToken); if(destroyed||ServiceToken.IsCancellationRequested) return;
             list.RemoveAllViews(); status.Text=items.Length==0?"No published resources match this search. The operator must add its catalogue and prices before sales can begin.":$"{items.Length} resources";
-            foreach(var p in items) {var c=Card(0); c.AddView(SettingRow(p.Title,string.IsNullOrEmpty(p.Location)?p.Category:p.Location,p.Category=="map"?"Map":"Report",Pill(Price(p),mono:true),()=>ShowProduct(p))); list.AddView(c,new LinearLayout.LayoutParams(-1,-2) {BottomMargin=Dp(12)});}
+            foreach(var p in items)list.AddView(CatalogueTile(p));
             if(items.Length==100) list.AddView(Text("Showing the first 100. Refine your location or resource search.",12,theme.Muted));
         },searchButton); }
-        searchButton.Click+=async(_,_)=>await Load(); panel.AddView(searchButton,new LinearLayout.LayoutParams(-1,Dp(48))); panel.AddView(list,new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(16)}); FieldAction(panel,"My Downloads",ShowDownloads); FieldAction(panel,"My orders & access",ShowAccount); OpenPage(category=="plan"?"Plans & Offers":"Mouza Store","Your connected catalogue",panel,BottomNavigation("Store")); _=Load();
+        searchButton.Click+=async(_,_)=>await Load(); panel.AddView(searchButton,new LinearLayout.LayoutParams(-1,-2)); panel.AddView(list,new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(12)});FieldAction(panel,"BhuSurvey Pro · Plans & Offers",ShowSubscriptions); FieldAction(panel,"My Downloads",ShowDownloads); FieldAction(panel,"My orders & access",ShowAccount); OpenPage("Mouza Store","Map Shop · your connected catalogue",panel,BottomNavigation("Store")); _=Load();
+    }
+    private View CatalogueTile(ProductInfo p)
+    {
+        var tile=Card(10);tile.Clickable=tile.Focusable=true;tile.ContentDescription=$"{p.Title}. {Price(p)}. View resource details";tile.Click+=(_,_)=>ShowProduct(p);
+        var preview=new FrameLayout(this) {Background=Shape(theme.Soft,12,true)};preview.AddView(Icon(p.Category=="map"?"Map":"Report",theme.OnMint),new FrameLayout.LayoutParams(Dp(40),Dp(40),GravityFlags.Center));
+        var format=Pill(System.IO.Path.GetExtension(p.FileName).TrimStart('.').ToUpperInvariant(),theme.Surface,theme.Muted,true);preview.AddView(format,new FrameLayout.LayoutParams(-2,-2,GravityFlags.Top|GravityFlags.Left) {LeftMargin=Dp(6),TopMargin=Dp(6)});tile.AddView(preview,new LinearLayout.LayoutParams(-1,Dp(100)));
+        var title=Text(p.Title,14,heading:true);title.SetMaxLines(2);title.Ellipsize=TextUtils.TruncateAt.End;tile.AddView(title,new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(10)});
+        var location=Text(string.IsNullOrWhiteSpace(p.Location)?p.Category:p.Location,11,theme.Muted);location.SetMaxLines(2);location.Ellipsize=TextUtils.TruncateAt.End;tile.AddView(location,new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(4)});
+        var row=new LinearLayout(this) {Orientation=Orientation.Horizontal};row.SetGravity(GravityFlags.CenterVertical);row.AddView(Text(Price(p),15,accent,mono:true),new LinearLayout.LayoutParams(0,-2,1));row.AddView(Icon("Chevron"),new LinearLayout.LayoutParams(Dp(18),Dp(18)));tile.AddView(row,new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(12)});return tile;
     }
     private void ShowProduct(ProductInfo p)
     {
         var panel=FieldPanel(); var hero=Card(20,theme.HeroSurface); hero.AddView(Pill(p.Category.ToUpperInvariant(),theme.Lime,theme.OnLime)); hero.AddView(Text(p.Title,26,theme.OnHero,true),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(16)}); hero.AddView(Text(Price(p),28,theme.HeroAccent,mono:true),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(16)}); panel.AddView(hero);
+        if(p.ListPricePaise is {} listPrice&&listPrice>p.PricePaise)hero.AddView(Text($"Professional discount applied · List price ₹{listPrice/100m:0.00}",12,theme.Muted),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(8)});
         panel.AddView(Text(p.Description,15),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(20)});
         if(p.Location.Length>0) panel.AddView(Text(p.Location,14,theme.Muted),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(12)});
         panel.AddView(Text(p.PlanDays is {} days?$"Access period: {days} days from payment confirmation. This is a one-time purchase; renewal is manual.":$"{p.FileName} · {p.Size/1024d:N1} KB\nDownloads remain available locally for offline use.",13,theme.Muted),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(14)});
@@ -114,7 +128,7 @@ public partial class MainActivity
     }
     private void ShowAccount()
     {
-        if(!RequireService()) return; if(!Store.SignedIn) {ShowSignIn();return;}
+        if(!RequireService()) return; if(!Store.SignedIn) {ShowSignIn();return;} if(Store.IsGuest){ShowSubscriptions("day");return;}
         var panel=FieldPanel(); var email=Text("Your account",24,heading:true);panel.AddView(email); var status=ServiceStatus(panel); var content=new LinearLayout(this) {Orientation=Orientation.Vertical}; panel.AddView(content);
         async Task Load()=>await ServiceWork(status,async()=> {
             var account=await Store.Get<AccountInfo>("/api/me",true,ServiceToken);if(destroyed||ServiceToken.IsCancellationRequested)return;email.Text=account.Email;status.Text=$"{account.Resources.Length} active resources · {account.Orders.Length} recent orders";content.RemoveAllViews();
@@ -127,25 +141,34 @@ public partial class MainActivity
             FieldAction(content,"Delete account",()=>ShowDialog(new AlertDialog.Builder(this)!.SetTitle("Delete your online account?")!.SetMessage("This removes account access, online orders and notifications. Export any records first. Local drawings and reports remain on this device.")!.SetNegativeButton("Keep account",(_,_)=>{})!.SetPositiveButton("Delete account",async(_,_)=>await ServiceWork(status,async()=> {await Store.DeleteAccount(ServiceToken);preferences.SetBool("service.notifications",false);NotificationUpdates.Schedule(this,false);CloseAllPages();ShowSignIn();}))));
         }); OpenPage("Account & Usage","Connected account",panel,BottomNavigation("Account")); _=Load();
     }
-    private void ShowSignIn(bool register=false)
+    private void ShowSignIn(bool register=false,Action? onSignedIn=null)
     {
         if(!RequireService())return;var panel=FieldPanel();panel.AddView(Text(register?"A home for your resources.":"Back to your fieldwork.",27,heading:true));panel.AddView(Text("Accounts are used for store purchases and downloads. Local drawings are never uploaded by signing in.",14,theme.Muted),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(12)});
         var email=FieldInput(panel,"Email");email.InputType=InputTypes.ClassText|InputTypes.TextVariationEmailAddress;var password=FieldInput(panel,"Password");password.InputType=InputTypes.ClassText|InputTypes.TextVariationPassword;password.ImportantForAutofill=ImportantForAutofill.Yes;var status=ServiceStatus(panel,register?"Use 12+ characters with upper/lowercase, a digit and a symbol.":"");
         var button=FilledButton(register?"Create account":"Sign in",()=>{});button.Click+=async(_,_)=>await ServiceWork(status,async()=> {
             var request=new PasswordRequest((email.Text??"").Trim(),password.Text??"");
             if(register) {await Store.Post("/auth/register",request,token:ServiceToken);if(!destroyed&&!ServiceToken.IsCancellationRequested){password.Text="";ShowVerifyEmail(request.Email);status.Text="Check your email for the confirmation link.";}}
-            else {var tokens=await Store.Post<AuthTokens>("/auth/login",request,token:ServiceToken);Store.SaveTokens(tokens);if(!destroyed&&!ServiceToken.IsCancellationRequested){password.Text="";CloseAllPages();ShowAccount();}}
+            else {var tokens=await Store.Post<AuthTokens>("/auth/login",request,token:ServiceToken);Store.SaveTokens(tokens);if(!destroyed&&!ServiceToken.IsCancellationRequested){password.Text="";CloseAllPages();if(onSignedIn!=null)onSignedIn();else ShowAccount();}}
         },button);panel.AddView(button,new LinearLayout.LayoutParams(-1,Dp(52)) {TopMargin=Dp(16)});
-        FieldAction(panel,register?"Already registered? Sign in":"Create an account",()=>ShowSignIn(!register));FieldAction(panel,"Verify email / resend link",()=>ShowVerifyEmail(email.Text??""));FieldAction(panel,"Reset password",()=>ShowResetPassword(email.Text??""));FieldAction(panel,"Terms & privacy",ShowPolicies);FieldAction(panel,"Server connection",ShowServiceSetup);OpenPage(register?"Create Account":"Sign In","BhuSurvey account",panel);
+        FieldAction(panel,"BhuSurvey Pro · View plans",ShowSubscriptions);FieldAction(panel,register?"Already registered? Sign in":"Create an account",()=>ShowSignIn(!register,onSignedIn));FieldAction(panel,"Verify email / resend link",()=>ShowVerifyEmail(email.Text??""));FieldAction(panel,"Reset password",()=>ShowResetPassword(email.Text??""));FieldAction(panel,"Terms & privacy",ShowPolicies);FieldAction(panel,"Server connection",ShowServiceSetup);OpenPage(register?"Create Account":"Sign In","BhuSurvey account",panel);
     }
     private void ShowVerifyEmail(string address)
     {
         var panel=FieldPanel();panel.AddView(Text("Confirm your email",25,heading:true));panel.AddView(Text("Open the confirmation link in the email from your BhuSurvey service. Return here after confirmation to sign in.",14,theme.Muted));var email=FieldInput(panel,"Email",address);email.InputType=InputTypes.ClassText|InputTypes.TextVariationEmailAddress;var status=ServiceStatus(panel);
+        if(SupabaseConnection.Matches(ServiceEndpoint))
+        {
+            panel.AddView(Text("You can also paste the original confirmation link here before opening it, or enter the code if your email includes one.",13,theme.Muted));
+            var verification=FieldInput(panel,"Confirmation code or original email link");
+            FieldAction(panel,"Confirm email",async()=>await ServiceWork(status,async()=> {
+                await Store.Post("/auth/verifyEmail",new {email=(email.Text??"").Trim(),code=verification.Text??""},token:ServiceToken);
+                if(!destroyed&&!ServiceToken.IsCancellationRequested){verification.Text="";status.Text="Email confirmed. You can sign in.";}
+            }));
+        }
         var resend=FilledButton("Resend confirmation link");resend.Click+=async(_,_)=>await ServiceWork(status,async()=> {await Store.Post("/auth/resendConfirmationEmail",new EmailRequest((email.Text??"").Trim()),token:ServiceToken);if(!destroyed&&!ServiceToken.IsCancellationRequested)status.Text="If this account needs verification, a confirmation email has been sent.";},resend);panel.AddView(resend,new LinearLayout.LayoutParams(-1,Dp(52)) {TopMargin=Dp(14)});FieldAction(panel,"I’ve confirmed · Sign in",()=>ShowSignIn(),true);OpenPage("Verify Email","Email confirmation",panel);
     }
     private void ShowResetPassword(string address="")
     {
-        if(!RequireService())return;var panel=FieldPanel();var email=FieldInput(panel,"Email",address);var status=ServiceStatus(panel);var send=FilledButton("Send reset code");send.Click+=async(_,_)=>await ServiceWork(status,async()=> {await Store.Post("/auth/forgotPassword",new EmailRequest((email.Text??"").Trim()),token:ServiceToken);if(!destroyed&&!ServiceToken.IsCancellationRequested)status.Text="If this email belongs to a confirmed account, a reset code has been sent.";},send);panel.AddView(send,new LinearLayout.LayoutParams(-1,Dp(52)) {TopMargin=Dp(12)});var code=FieldInput(panel,"Reset code from email");var password=FieldInput(panel,"New password (12+ characters)");password.InputType=InputTypes.ClassText|InputTypes.TextVariationPassword;
+        if(!RequireService())return;var panel=FieldPanel();var email=FieldInput(panel,"Email",address);var status=ServiceStatus(panel);var send=FilledButton("Send reset code");send.Click+=async(_,_)=>await ServiceWork(status,async()=> {await Store.Post("/auth/forgotPassword",new EmailRequest((email.Text??"").Trim()),token:ServiceToken);if(!destroyed&&!ServiceToken.IsCancellationRequested)status.Text="If this email belongs to a confirmed account, a reset code has been sent.";},send);panel.AddView(send,new LinearLayout.LayoutParams(-1,Dp(52)) {TopMargin=Dp(12)});if(SupabaseConnection.Matches(ServiceEndpoint))panel.AddView(Text("Paste the original reset link from your email before opening it, or use the code if one is included.",13,theme.Muted));var code=FieldInput(panel,SupabaseConnection.Matches(ServiceEndpoint)?"Reset code or original email link":"Reset code from email");var password=FieldInput(panel,"New password (12+ characters)");password.InputType=InputTypes.ClassText|InputTypes.TextVariationPassword;
         var reset=FilledButton("Reset password");reset.Click+=async(_,_)=>await ServiceWork(status,async()=> {await Store.Post("/auth/resetPassword",new ResetRequest((email.Text??"").Trim(),(code.Text??"").Trim(),password.Text??""),token:ServiceToken);if(!destroyed&&!ServiceToken.IsCancellationRequested){password.Text="";code.Text="";status.Text="Password reset. Sign in with your new password.";}},reset);FieldAction(panel,"Back to sign in",()=>ShowSignIn());OpenPage("Reset Password","Recover account access",panel,reset);
     }
     private void ShowChangePassword()

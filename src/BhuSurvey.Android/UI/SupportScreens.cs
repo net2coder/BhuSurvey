@@ -52,7 +52,7 @@ public partial class MainActivity
     }
     private void ShowHelp()
     {
-        var panel=FieldPanel();panel.AddView(Text("A dependable field companion.",25,heading:true));
+        var panel=FieldPanel();AddDeveloperProfile(panel);panel.AddView(SectionHeading("Help in the field"));
         foreach(var (question,answer) in new[]{
             ("How do I measure a drawing?","Open a DWG/DXF, confirm any ambiguous source units, then choose Measure. Points use the offset crosshair above your finger. Release to place a point; use two fingers to move the canvas while placing points."),
             ("How do I divide a plot?","Open Field → Plot Calculator → Select plot in drawing. Tap inside a closed boundary or select corners manually, then save it. Choose Divide / Bantwara and use equal areas, Name = share lines, or a required area. Pick an outer side on the canvas to control where a required-area cut starts."),
@@ -60,7 +60,12 @@ public partial class MainActivity
             ("What about curved or concave plots?","Concave plots and holes are supported. A division can create multiple disconnected pieces for a beneficiary. Curved divisions require explicit tessellation approval and are labelled approximate; the original whole-plot measurement remains available."),
             ("Why is a font missing?","Import the exact TTF or compatible OTF used by the drawing. Legacy Kruti Dev text retains its stored character sequence. Unicode Hindi fonts cannot substitute its legacy mapping. SHX rendering is not available in this version."),
             ("How do online resources work?","Configure a trusted BhuSurvey server, verify your email and sign in. Prices and source records come from that operator. Checkout opens in your browser; payment is confirmed by the server before download. Downloaded files are checked by SHA-256 and then work offline."),
-            ("How can I move reports?","Select a closed plot in the CAD Viewer and tap Plot Report (PDF) in the floating dock to preview, rename, save, share or print an offline report. View a saved allocation on its drawing and tap a portion to report it within its original plot. Field → Reports also retains HTML and CSV export. Use Field → PDF to DWG Converter to convert a PDF entirely on this device.")}) {var card=Card();card.AddView(Text(question,17,heading:true));card.AddView(Text(answer,14,theme.Muted),new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(8)});panel.AddView(card,new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(12)});}
+            ("How can I move reports?","Select a closed plot in the CAD Viewer and tap Plot Report (PDF) in the floating dock to preview, rename, save, share or print an offline report. View a saved allocation on its drawing and tap a portion to report it within its original plot. Field → Reports also retains HTML and CSV export. Use Field → PDF to DWG Converter to convert a PDF entirely on this device.")})
+        {
+            var card=Card(12);var details=Text(answer,13,theme.Muted);details.Visibility=global::Android.Views.ViewStates.Gone;
+            var toggle=Button(question);toggle.TextSize=14;toggle.Background=null;toggle.SetPadding(0,Dp(6),0,Dp(6));toggle.Gravity=global::Android.Views.GravityFlags.Left|global::Android.Views.GravityFlags.CenterVertical;toggle.SetMaxLines(3);
+            toggle.ContentDescription=question+". Expand answer";toggle.Click+=(_,_)=>{bool show=details.Visibility!=global::Android.Views.ViewStates.Visible;details.Visibility=show?global::Android.Views.ViewStates.Visible:global::Android.Views.ViewStates.Gone;toggle.ContentDescription=question+(show?". Collapse answer":". Expand answer");};card.AddView(toggle,new LinearLayout.LayoutParams(-1,-2));card.AddView(details,new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(8)});panel.AddView(card,new LinearLayout.LayoutParams(-1,-2) {TopMargin=Dp(8)});
+        }
         FieldAction(panel,"Field capabilities",ShowCapabilities);FieldAction(panel,"Replay introduction",()=>ShowOnboarding());FieldAction(panel,"Terms & privacy",ShowPolicies);FieldAction(panel,"Online service settings",ShowServiceSetup);FieldAction(panel,"Open-source licenses",ShowLicenses);FieldAction(panel,"Original design references",ShowScreenGallery);OpenPage("Developer & Help","Using BhuSurvey",panel);
     }
     private void ShowPolicies()

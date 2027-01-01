@@ -1,0 +1,6 @@
+project_id = "pkstbcehcvblposryejg"
+
+[functions.bhusurvey-api]
+# The handler verifies application keys and every protected user/session itself.
+verify_jwt = false
+entrypoint = "./functions/bhusurvey-api/index.ts"

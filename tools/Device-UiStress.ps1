@@ -4,7 +4,8 @@ Audit-Profile '1280x2856' 480 0
 Restart-App
 foreach($case in @(@('BhuSurvey-100k.dwg','lines'),@('BhuSurvey-circles-100k.dwg','circles'))) {
     Read-Ui -Compressed
-    if(Audit-Node 'Open Drawing'){Audit-Tap 'Open Drawing'}else{Audit-Tap 'Open'}
+    if(Audit-Node 'Home · recent drawings'){Audit-Tap 'Home · recent drawings'}
+    Audit-Tap 'Open Drawing'
     Audit-ChooseDocument $case[0]
     $watch=[Diagnostics.Stopwatch]::StartNew()
     do {

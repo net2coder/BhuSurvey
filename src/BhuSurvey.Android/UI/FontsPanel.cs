@@ -34,6 +34,7 @@ public partial class MainActivity
     private async Task ImportFont(global::Android.Net.Uri uri)
     {
         string? temp=null;
+        var token=serviceLifetime.Token;
         try
         {
             string name=uri.LastPathSegment??"font.ttf";
@@ -48,14 +49,16 @@ public partial class MainActivity
                 using(var output=File.Create(destination))
                 {
                     var buffer=new byte[81920]; long total=0; int n;
-                    while((n=await input.ReadAsync(buffer))>0) { total+=n; if(total>32*1024*1024) throw new IOException("This font exceeds the 32 MB import limit."); await output.WriteAsync(buffer.AsMemory(0,n)); }
+                    while((n=await input.ReadAsync(buffer,token))>0) { total+=n; if(total>32*1024*1024) throw new IOException("This font exceeds the 32 MB import limit."); await output.WriteAsync(buffer.AsMemory(0,n),token); }
                 }
                 using var typeface=SKTypeface.FromFile(destination)??throw new IOException("This file is not a compatible TrueType or OpenType font.");
                 if(typeface.GlyphCount<1) throw new IOException("The font has no usable glyphs.");
                 string hash; using(var stream=File.OpenRead(destination)) hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream));
                 string path=System.IO.Path.Combine(FontDirectory,hash+System.IO.Path.GetExtension(name).ToLowerInvariant());
+                token.ThrowIfCancellationRequested();
                 File.Move(destination,path,true); return (File:new LocalFontFile(path,name),Family:typeface.FamilyName);
-            });
+            },token);
+            if(destroyed||token.IsCancellationRequested) return;
             var catalog=ImportedFonts().Where(f=>!f.OriginalName.Equals(name,StringComparison.OrdinalIgnoreCase)).Append(imported.File).ToArray();
             preferences.SetString("drawingFonts",JsonSerializer.Serialize(catalog));
             if(destroyed) return;
@@ -63,8 +66,8 @@ public partial class MainActivity
             if(before!=null)
             {
                 status.Text="Applying drawing font…";
-                await importGate.WaitAsync(); SceneRenderer replacement; DrawingPreview? preview=null;
-                try { replacement=await Task.Run(()=> { var next=new SceneRenderer(before.Scene,DrawingFontFiles()); try { preview=CreateDrawingPreview(next); } catch(Exception) { } return next; }); }
+                await importGate.WaitAsync(token); SceneRenderer replacement; DrawingPreview? preview=null;
+                try { replacement=await Task.Run(()=> { var next=new SceneRenderer(before.Scene,DrawingFontFiles()); try { preview=CreateDrawingPreview(next); } catch(Exception) { } return next; },token); }
                 finally { importGate.Release(); }
                 if(destroyed||canvas.Renderer!=before) { replacement.Dispose(); return; }
                 ClearDrawingSearch();
@@ -74,11 +77,12 @@ public partial class MainActivity
             }
             status.Text=$"Font ready · {imported.Family}"; UpdateDrawingNotice(); ShowFonts();
         }
-        catch(Exception e) when(e is not OutOfMemoryException)
+        catch(OperationCanceledException) { }
+        catch(Exception e)
         {
-            if(!destroyed) ShowDialog(new AlertDialog.Builder(this)!.SetTitle("Font import failed")!.SetMessage(e.Message)!.SetPositiveButton("OK",(_,_)=>{}));
+            if(!destroyed) ShowDialog(new AlertDialog.Builder(this)!.SetTitle("Font import failed")!.SetMessage(e is OutOfMemoryException or Java.Lang.OutOfMemoryError?"There is not enough memory to apply this font. Try a smaller font or drawing.":e.Message)!.SetPositiveButton("OK",(_,_)=>{}));
         }
-        finally { if(temp!=null&&File.Exists(temp)) File.Delete(temp); }
+        finally { if(temp!=null) try { File.Delete(temp); } catch(IOException ex) { global::Android.Util.Log.Warn("BhuSurvey","Font temporary file cleanup: "+ex.Message); } }
     }
     private void ShowFonts()
     {

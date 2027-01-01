@@ -1,0 +1,400 @@
+{
+  "meta": {
+    "name": "BhuSurvey — Field Workspace",
+    "description": "Native implementation of the supplied Obsidian/Lime screens, with a Forest/Mint light counterpart.",
+    "source_references": [
+      "developer-help-dark.html",
+      "drawings-hub-dark.html",
+      "field-pro-unlocked-dark.html",
+      "map-shop-dark.html",
+      "subscription-mobile-dark.html",
+      "subscription-mobile-light.html",
+      "subscription-tablet-dark.html"
+    ],
+    "created_at": "2027-01-01"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "analogous",
+      "primary": {
+        "hex": "#8AE85C",
+        "role": "Dark-theme actions and selection"
+      },
+      "secondary": {
+        "hex": "#114B35",
+        "role": "Light-theme action and text emphasis"
+      },
+      "accent": {
+        "hex": "#D6EFE2",
+        "role": "Light-theme selected surfaces"
+      },
+      "neutral": {
+        "scale": [
+          "#0B0D0E",
+          "#131618",
+          "#171B1E",
+          "#1E2327",
+          "#2A3035",
+          "#A3ADB2",
+          "#F2F5F3"
+        ],
+        "usage": "Layered canvas, cards, borders and foregrounds"
+      },
+      "semantic": {
+        "success": "#86EFAC",
+        "warning": "Use existing application warnings",
+        "error": "#F87171",
+        "info": "#A3ADB2"
+      },
+      "surface": {
+        "background": "#0B0D0E / #F5F7F6",
+        "card": "#171B1E / #FFFFFF",
+        "elevated": "#1E2327 / #EFF5F1"
+      },
+      "contrast_strategy": "Pair theme surfaces with their existing foreground tokens; lime has dark foreground text."
+    },
+    "typography": {
+      "type_scale": {
+        "display": {
+          "size": "28sp",
+          "weight": 600,
+          "line_height": "Native font metrics + 2dp line spacing",
+          "tracking": "Font default"
+        },
+        "heading_1": {
+          "size": "26sp",
+          "weight": 600,
+          "line_height": "Native font metrics + 2dp line spacing",
+          "tracking": "Font default"
+        },
+        "heading_2": {
+          "size": "20sp",
+          "weight": 600,
+          "line_height": "Native font metrics + 2dp line spacing",
+          "tracking": "Font default"
+        },
+        "heading_3": {
+          "size": "16sp",
+          "weight": 600,
+          "line_height": "Native font metrics + 2dp line spacing",
+          "tracking": "Font default"
+        },
+        "body": {
+          "size": "14sp",
+          "weight": 400,
+          "line_height": "Native font metrics + 2dp line spacing",
+          "tracking": "Font default"
+        },
+        "body_small": {
+          "size": "13sp",
+          "weight": 400,
+          "line_height": "Native font metrics + 2dp line spacing",
+          "tracking": "Font default"
+        },
+        "caption": {
+          "size": "12sp",
+          "weight": 400,
+          "line_height": "Native font metrics + 2dp line spacing",
+          "tracking": "Font default"
+        },
+        "overline": {
+          "size": "11sp",
+          "weight": 500,
+          "line_height": "Native font metrics + 2dp line spacing",
+          "tracking": "Font default"
+        }
+      },
+      "font_families": {
+        "heading": "Schibsted Grotesk",
+        "body": "Reddit Sans",
+        "mono": "Spline Sans Mono"
+      },
+      "font_style_notes": "Use the already-bundled font files offline; native font-scale accessibility."
+    },
+    "spacing": {
+      "base_unit": "4dp",
+      "scale": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        16,
+        20,
+        24
+      ],
+      "content_density": "Comfortable cards with compact field controls",
+      "section_rhythm": "12–24dp between functional groups"
+    },
+    "layout": {
+      "grid_system": "Native adaptive column layout",
+      "max_content_width": "1100dp home/subscription; existing constrained form pages",
+      "columns": "Home 1–2, catalogue 1–3, plans 1–2",
+      "gutter": "8–20dp",
+      "breakpoints": "Actual available width, minimum cell width and system font scale; subscription two-column threshold 720dp",
+      "alignment_tendency": "Left-aligned functional content; centered subscription/profile introduction"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "8–12dp",
+        "medium": "16dp",
+        "large": "20dp",
+        "pill": "99dp"
+      },
+      "border_usage": "Subtle 1dp dividers/cards, 2dp selected plan",
+      "divider_style": "Theme border token"
+    },
+    "elevation": {
+      "shadow_style": "Mostly flat",
+      "levels": {
+        "low": "Surface contrast",
+        "medium": "Outline plus raised token",
+        "high": "Existing native sheet/dialog elevation"
+      },
+      "depth_cues": "Nested surface tones, rounded cards and selected outline"
+    },
+    "iconography": {
+      "style": "Outlined survey/document symbols",
+      "stroke_weight": "1.65 in 24-unit vector fallback",
+      "size_scale": [
+        18,
+        20,
+        24,
+        28,
+        40
+      ],
+      "preferred_set": "Existing Material Symbols subset with native vector fallbacks"
+    },
+    "motion": {
+      "easing": "Existing native page transitions",
+      "duration_scale": {
+        "micro": "Existing control feedback",
+        "normal": "Existing page animation",
+        "macro": "None"
+      },
+      "entrance_pattern": "Existing page stack",
+      "exit_pattern": "Existing back navigation",
+      "philosophy": "Preserve responsiveness and reduced animation preferences"
+    },
+    "components": {
+      "button_style": "Rounded action pills, 48dp minimum interactive controls",
+      "input_style": "Existing labeled native fields",
+      "card_style": "Rounded outlined surfaces with restrained internal spacing",
+      "navigation_pattern": "Existing four-tab dock and page back stack",
+      "modal_style": "Existing sheets/dialogs",
+      "list_style": "Adaptive catalogue tiles and compact recent-file rows",
+      "component_notes": "Actual catalogue/data, disabled payment states and verified-only unlocked screen"
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": "Precise, calm, professional",
+      "visual_metaphor": "Portable field workspace",
+      "era_influence": "Contemporary native utility",
+      "genre": "CAD / land surveying",
+      "personality_traits": [
+        "practical",
+        "clear",
+        "confident"
+      ],
+      "adjectives": [
+        "restrained",
+        "technical",
+        "legible"
+      ]
+    },
+    "visual_language": {
+      "complexity": "Moderate functional density",
+      "ornamentation": "Brand icons and supplied portrait",
+      "whitespace_usage": "Separate decisions without reducing canvas area",
+      "visual_weight_distribution": "Featured drawing and Professional plan",
+      "focal_strategy": "One primary action per screen",
+      "contrast_level": "High text contrast with subtle surfaces",
+      "texture_usage": "None"
+    },
+    "composition": {
+      "hierarchy_method": "Typography, spacing and a lime/forest action",
+      "balance_type": "Centered intros, asymmetrical tablet columns",
+      "flow_direction": "Top-to-bottom workflow",
+      "grouping_strategy": "Cards for related actions",
+      "negative_space_role": "Readability and gesture room"
+    },
+    "imagery": {
+      "photo_treatment": "Supplied portrait, circular crop",
+      "illustration_style": "No invented maps",
+      "graphic_elements": "Real drawing previews and native icons",
+      "pattern_usage": "None",
+      "image_shape": "Rounded drawing preview and circular portrait"
+    },
+    "interaction_feel": {
+      "feedback_style": "Native pressed, selected, disabled and loading states",
+      "hover_behavior": "Not required on touch devices",
+      "transition_personality": "Existing native transitions",
+      "loading_style": "Status text and native progress",
+      "microinteraction_density": "Low"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Direct and useful",
+      "formality": "Professional plain language",
+      "cta_style": "Action verbs",
+      "empty_state_approach": "Explain missing drawings or unpublished resources",
+      "error_tone": "Specific and recoverable; no fake success"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "Minimal",
+      "performance_tier": "Low-end Android friendly",
+      "fallback_strategy": "Static native views",
+      "primary_technology": "Android Views / existing Skia drawing previews"
+    },
+    "background_effects": {
+      "type": "none",
+      "description": "Solid theme surfaces",
+      "technology": "Native color fill",
+      "params": {
+        "color_palette": [
+          "#0B0D0E",
+          "#171B1E"
+        ],
+        "speed": 0,
+        "density": 0,
+        "opacity": 1,
+        "blend_mode": "normal"
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": [],
+        "depth_range": 0,
+        "speed_curve": "none"
+      },
+      "scroll_triggered_animations": {
+        "enabled": false,
+        "trigger_points": [],
+        "animation_type": "none",
+        "scrub_behavior": "none"
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": "No decorative scroll effects"
+      }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "Readable static typography",
+      "technology": "Native TextView",
+      "params": {
+        "split_strategy": "none",
+        "animation_per_unit": "none",
+        "stagger": 0,
+        "effect_style": "none"
+      }
+    },
+    "image_effects": {
+      "type": "none",
+      "description": "Real cached drawing previews and supplied portrait",
+      "technology": "Native ImageView",
+      "params": {
+        "filter_pipeline": [],
+        "hover_transform": "none",
+        "reveal_animation": "none",
+        "distortion_type": "none"
+      }
+    },
+    "composite_notes": "No added blur, WebGL, particles, shaders or animation loops. Keep expensive CAD work in existing rendering workers.",
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "Not added by these screens",
+      "technology": "none",
+      "params": {
+        "count": "none",
+        "shape": "none",
+        "size_range": "none",
+        "movement_pattern": "none",
+        "color_behavior": "none",
+        "interaction": "none",
+        "spawn_area": "none"
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "none",
+      "description": "Not added by these screens",
+      "technology": "none",
+      "params": {
+        "renderer": "none",
+        "lighting": "none",
+        "camera": "none",
+        "materials": "none",
+        "geometry": "none",
+        "post_processing": "none",
+        "interaction_model": "none"
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Not added by these screens",
+      "technology": "none",
+      "params": {
+        "uniforms": "none",
+        "vertex_manipulation": "none",
+        "fragment_output": "none",
+        "noise_type": "none",
+        "distortion": "none"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "Not added by these screens",
+      "technology": "none",
+      "params": {
+        "shape": "none",
+        "size": "none",
+        "blend_mode": "none",
+        "trail": "none",
+        "interaction_zone": "none"
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "none",
+      "description": "Not added by these screens",
+      "technology": "none",
+      "params": {
+        "draw_method": "none",
+        "animation_loop": "none",
+        "color_scheme": "none",
+        "responsiveness": "none",
+        "interaction": "none"
+      }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "none",
+      "description": "Not added by these screens",
+      "technology": "none",
+      "params": {
+        "animation_method": "none",
+        "path_morphing": "none",
+        "stroke_animation": "none",
+        "filter_effects": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false,
+      "style": "none",
+      "params": {
+        "blur_radius": 0,
+        "transparency": 0,
+        "border_treatment": "solid theme border",
+        "shadow_type": "none",
+        "light_source_angle": "not applicable"
+      }
+    }
+  }
+}

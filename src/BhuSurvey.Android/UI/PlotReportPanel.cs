@@ -40,6 +40,8 @@ public partial class MainActivity
         if(designated==null&&saved==null&&search==null&&!areaMode&&measurement.AutoAreaOnClosure)
         {selected=measurement.ClosedRegions.LastOrDefault()?.Boundary;requireParent=true;}
         if(saved==null&&search==null&&selected==null){ReportSelectionNotice();return;}
+        if(!RequireSubscription("report"))return;
+        string? reservation=null;bool reportCompleted=false;
         var visibility=scene.Layers.Select(l=>l.Visible).ToArray();
         var panel=FieldPanel();var status=Text("Checking the selected boundary…",14,theme.Muted);panel.AddView(status);
         var progress=new ProgressBar(this) {Indeterminate=true,ContentDescription="Generating plot report"};panel.AddView(progress);
@@ -87,12 +89,14 @@ public partial class MainActivity
                     }
                     using var fontInput=Assets!.Open("NotoSansDevanagari.ttf");using var bytes=new MemoryStream();fontInput.CopyTo(bytes);byte[] fontBytes=bytes.ToArray();
                     using var fontData=SKData.CreateCopy(fontBytes);using var font=SKTypeface.FromData(fontData);
+                    reservation=Allowances.ReserveReport(Billing.AccountIdentity);
                     using(var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None))
                     {PlotReportPdf.Write(output,report,font,token);output.Flush(true);}
                     token.ThrowIfCancellationRequested();
                     return (Report:report,Font:fontBytes);
                 },request.Token);
                 if(destroyed||request.IsCancellationRequested||plotReportPage!=page||canvas.Renderer?.Scene!=scene){TryRemoveConversionTemp(path);return;}
+                Allowances.FinishReport(reservation!,true);reportCompleted=true;
                 status.Text=result.Report.Type+" · "+(result.Report.PlotNumber.Length>0?"Plot "+result.Report.PlotNumber:"Plot number not identified");
                 progress.Visibility=ViewStates.Gone;
                 ShowPlotPdfPreview(content,result.Report,result.Font,id,path,page,PageToken(content));
@@ -104,7 +108,12 @@ public partial class MainActivity
                 if(!destroyed&&plotReportPage==page){progress.Visibility=ViewStates.Gone;status.Text=ex is ArgumentException or InvalidOperationException?ex.Message:"The PDF could not be generated. Check available storage and retry.";FieldAction(content,"Return to drawing",ClosePage);}
                 global::Android.Util.Log.Warn("BhuSurvey","Plot report: "+ex.Message);
             }
-            finally{if(plotReportRequest==request)plotReportRequest=null;request.Dispose();}
+            finally
+            {
+                if(reservation!=null&&!reportCompleted)
+                    try{Allowances.FinishReport(reservation,false);}catch(Exception ex){global::Android.Util.Log.Warn("BhuSurvey","Report allowance recovery: "+ex.Message);}
+                if(plotReportRequest==request)plotReportRequest=null;request.Dispose();
+            }
         }
     }
     private void ReportSelectionNotice()
@@ -220,31 +229,17 @@ public partial class MainActivity
     private async Task SavePlotPdf(global::Android.Net.Uri uri)
     {
         string path=preferences.GetString("report.pdf.pending");
-        bool emptyDestination=false,completed=false;
         try
         {
             string root=CacheDir!.AbsolutePath+System.IO.Path.DirectorySeparatorChar;
             if(!path.StartsWith(root,StringComparison.Ordinal)||!System.IO.Path.GetFileName(path).StartsWith("plot-report-",StringComparison.Ordinal)||!File.Exists(path))throw new IOException("The generated report is unavailable. Generate it again.");
-            await Task.Run(async()=>
-            {
-                using(var existing=ContentResolver!.OpenFileDescriptor(uri,"r"))
-                {
-                    if(existing?.StatSize!=0)throw new IOException("The destination is not confirmed empty. Choose a new filename to avoid overwriting a report.");
-                    emptyDestination=true;
-                }
-                using var source=File.OpenRead(path);using var output=ContentResolver!.OpenOutputStream(uri,"w")??throw new IOException("The document provider cannot save this PDF.");
-                await source.CopyToAsync(output,serviceLifetime.Token);await output.FlushAsync(serviceLifetime.Token);
-                completed=true;
-            },serviceLifetime.Token);
+            await DocumentExport.Save(this,path,uri,serviceLifetime.Token);
             if(!destroyed)Hint("PDF saved");
         }
         catch(OperationCanceledException){}
         catch(Exception ex){if(!destroyed)Hint("PDF not saved. "+ex.Message);}
         finally
         {
-            if(emptyDestination&&!completed)
-                try {await Task.Run(()=>global::Android.Provider.DocumentsContract.DeleteDocument(ContentResolver!,uri));}
-                catch(Exception ex){global::Android.Util.Log.Warn("BhuSurvey","Incomplete report cleanup: "+ex.Message);}
             plotPdfSaving=false;preferences.SetString("report.pdf.pending","");
         }
     }

@@ -13,7 +13,10 @@ public partial class MainActivity
 
     private void CreateCompactMeasurement()
     {
-        compactSummary=Button("",()=> { if(areaPickFailed||measurement.Segments.Count==0&&areaBoundary==null) SetMeasurementExpanded(true); else ShowMeasurementDetails(); }); compactSummary.TextSize=12;
+        compactSummary=Button("",()=> {
+            bool hasResult=areaMode?(UseMultiPlots?multiPlots?.Plots.Count>0:areaBoundary!=null):measurement.Segments.Count>0;
+            if(areaMode&&areaPickFailed||!hasResult) SetMeasurementExpanded(true); else ShowMeasurementDetails();
+        }); compactSummary.TextSize=12;
         compactSummary.Typeface=monoFont; compactSummary.Gravity=GravityFlags.CenterVertical|GravityFlags.Left;
         compactSummary.AccessibilityLiveRegion=AccessibilityLiveRegion.Polite;
         compactSummary.SetMaxLines(2); compactSummary.Ellipsize=global::Android.Text.TextUtils.TruncateAt.End;
@@ -64,7 +67,7 @@ public partial class MainActivity
         SetIcon(compactUndo,UseMultiPlots?"Reset":"Undo");
         compactUndo.Enabled=UseMultiPlots?clearPlotsButton.Enabled:undoButton.Enabled; compactUndo.Alpha=compactUndo.Enabled?1:.35f;
         compactFinish.ContentDescription=areaMode&&manualArea&&areaBoundary==null?"Close plot":"Finish measurement";
-        compactFinish.Enabled=!areaBusy&&(!manualArea||areaBoundary!=null||areaPoints.Count>=3); compactFinish.Alpha=compactFinish.Enabled?1:.35f;
+        compactFinish.Enabled=!areaBusy&&(!areaMode||!manualArea||areaBoundary!=null||areaPoints.Count>=3); compactFinish.Alpha=compactFinish.Enabled?1:.35f;
         string detail=areaMode?(areaBusy?"Checking boundary…":areaPickFailed?"Boundary unavailable · expand for options":UseMultiPlots?"Tap a measured plot to remove it":areaBoundary!=null?"Tap for precise area and plot tools":"Tap inside a closed plot"):
             measurement.Segments.Count>0?$"Total {UnitService.FormatFeetInches(measurement.TotalInches)} · {measurement.Segments.Count} segment(s)":"Aim above your finger · release to place";
         string value=areaMode&&!UseMultiPlots&&areaBoundary!=null&&!areaBusy?FormatArea():measureValue.Text??"";

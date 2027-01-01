@@ -42,7 +42,8 @@ test('an unpublished source version never hides the latest downloadable release'
   assert.equal(data.latest.version,'1.8.1');assert.equal(data.current.apk,null);
 });
 test('new releases appear without local notes or a site rebuild, ordered numerically',()=>{
-  const items=mergeReleases(buildModel(inputs).history,[published('1.9.1'),published('1.10.0'),published('1.8.1')]);
+  // Freeze the saved snapshot at 1.8.1 even after newer versions gain real notes.
+  const items=mergeReleases([buildModel(inputs).current],[published('1.9.1'),published('1.10.0'),published('1.8.1')]);
   assert.equal(latestDownload(items).version,'1.10.0');
   const item=items.find(r=>r.version==='1.10.0');assert.equal(item.title,'New tools');assert.equal(item.build,25);assert.equal(item.minSdk,26);
   assert.equal(item.sha256,'B'.repeat(64));assert.ok(historyMarkup(items).includes('Download v1.10.0'));

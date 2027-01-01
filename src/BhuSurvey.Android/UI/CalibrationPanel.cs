@@ -18,7 +18,7 @@ public partial class MainActivity
         if(!fileOptions.Confirmed) { ShowUnits(); return; }
         ShowDialog(new AlertDialog.Builder(this)!.SetTitle("Reference scale")!.SetMessage($"Active scale  ×{fileOptions.Calibration:0.########}\nDrawing unit: {fileOptions.Unit}\n\nPick two reference points, then enter their real distance. Measurements change; drawing coordinates stay the same.")!
             .SetPositiveButton(fileOptions.Calibration==1?"Pick reference":"Redo",(_,_)=>BeginReference())!
-            .SetNeutralButton("Reset to 1.0",(_,_)=> { CancelReference(); fileOptions=fileOptions with { Calibration=1 }; SaveFileOptions(); })!
+            .SetNeutralButton("Reset to 1.0",(_,_)=> { try { SaveFileOptions(fileOptions with { Calibration=1 }); CancelReference(); } catch(ArgumentException ex) { Hint(ex.Message); } })!
             .SetNegativeButton("Close",(_,_)=>{}));
     }
     private void BeginReference()
@@ -62,7 +62,7 @@ public partial class MainActivity
             try
             {
                 var result=CalibrationService.Compute(drawn,fileOptions.InchesPerUnit,fileOptions.Calibration,inches);
-                fileOptions=fileOptions with { Calibration=result.Factor }; CancelReference(); SaveFileOptions(); dialog.Dismiss(); Hint("Reference scale applied");
+                SaveFileOptions(fileOptions with { Calibration=result.Factor }); CancelReference(); dialog.Dismiss(); Hint("Reference scale applied");
             }
             catch(ArgumentException ex) { input.Error=ex.Message; }
         };

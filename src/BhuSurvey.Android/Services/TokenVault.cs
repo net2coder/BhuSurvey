@@ -29,14 +29,22 @@ public sealed class TokenVault(Context context,string endpoint)
     {
         try {
             if(!File.Exists(PathName)) return null; byte[] bytes=File.ReadAllBytes(PathName); if(bytes.Length<29) return null;
-            using var cipher=Cipher.GetInstance("AES/GCM/NoPadding")!; using var key=Key(); using var spec=new GCMParameterSpec(128,bytes[..12]); cipher.Init(CipherMode.DecryptMode,key,spec);
-            return JsonSerializer.Deserialize<AuthTokens>(cipher.DoFinal(bytes[12..])!);
+            return JsonSerializer.Deserialize<AuthTokens>(Unseal(bytes));
         } catch(Exception ex) when(ex is Java.Lang.Exception or JsonException or IOException) { Clear(); return null; }
     }
     public void Save(AuthTokens tokens)
     {
-        using var cipher=Cipher.GetInstance("AES/GCM/NoPadding")!; using var key=Key(); cipher.Init(CipherMode.EncryptMode,key);
-        var bytes=cipher.GetIV()!.Concat(cipher.DoFinal(JsonSerializer.SerializeToUtf8Bytes(tokens))!).ToArray(); string temp=PathName+".tmp"; File.WriteAllBytes(temp,bytes); File.Move(temp,PathName,true);
+        var bytes=Seal(JsonSerializer.SerializeToUtf8Bytes(tokens)); string temp=PathName+".tmp"; File.WriteAllBytes(temp,bytes); File.Move(temp,PathName,true);
+    }
+    internal static byte[] Seal(byte[] data)
+    {
+        using var cipher=Cipher.GetInstance("AES/GCM/NoPadding")!;using var key=Key();cipher.Init(CipherMode.EncryptMode,key);
+        return cipher.GetIV()!.Concat(cipher.DoFinal(data)!).ToArray();
+    }
+    internal static byte[] Unseal(byte[] data)
+    {
+        if(data.Length<29)throw new IOException("Protected account data is incomplete.");
+        using var cipher=Cipher.GetInstance("AES/GCM/NoPadding")!;using var key=Key();using var spec=new GCMParameterSpec(128,data[..12]);cipher.Init(CipherMode.DecryptMode,key,spec);return cipher.DoFinal(data[12..])!;
     }
     public void Clear() { if(File.Exists(PathName)) File.Delete(PathName); }
 }

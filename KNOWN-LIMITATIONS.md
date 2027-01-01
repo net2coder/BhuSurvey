@@ -1,5 +1,14 @@
 # Application and PDF converter limitations
 
+Version 1.10.0 introduces the approved optional subscription rules. Live sales
+remain disabled until the operator configures Razorpay and the monthly provider
+plan; no-signup Day Passes also require Supabase anonymous sign-in. Real payment,
+renewal, refund and paid-unlock acceptance testing remains outstanding. The
+catalogue stays empty until approved maps are published. See
+[subscription setup and offline-access limits](docs/SUBSCRIPTIONS.md), including
+first-device report allowances, guest account recovery limits and online time
+verification after reboot. Existing offline CAD tools remain available.
+
 Plot Report (PDF), added in 1.9.0, requires verified closed geometry and confirmed
 drawing units/calibration. Partial reports require an identifiable original
 parent. Approximate allocations, missing saved-parent links, unsupported curves
@@ -15,7 +24,10 @@ Optional ownership/land-record fields are user-entered, not verified or inferred
 from the drawing. Complex Hindi text extraction varies by PDF reader; visual
 rendering and numeric measurements are checked independently.
 
-The 23 December 2026 optimization changes are source-only. Existing APKs predate them. See [performance and accuracy validation](docs/PERFORMANCE-ACCURACY.md) for tested behavior and remaining device validation.
+See [performance and accuracy validation](docs/PERFORMANCE-ACCURACY.md) and [version-specific test results](TEST-RESULTS.md) for tested behavior and remaining device validation.
+The 1.9.3 audit's 100,000-entity emulator panning checks still show substantial
+frame drops (33–39% janky frames). Large-drawing smoothness and memory use require
+physical-device profiling; see the [application audit](docs/APPLICATION-AUDIT.md).
 
 - Conversion is genuine and local: MuPDF/ConvertCAD extraction and scan tracing, then ACadSharp binary R2000 DWG writing. No backend is involved.
 - Feet describe PDF paper dimensions, not inferred survey/model scale or geographic coordinates. The existing viewer reference-scale tool calibrates measurements after import; it does not rescale DWG geometry.

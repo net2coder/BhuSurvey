@@ -1,5 +1,9 @@
 # BhuSurvey service
 
+Android 1.9.4 uses the deployed [Supabase service](../supabase/README.md) by
+default. This ASP.NET implementation remains supported for operators choosing
+their own server through Online Services settings.
+
 Self-hosted ASP.NET Core 10 API with SQLite, verified-email Identity accounts, short-lived bearer access tokens, refresh tokens, a catalogue, server-verified Razorpay Payment Links, owned downloads, fixed-term resource bundles and account notifications. The Android field tools continue to work locally without this service.
 
 No merchant account, operator policies, saleable Mouza files or prices are supplied. The database starts empty. Private drawings are never imported into the catalogue automatically. Test payment adapters exist only in the test project; production code cannot mark an order paid from a client assertion.
